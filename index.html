@@ -3,21 +3,65 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lya — Mode Voyage et MTC</title>
+<title>Lya Offline — Orientation santé</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #0a0a0a; color: #e8e8e8; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
-  .container { max-width: 680px; width: 100%; }
-  .card { background: #151515; border: 1px solid #2a2a2a; border-radius: 16px; padding: 32px; margin-bottom: 16px; }
-  .badge { display: inline-block; background: #1a1a2e; color: #4a9eff; font-size: 0.75rem; padding: 4px 10px; border-radius: 20px; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 1px; }
-  .badge-voyage { background: #2a1a2e; color: #c77dff; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: #0a0a0a;
+    color: #e8e8e8;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .container { max-width: 640px; width: 100%; }
+  .card {
+    background: #151515;
+    border: 1px solid #2a2a2a;
+    border-radius: 16px;
+    padding: 32px;
+    margin-bottom: 16px;
+  }
+  .badge {
+    display: inline-block;
+    background: #1a1a2e;
+    color: #4a9eff;
+    font-size: 0.75rem;
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
   h1 { font-size: 1.6rem; font-weight: 700; margin-bottom: 8px; }
   .sous-titre { color: #888; font-size: 0.95rem; margin-bottom: 24px; line-height: 1.5; }
-  textarea, select { width: 100%; background: #0f0f0f; border: 1px solid #2a2a2a; border-radius: 10px; color: #e8e8e8; padding: 14px; font-size: 1rem; font-family: inherit; margin-bottom: 12px; }
+  textarea, select {
+    width: 100%;
+    background: #0f0f0f;
+    border: 1px solid #2a2a2a;
+    border-radius: 10px;
+    color: #e8e8e8;
+    padding: 14px;
+    font-size: 1rem;
+    font-family: inherit;
+    margin-bottom: 12px;
+  }
   textarea { resize: vertical; }
   textarea:focus, select:focus { outline: none; border-color: #4a9eff; }
-  label { display: block; font-size: 0.85rem; color: #888; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
-  button { width: 100%; background: #4a9eff; color: #000; border: none; border-radius: 10px; padding: 14px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: opacity 0.2s; }
+  button {
+    width: 100%;
+    background: #4a9eff;
+    color: #000;
+    border: none;
+    border-radius: 10px;
+    padding: 14px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
   button:hover { opacity: 0.9; }
   .resultat { margin-top: 24px; }
   .niveau-rouge { border-left: 4px solid #e63946; padding-left: 20px; }
@@ -25,362 +69,75 @@
   .niveau-vert  { border-left: 4px solid #2a9d8f; padding-left: 20px; }
   .niveau-titre { font-size: 1.4rem; font-weight: 700; margin-bottom: 12px; }
   .niveau-message { font-size: 1.05rem; line-height: 1.6; margin-bottom: 16px; }
-  .niveau-action { background: #0f0f0f; padding: 14px; border-radius: 10px; margin-bottom: 16px; line-height: 1.5; }
+  .niveau-action {
+    background: #0f0f0f;
+    padding: 14px;
+    border-radius: 10px;
+    margin-bottom: 16px;
+    line-height: 1.5;
+  }
   .numeros { font-size: 1.15rem; font-weight: 700; color: #4a9eff; margin: 12px 0; }
-  .phrase-bloc { background: #0f0f0f; border: 1px solid #2a2a2a; border-radius: 10px; padding: 14px; margin: 12px 0; }
+  .phrase-bloc {
+    background: #0f0f0f;
+    border: 1px solid #2a2a2a;
+    border-radius: 10px;
+    padding: 14px;
+    margin: 12px 0;
+  }
   .phrase-langue { color: #888; font-size: 0.8rem; text-transform: uppercase; margin-bottom: 6px; }
   .phrase-texte { font-size: 1.05rem; line-height: 1.4; }
-  .phrase-texte-arabe { font-size: 1.3rem; direction: rtl; text-align: right; }
   .avertissement { font-size: 0.85rem; color: #888; margin-top: 24px; line-height: 1.5; }
-  .paywall { background: #1a1a2e; border: 1px solid #4a9eff; border-radius: 10px; padding: 20px; margin-top: 16px; text-align: center; }
+  .paywall {
+    background: #1a1a2e;
+    border: 1px solid #4a9eff;
+    border-radius: 10px;
+    padding: 20px;
+    margin-top: 16px;
+    text-align: center;
+  }
   .paywall-titre { font-weight: 700; margin-bottom: 8px; }
   .paywall-desc { color: #aaa; font-size: 0.9rem; margin-bottom: 16px; }
   .cache { display: none; }
-  .btn-secondaire { background: #2a2a2a; color: #e8e8e8; margin-top: 16px; }
-  .btn-pdf { background: #2a9d8f; color: #000; margin-top: 12px; }
-  .grille-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .mode-selecteur { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 24px; }
-  .mode-btn { background: #0f0f0f; border: 1px solid #2a2a2a; border-radius: 10px; padding: 16px; cursor: pointer; text-align: center; color: #e8e8e8; font-size: 0.95rem; transition: all 0.2s; }
-  .mode-btn.actif { background: #1a1a2e; border-color: #4a9eff; color: #4a9eff; }
-  .mode-btn:hover { border-color: #4a9eff; }
-  .btn-gratuit { background: transparent; color: #888; border: 1px solid #2a2a2a; font-size: 0.85rem; padding: 10px; margin-top: 12px; font-weight: 400; }
-  .btn-gratuit:hover { color: #e8e8e8; border-color: #4a9eff; }
-  .acces-gratuit { background: #0f1a0f; border: 1px solid #2a9d8f; border-radius: 10px; padding: 16px; margin-top: 16px; text-align: center; }
-  .acces-gratuit-titre { color: #2a9d8f; font-weight: 700; margin-bottom: 8px; }
-
-  /* Styles MTC */
-  .mtc-question { margin-bottom: 14px; }
-  .mtc-question label { color: #e8e8e8; font-size: 0.9rem; margin-bottom: 4px; }
-  .mtc-question select { margin-bottom: 0; }
-  .mtc-resultat { background: #0f1a1a; border: 1px solid #2a9d8f; border-radius: 10px; padding: 20px; margin-top: 16px; }
-  .mtc-profil { font-size: 1.2rem; font-weight: 700; color: #2a9d8f; margin-bottom: 12px; }
-  .mtc-section { margin-bottom: 16px; }
-  .mtc-section-titre { font-weight: 600; color: #4a9eff; margin-bottom: 6px; }
-  .mtc-section-contenu { line-height: 1.6; color: #ccc; }
-  .mtc-avertissement { font-size: 0.85rem; color: #e63946; margin-top: 16px; padding: 12px; background: #1a0f0f; border-left: 3px solid #e63946; border-radius: 6px; }
-
-  /* Styles Carnet */
-  .carnet-bloc { background: #1a1a2e; border: 1px solid #c77dff; border-radius: 10px; padding: 20px; margin-top: 20px; }
-  .carnet-titre { font-size: 1.1rem; font-weight: 700; color: #c77dff; margin-bottom: 12px; }
-  .carnet-extrait { font-style: italic; line-height: 1.7; color: #ccc; padding: 12px; background: #0f0f1a; border-radius: 8px; margin-bottom: 16px; }
-  .carnet-section { margin-bottom: 12px; }
-  .carnet-section-titre { font-weight: 600; color: #4a9eff; margin-bottom: 4px; font-size: 0.9rem; }
-  .carnet-section-contenu { line-height: 1.6; color: #ddd; font-size: 0.95rem; }
-  .carnet-paywall { background: #0f0f1a; border: 1px solid #c77dff; border-radius: 8px; padding: 16px; margin-top: 16px; text-align: center; }
-  .carnet-paywall-titre { font-weight: 700; color: #c77dff; margin-bottom: 6px; }
-  .carnet-paywall-desc { color: #aaa; font-size: 0.85rem; margin-bottom: 12px; line-height: 1.5; }
-
-  @media print {
-    body { background: #fff; color: #000; display: block; padding: 0; }
-    .container { max-width: 100%; }
-    .card { background: #fff; border: none; border-radius: 0; padding: 0; margin: 0; box-shadow: none; }
-    .badge, .mode-selecteur, .sous-titre, .avertissement, button, .paywall, .acces-gratuit, .btn-gratuit, #btn-nouveau, #btn-pdf, #accueil, #btn-envoyer, .mtc-question, .carnet-paywall { display: none !important; }
-    .resultat { margin-top: 0; }
-    .niveau-rouge { border-left: 6px solid #e63946; padding-left: 20px; }
-    .niveau-jaune { border-left: 6px solid #f4a261; padding-left: 20px; }
-    .niveau-vert  { border-left: 6px solid #2a9d8f; padding-left: 20px; }
-    .niveau-titre { color: #000; font-size: 1.6rem; }
-    .niveau-message, .niveau-action { color: #000; }
-    .niveau-action { background: #f5f5f5; border: 1px solid #ddd; }
-    .numeros { color: #000; font-weight: 700; }
-    .phrase-bloc { background: #f5f5f5; border: 1px solid #ddd; page-break-inside: avoid; }
-    .phrase-langue { color: #666; }
-    .phrase-texte { color: #000; }
-    .phrase-texte-arabe { color: #000; }
-    h1 { color: #000; }
-    .mtc-resultat { background: #f9f9f9; border: 1px solid #ddd; }
-    .mtc-profil { color: #000; }
-    .mtc-section-titre { color: #000; }
-    .mtc-section-contenu { color: #000; }
-    .carnet-bloc { background: #f9f9f9; border: 1px solid #ddd; }
-    .carnet-titre { color: #000; }
-    .carnet-extrait { background: #fff; color: #000; }
-    .carnet-section-titre { color: #000; }
-    .carnet-section-contenu { color: #000; }
-    .print-header { display: block !important; text-align: center; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 2px solid #000; }
-    .print-header h2 { font-size: 1.8rem; margin-bottom: 4px; }
-    .print-header p { font-size: 0.9rem; color: #666; }
-    .print-footer { display: block !important; margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd; font-size: 0.8rem; color: #666; text-align: center; }
-    .avertissement-print { display: block !important; font-size: 0.85rem; color: #666; margin-top: 20px; padding: 12px; background: #f9f9f9; border-left: 3px solid #e63946; }
-    .mtc-avertissement { background: #f9f9f9; color: #000; border-left: 3px solid #000; }
+  .langue-global { margin-bottom: 12px; }
+  [dir="rtl"] { direction: rtl; text-align: right; }
+  [dir="rtl"] .niveau-rouge, [dir="rtl"] .niveau-jaune, [dir="rtl"] .niveau-vert {
+    border-left: 0; border-right: 4px solid currentColor; padding-left: 0; padding-right: 20px;
   }
-  .print-header, .print-footer, .avertissement-print { display: none; }
+  [dir="rtl"] .niveau-rouge { border-right-color: #e63946; }
+  [dir="rtl"] .niveau-jaune { border-right-color: #f4a261; }
+  [dir="rtl"] .niveau-vert { border-right-color: #2a9d8f; }
+  .btn-secondaire {
+    background: #2a2a2a;
+    color: #e8e8e8;
+    margin-top: 16px;
+  }
 </style>
 </head>
 <body>
 <div class="container">
 
+  <!-- ACCUEIL -->
   <div class="card" id="accueil">
-    <span class="badge badge-voyage">Lya v1.2 — Démo</span>
-    <h1>Lya — Orientation santé</h1>
+    <span class="badge">Lya Offline v1.0 — Démo</span>
+    <h1>Lya</h1>
     <p class="sous-titre">
-      Triage, voyage et Médecine Traditionnelle Chinoise.<br>
-      <span style="color:#e63946; font-size:0.85rem;">⚠️ Version de test — contenu MTC non validé par un praticien.</span>
+      Décrivez votre problème de santé dans la langue de votre choix.<br>
+      <span style="color:#e63946; font-size:0.85rem;">⚠️ Version de test — red flags non validés médicalement.</span>
     </p>
-
-    <label>Choisissez votre mode</label>
-    <div class="mode-selecteur">
-      <div class="mode-btn actif" data-mode="triage">🏥 Triage</div>
-      <div class="mode-btn" data-mode="phrase">💬 Phrase</div>
-      <div class="mode-btn" data-mode="mtc">🌿 MTC</div>
-    </div>
-
-    <div id="zone-triage">
-      <label>Décrivez votre problème</label>
-      <textarea id="saisie" rows="4" placeholder="Ex : J'ai mal à la gorge et de la fièvre depuis 2 jours..."></textarea>
-    </div>
-
-    <div id="zone-mtc" class="cache">
-      <label>🌿 Questionnaire MTC — 18 questions</label>
-      <p style="font-size:0.8rem;color:#888;margin-bottom:12px;">
-        ⚠️ Prototype — non validé par un praticien MTC. Pistes de terrain, pas un diagnostic.
-      </p>
-
-      <div class="mtc-question">
-        <label>1. Comment vous sentez-vous en général ?</label>
-        <select id="q1">
-          <option value="">— Choisir —</option>
-          <option value="vide_qi">Fatigué, sans énergie</option>
-          <option value="yang">Agité, nerveux, stressé</option>
-          <option value="vide_yang">Froid, frileux</option>
-          <option value="vide_yin">Chaud, bouffées de chaleur</option>
-          <option value="normal">Je ne sais pas</option>
-        </select>
-      </div>
-
-      <div class="mtc-question">
-        <label>2. Avez-vous froid ou chaud ?</label>
-        <select id="q2">
-          <option value="">— Choisir —</option>
-          <option value="vide_yang">Toujours froid (mains, pieds)</option>
-          <option value="chaleur">Toujours chaud</option>
-          <option value="shaoyang">Alternance froid/chaud</option>
-          <option value="normal">Normal</option>
-        </select>
-      </div>
-
-      <div class="mtc-question">
-        <label>3. Comment dormez-vous ?</label>
-        <select id="q3">
-          <option value="">— Choisir —</option>
-          <option value="coeur_foie">Je m'endors difficilement</option>
-          <option value="coeur_rein">Je me réveille la nuit</option>
-          <option value="vide_yang">Je dors trop</option>
-          <option value="normal">Je dors bien</option>
-        </select>
-      </div>
-
-      <div class="mtc-question">
-        <label>4. Comment digérez-vous ?</label>
-        <select id="q4">
-          <option value="">— Choisir —</option>
-          <option value="vide_rate">Digestion lente, ballonnements</option>
-          <option value="estomac">Nausées, vomissements</option>
-          <option value="froid">Diarrhée</option>
-          <option value="chaleur">Constipation</option>
-          <option value="normal">Digestion normale</option>
-        </select>
-      </div>
-
-      <div class="mtc-question">
-        <label>5. Êtes-vous stressé ou anxieux ?</label>
-        <select id="q5">
-          <option value="">— Choisir —</option>
-          <option value="foie">Oui, beaucoup</option>
-          <option value="normal">Parfois</option>
-          <option value="normal">Non</option>
-        </select>
-      </div>
-
-      <div class="mtc-question">
-        <label>6. ⭐ Couleur de votre langue</label>
-        <select id="q6">
-          <option value="">— Choisir —</option>
-          <option value="normal">Rose pâle (normale)</option>
-          <option value="vide_yang">Pâle, blanche</option>
-          <option value="chaleur">Rouge</option>
-          <option value="stagnation_sang">Rouge foncé, pourpre</option>
-          <option value="froid">Bleue, violacée</option>
-        </select>
-      </div>
-
-      <div class="mtc-question">
-        <label>7. ⭐ Enduit de votre langue</label>
-        <select id="q7">
-          <option value="">— Choisir —</option>
-          <option value="normal">Fin, blanc</option>
-          <option value="froid_humidite">Épais, blanc</option>
-          <option value="chaleur_humidite">Épais, jaune</option>
-          <option value="vide_yin">Absent (langue lisse)</option>
-          <option value="vide_yin">Sec, craquelé</option>
-        </select>
-      </div>
-
-      <div class="mtc-question">
-        <label>8. ⭐ Forme de votre langue</label>
-        <select id="q8">
-          <option value="">— Choisir —</option>
-          <option value="normal">Normale</option>
-          <option value="vide_rate">Gonflée, empreintes de dents</option>
-          <option value="vide_yin">Mince, petite</option>
-          <option value="vide_yin">Fissurée</option>
-          <option value="vent_interne">Raide, tremblante</option>
-        </select>
-      </div>
-
-      <div class="mtc-question">
-        <label>9. ⭐ Goût en bouche</label>
-        <select id="q9">
-          <option value="">— Choisir —</option>
-          <option value="chaleur_foie">Amer</option>
-          <option value="humidite_rate">Sucré</option>
-          <option value="foie_estomac">Acide</option>
-          <option value="rein">Salé</option>
-          <option value="poumon">Piquant</option>
-          <option value="chaleur_poumon">Métallique</option>
-          <option value="normal">Aucun goût</option>
-          <option value="urgent">Goût de fer / sang</option>
-        </select>
-      </div>
-
-      <div class="mtc-question">
-        <label>10. Problèmes de foie (colère, yeux, tendons) ?</label>
-        <select id="q10">
-          <option value="">— Choisir —</option>
-          <option value="foie">Oui, souvent en colère</option>
-          <option value="vide_sang">Yeux secs, fatigués</option>
-          <option value="vide_sang">Tendons raides</option>
-          <option value="normal">Non</option>
-        </select>
-      </div>
-
-      <div class="mtc-question">
-        <label>11. Problèmes de cœur (sommeil, palpitations) ?</label>
-        <select id="q11">
-          <option value="">— Choisir —</option>
-          <option value="vide_sang">Palpitations</option>
-          <option value="vide_yin">Insomnie</option>
-          <option value="chaleur">Langue rouge</option>
-          <option value="normal">Non</option>
-        </select>
-      </div>
-
-      <div class="mtc-question">
-        <label>12. Problèmes de rate/estomac (digestion, fatigue) ?</label>
-        <select id="q12">
-          <option value="">— Choisir —</option>
-          <option value="vide_qi">Fatigue après les repas</option>
-          <option value="vide_rate">Ballonnements</option>
-          <option value="humidite">Membres lourds</option>
-          <option value="normal">Non</option>
-        </select>
-      </div>
-
-      <div class="mtc-question">
-        <label>13. Problèmes de poumon (respiration, peau, tristesse) ?</label>
-        <select id="q13">
-          <option value="">— Choisir —</option>
-          <option value="vide_qi">Essoufflement</option>
-          <option value="vide_yin">Peau sèche</option>
-          <option value="vide_qi">Tristesse, chagrin</option>
-          <option value="normal">Non</option>
-        </select>
-      </div>
-
-      <div class="mtc-question">
-        <label>14. Problèmes de rein (dos, urines, peur) ?</label>
-        <select id="q14">
-          <option value="">— Choisir —</option>
-          <option value="vide_qi">Mal de dos</option>
-          <option value="vide_yang">Urines fréquentes</option>
-          <option value="vide_qi">Peur, anxiété</option>
-          <option value="normal">Non</option>
-        </select>
-      </div>
-
-      <div class="mtc-question">
-        <label>15. Depuis combien de temps ?</label>
-        <select id="q15">
-          <option value="">— Choisir —</option>
-          <option value="aigu">Moins d'une semaine</option>
-          <option value="subaigu">1 à 4 semaines</option>
-          <option value="chronique">Plus d'un mois</option>
-          <option value="chronique_profond">Plus de 6 mois</option>
-        </select>
-      </div>
-
-      <div class="mtc-question">
-        <label>16. ⭐ Pouls (à prendre au poignet, côté pouce)</label>
-        <select id="q16">
-          <option value="">— Choisir —</option>
-          <option value="normal">Je sens mon pouls, régulier et modéré</option>
-          <option value="rapide">Rapide (plus de 90 battements/min)</option>
-          <option value="lent">Lent (moins de 60 battements/min)</option>
-          <option value="faible">Faible, difficile à sentir</option>
-          <option value="fort">Fort, tendu, comme une corde</option>
-          <option value="irregulier">Irrégulier (battements inégaux)</option>
-          <option value="ne_sais_pas">Je ne sais pas prendre mon pouls</option>
-        </select>
-      </div>
-
-      <div class="mtc-question">
-        <label>17. ⭐ Urines</label>
-        <select id="q17">
-          <option value="">— Choisir —</option>
-          <option value="normal">Claires, normales, 4-6 fois par jour</option>
-          <option value="jaune_fonce">Jaunes foncées, peu abondantes</option>
-          <option value="claires_abondantes">Très claires, abondantes, fréquentes</option>
-          <option value="rares">Rares (moins de 3 fois par jour)</option>
-          <option value="frequentes_nuit">Fréquentes la nuit (plus de 2 fois)</option>
-          <option value="douloureuses">Douloureuses ou brûlantes</option>
-          <option value="sang">Sang dans les urines</option>
-          <option value="ne_sais_pas">Je ne sais pas</option>
-        </select>
-      </div>
-
-      <div class="mtc-question">
-        <label>18. ⭐ Selles</label>
-        <select id="q18">
-          <option value="">— Choisir —</option>
-          <option value="normal">Normales, 1 fois par jour, bien formées</option>
-          <option value="molles">Molles, pâteuses, non formées</option>
-          <option value="liquides">Liquides (diarrhée)</option>
-          <option value="dures">Dures, sèches, difficiles à évacuer</option>
-          <option value="rares">Rares (moins de 3 fois par semaine)</option>
-          <option value="frequentes">Fréquentes (plus de 3 fois par jour)</option>
-          <option value="noires">Noires (comme du goudron)</option>
-          <option value="sang">Sang dans les selles</option>
-          <option value="ne_sais_pas">Je ne sais pas</option>
-        </select>
-      </div>
-    </div>
-
-    <div class="grille-2">
-      <div>
-        <label>Votre langue</label>
-        <select id="langue-user">
-          <option value="fr">🇫🇷 Français</option>
-          <option value="en">🇬🇧 English</option>
-        </select>
-      </div>
-      <div>
-        <label>Langue du pays</label>
-        <select id="langue-locale">
-          <option value="en">🇬🇧 English</option>
-          <option value="ar">🇲🇦 العربية</option>
-          <option value="wol">🇸🇳 Wolof</option>
-        </select>
-      </div>
-    </div>
-
-    <label>Pays / Région</label>
+    <label id="label-langue" for="langue-global" style="display:block;margin:0 0 8px;color:#aaa;">Langue / Language</label>
+    <select id="langue-global" class="langue-global" aria-label="Langue de l’application">
+      <option value="fr">Français</option><option value="en">English</option>
+      <option value="zh">中文</option><option value="hi">हिन्दी</option>
+      <option value="es">Español</option><option value="ar">العربية</option>
+      <option value="sw">Kiswahili</option><option value="tr">Türkçe</option>
+    </select>
+    <textarea id="saisie" rows="4" placeholder="Ex : J'ai mal à la gorge et de la fièvre depuis 2 jours..."></textarea>
     <select id="region">
       <option value="FR">🇫🇷 France</option>
       <option value="SN">🇸🇳 Sénégal</option>
       <option value="MA">🇲🇦 Maroc</option>
       <option value="default">🌍 Autre / International</option>
     </select>
-
     <button id="btn-envoyer">Analyser ma situation</button>
 
     <p class="avertissement">
@@ -390,62 +147,35 @@
     </p>
   </div>
 
+  <!-- RÉSULTAT -->
   <div class="card cache" id="resultat">
-    <div class="print-header">
-      <h2>Lya — Dossier d'orientation santé</h2>
-      <p>Document généré localement — aucune donnée transmise</p>
-    </div>
     <div id="resultat-contenu"></div>
-    <div class="print-footer">
-      Lya — outil d'orientation santé. Ce document n'est pas un diagnostic médical.
-      En cas d'aggravation, consultez un professionnel de santé ou appelez les urgences.
-    </div>
-    <button id="btn-pdf" class="btn-pdf">📄 Télécharger le dossier PDF</button>
     <button id="btn-nouveau" class="btn-secondaire">Nouvelle analyse</button>
   </div>
 
 </div>
 
 <script>
-// ============================================================
-// LYA v1.2 — TRIAGE + VOYAGE + MTC + PDF
-// ============================================================
+/* ========================================================
+   LYA OFFLINE — NOYAU v1.0-draft
+   Tout est local. Aucune connexion. Aucune collecte.
+   ======================================================== */
 
-// ----- 30 RED FLAGS -----
+/* ---------- 1. RED FLAGS (à valider médicalement) ---------- */
 const RED_FLAGS = [
   { id: "douleur_poitrine", mots: ["douleur poitrine", "mal poitrine", "oppression", "poitrine serrée", "irradie bras", "bras gauche"], message: "Douleur thoracique possiblement grave. Appelez immédiatement les urgences." },
-  { id: "palpitations_malaise", mots: ["cœur qui bat vite", "palpitations", "cœur qui s'emballe", "malaise cardiaque"], message: "Palpitations avec malaise. Consultez en urgence." },
-  { id: "oedeme_poumon", mots: ["ne peut pas s'allonger", "étouffe allongé", "crache mousse", "lèvres bleues"], message: "Signes d'œdème aigu du poumon. Appelez les urgences immédiatement." },
-  { id: "avc", mots: ["visage paralysé", "bras faible", "parole trouble", "bouche tordue", "paralysie"], message: "Signes possibles d'AVC. Appelez les urgences immédiatement." },
-  { id: "perte_connaissance", mots: ["évanoui", "perdu connaissance", "inconscient", "syncope"], message: "Perte de connaissance. Urgence immédiate." },
-  { id: "confusion", mots: ["confus", "désorienté", "ne sais plus où", "délire"], message: "Confusion. Urgence médicale." },
-  { id: "convulsions", mots: ["convulsions", "crise d'épilepsie", "tremble tout", "spasmes"], message: "Convulsions. Appelez les urgences immédiatement." },
-  { id: "mal_tete_brutal", mots: ["mal tête brutal", "pire mal tête", "coup de tonnerre", "mal tête intense soudain"], message: "Mal de tête brutal et intense. Consultez en urgence." },
   { id: "difficulte_respirer", mots: ["difficile respirer", "difficulté respirer", "essoufflement", "étouffe", "respire mal"], message: "Difficulté à respirer. Appelez les urgences." },
-  { id: "detresse_respiratoire", mots: ["ne peut plus respirer", "respire très mal", "lèvres bleues", "suffoque"], message: "Détresse respiratoire. Appelez les urgences immédiatement." },
-  { id: "asthme_grave", mots: ["crise asthme", "asthme grave", "inhalateur ne marche pas"], message: "Crise d'asthme grave. Appelez les urgences." },
-  { id: "toux_sang", mots: ["crache sang", "toux sang", "sang dans crachat"], message: "Toux avec sang. Consultez en urgence." },
-  { id: "douleur_abdo_intense", mots: ["ventre très dur", "douleur ventre intense", "abdomen dur"], message: "Douleur abdominale intense. Consultez en urgence." },
-  { id: "vomissement_sang", mots: ["vomit sang", "vomissement sang", "sang dans vomi"], message: "Vomissements de sang. Urgence immédiate." },
-  { id: "saignement_digestif", mots: ["selles noires", "sang dans selles", "diarrhée sang"], message: "Saignement digestif possible. Consultez en urgence." },
-  { id: "fievre_haute", mots: ["fièvre 40", "fièvre 41", "39.5", "40°", "41°"], message: "Fièvre très élevée. Consultez en urgence." },
-  { id: "fievre_nuque_raide", mots: ["fièvre nuque raide", "nuque raide", "méningite"], message: "Fièvre avec raideur de la nuque. Urgence immédiate." },
-  { id: "fievre_eruption", mots: ["fièvre boutons", "fièvre éruption", "rougeur fièvre"], message: "Fièvre avec éruption cutanée. Consultez en urgence." },
-  { id: "deshydratation", mots: ["ne bois plus", "ne urine plus", "déshydraté", "bouche très sèche"], message: "Déshydratation sévère. Urgence." },
+  { id: "perte_connaissance", mots: ["évanoui", "perdu connaissance", "inconscient", "syncope"], message: "Perte de connaissance. Urgence immédiate." },
   { id: "saignement", mots: ["saigne beaucoup", "hémorragie", "sang abondant", "saignement important"], message: "Saignement important. Urgence immédiate." },
-  { id: "plaie_profonde", mots: ["plaie profonde", "plaie béante", "coupure profonde"], message: "Plaie profonde. Consultez en urgence." },
-  { id: "brulure_grave", mots: ["brûlure grave", "brûlure étendue", "brûlure visage", "brûlure main"], message: "Brûlure grave. Consultez en urgence." },
-  { id: "grossesse_saignement", mots: ["enceinte saigne", "grossesse saignement", "perte sang grossesse"], message: "Saignement pendant la grossesse. Urgence." },
-  { id: "grossesse_douleur", mots: ["enceinte mal ventre", "grossesse douleur ventre"], message: "Douleur abdominale pendant la grossesse. Consultez en urgence." },
-  { id: "perte_liquide_amniotique", mots: ["perte eaux", "liquide amniotique", "eau rompue"], message: "Perte de liquide amniotique. Consultez en urgence." },
-  { id: "bebe_ne_reactit_pas", mots: ["bébé mou", "bébé ne réagit pas", "bébé inconscient"], message: "Bébé ne réagit pas. Appelez les urgences immédiatement." },
-  { id: "fievre_nourrisson", mots: ["bébé fièvre", "nourrisson fièvre", "fièvre bébé 38"], message: "Fièvre chez un nourrisson. Consultez en urgence." },
-  { id: "deshydratation_nourrisson", mots: ["bébé ne boit plus", "bébé ne mouille plus", "bébé déshydraté"], message: "Déshydratation du nourrisson. Urgence." },
-  { id: "idees_suicidaires", mots: ["veux mourir", "suicide", "me tuer", "plus envie de vivre"], message: "Détresse psychologique grave. Appelez le 3114 ou les urgences." },
-  { id: "intoxication", mots: ["trop pris médicament", "overdose", "intoxication"], message: "Intoxication médicamenteuse. Appelez les urgences immédiatement." }
+  { id: "avc", mots: ["visage paralysé", "bras faible", "parole trouble", "bouche tordue", "paralysie"], message: "Signes possibles d'AVC. Appelez les urgences immédiatement." },
+  { id: "confusion", mots: ["confus", "désorienté", "ne sais plus où", "délire"], message: "Confusion. Urgence médicale." },
+  { id: "fievre_haute", mots: ["fièvre 40", "fièvre 41", "39.5", "40°", "41°"], message: "Fièvre très élevée. Consultez en urgence." },
+  { id: "deshydratation", mots: ["ne bois plus", "ne urine plus", "déshydraté", "bouche très sèche"], message: "Déshydratation sévère. Urgence." },
+  { id: "douleur_abdo_intense", mots: ["ventre très dur", "douleur ventre intense", "abdomen dur"], message: "Douleur abdominale intense. Consultez en urgence." },
+  { id: "grossesse_saignement", mots: ["enceinte saigne", "grossesse saignement", "perte sang grossesse"], message: "Saignement pendant la grossesse. Urgence." }
 ];
 
-// ----- 6 YELLOW FLAGS -----
+/* ---------- 2. YELLOW FLAGS ---------- */
 const YELLOW_FLAGS = [
   { id: "fievre_moderee", mots: ["fièvre", "fievre", "38", "38.5", "39"], message: "Fièvre modérée. Surveillez, consultez si elle persiste plus de 3 jours ou dépasse 39°C." },
   { id: "mal_gorge", mots: ["mal gorge", "gorge", "angine", "avaler"], message: "Douleur de gorge. Repos, hydratation. Consultez si fièvre > 39°C ou difficulté à avaler." },
@@ -455,7 +185,7 @@ const YELLOW_FLAGS = [
   { id: "mal_tete", mots: ["mal tête", "migraine", "céphalée"], message: "Mal de tête. Repos, hydratation. Consultez si brutal ou avec fièvre." }
 ];
 
-// ----- NUMÉROS -----
+/* ---------- 3. NUMÉROS D'URGENCE ---------- */
 const NUMEROS = {
   FR: { samu: "15", pompiers: "18", europe: "112" },
   SN: { samu: "1515", pompiers: "18" },
@@ -463,318 +193,566 @@ const NUMEROS = {
   default: { europe: "112", international: "112" }
 };
 
-// ----- PHRASES (50) -----
+/* ---------- 4. PHRASES À MONTRER ---------- */
 const PHRASES = {
-  douleur_poitrine: { fr: "J'ai une douleur forte dans la poitrine. Appelez les urgences.", en: "I have severe chest pain. Call emergency services.", ar: "لدي ألم شديد في الصدر. اتصلوا بالطوارئ.", wol: "Sama xol bi dafa metti lool. Waxal ndank." },
-  palpitations_malaise: { fr: "J'ai des palpitations et un malaise. Appelez les urgences.", en: "I have palpitations and feel faint. Call emergency services.", ar: "لدي خفقان في القلب وإغماء. اتصلوا بالطوارئ.", wol: "Sama xol bi dafa daw, te sama yaram dafa sonn. Waxal ndank." },
-  oedeme_poumon: { fr: "Je ne peux pas m'allonger, j'étouffe. Appelez les urgences.", en: "I cannot lie down, I am suffocating. Call emergency services.", ar: "لا أستطيع الاستلقاء، أنا أختنق. اتصلوا بالطوارئ.", wol: "Manuma nànn, sama xol bi dafa tëx. Waxal ndank." },
-  avc: { fr: "Mon visage est paralysé, je ne peux pas parler. Appelez les urgences.", en: "My face is paralyzed, I cannot speak. Call emergency services.", ar: "وجهي مشلول، لا أستطيع الكلام. اتصلوا بالطوارئ.", wol: "Sama kanam dafa tëx, manuma wax. Waxal ndank." },
-  perte_connaissance: { fr: "J'ai perdu connaissance. Appelez les urgences.", en: "I lost consciousness. Call emergency services.", ar: "فقدت الوعي. اتصلوا بالطوارئ.", wol: "Sama xel bi dafa dem. Waxal ndank." },
-  confusion: { fr: "Je suis confus, je ne sais plus où je suis. Appelez les urgences.", en: "I am confused, I don't know where I am. Call emergency services.", ar: "أنا مشوش، لا أعرف أين أنا. اتصلوا بالطوارئ.", wol: "Sama xel bi dafa jaar, xamuma fu ma nekk. Waxal ndank." },
-  convulsions: { fr: "J'ai des convulsions. Appelez les urgences.", en: "I am having convulsions. Call emergency services.", ar: "لدي تشنجات. اتصلوا بالطوارئ.", wol: "Sama yaram dafa yengu. Waxal ndank." },
-  mal_tete_brutal: { fr: "J'ai un mal de tête brutal et intense. Consultez en urgence.", en: "I have a sudden severe headache. Seek emergency care.", ar: "لدي صداع شديد ومفاجئ. اطلبوا الرعاية الطارئة.", wol: "Sama bopp dafa metti lool bu gaaw. Waxal ndank." },
-  difficulte_respirer: { fr: "J'ai du mal à respirer. Appelez les urgences.", en: "I have difficulty breathing. Call emergency services.", ar: "أجد صعوبة في التنفس. اتصلوا بالطوارئ.", wol: "Maa ngi bëgg di wommat, manuma. Waxal ndank." },
-  detresse_respiratoire: { fr: "Je ne peux plus respirer. Appelez les urgences.", en: "I can't breathe anymore. Call emergency services.", ar: "لم أعد أستطيع التنفس. اتصلوا بالطوارئ.", wol: "Manuma wommat. Waxal ndank." },
-  asthme_grave: { fr: "J'ai une crise d'asthme grave, mon inhalateur ne marche pas. Appelez les urgences.", en: "I have a severe asthma attack, my inhaler isn't working. Call emergency services.", ar: "لدي نوبة ربو شديدة، بخاخي لا يعمل. اتصلوا بالطوارئ.", wol: "Sama asthme dafa naqar, sama inhalateur doxul. Waxal ndank." },
-  toux_sang: { fr: "Je tousse du sang. Consultez en urgence.", en: "I am coughing blood. Seek emergency care.", ar: "أسعل دماً. اطلبوا الرعاية الطارئة.", wol: "Maa ngi di tog, te dereet bi dafa génn. Waxal ndank." },
-  douleur_abdo_intense: { fr: "J'ai une douleur intense au ventre, il est très dur. Consultez en urgence.", en: "I have severe abdominal pain, my stomach is very hard. Seek emergency care.", ar: "لدي ألم شديد في البطن، بطني صلب جداً. اطلبوا الرعاية الطارئة.", wol: "Sama biir dafa metti lool, te dafa dëgër. Waxal ndank." },
-  vomissement_sang: { fr: "Je vomis du sang. Appelez les urgences.", en: "I am vomiting blood. Call emergency services.", ar: "أنا أتقيأ دماً. اتصلوا بالطوارئ.", wol: "Maa ngi di fàq dereet. Waxal ndank." },
-  saignement_digestif: { fr: "J'ai des selles noires ou du sang dans les selles. Consultez en urgence.", en: "I have black stools or blood in my stool. Seek emergency care.", ar: "لدي براز أسود أو دم في البراز. اطلبوا الرعاية الطارئة.", wol: "Sama selle dafa ñuul walla am dereet. Waxal ndank." },
-  fievre_haute: { fr: "J'ai une fièvre très élevée (plus de 39,5°C). Consultez en urgence.", en: "I have a very high fever (above 39.5°C). Seek emergency care.", ar: "لدي حمى شديدة جداً (أكثر من 39.5 درجة). اطلبوا الرعاية الطارئة.", wol: "Mbaam xam naa lool (39.5°C). Waxal ndank." },
-  fievre_moderee: { fr: "J'ai de la fièvre depuis deux jours. Que puis-je faire ?", en: "I have had a fever for two days. What can I do?", ar: "لدي حمى منذ يومين. ماذا يمكنني أن أفعل؟", wol: "Mbaam xam naa ñaari fan. Lan ma man naa def ?" },
-  fievre_nuque_raide: { fr: "J'ai de la fièvre et une raideur de la nuque. Appelez les urgences.", en: "I have fever and a stiff neck. Call emergency services.", ar: "لدي حمى وتيبس في الرقبة. اتصلوا بالطوارئ.", wol: "Mbaam xam naa, te sama bopp dafa dëgër. Waxal ndank." },
-  fievre_eruption: { fr: "J'ai de la fièvre et des boutons sur la peau. Consultez en urgence.", en: "I have fever and a skin rash. Seek emergency care.", ar: "لدي حمى وطفح جلدي. اطلبوا الرعاية الطارئة.", wol: "Mbaam xam naa, te sama der am na ñuul. Waxal ndank." },
-  saignement: { fr: "Je saigne beaucoup, je n'arrive pas à arrêter. Appelez les urgences.", en: "I am bleeding heavily, I can't stop it. Call emergency services.", ar: "أنزف كثيراً، لا أستطيع إيقافه. اتصلوا بالطوارئ.", wol: "Maa ngi di dereet lool, manuma taxawal. Waxal ndank." },
-  plaie_profonde: { fr: "J'ai une plaie profonde. Consultez en urgence.", en: "I have a deep wound. Seek emergency care.", ar: "لدي جرح عميق. اطلبوا الرعاية الطارئة.", wol: "Sama der dafa tëx lool. Waxal ndank." },
-  brulure_grave: { fr: "J'ai une brûlure grave. Consultez en urgence.", en: "I have a severe burn. Seek emergency care.", ar: "لدي حرق شديد. اطلبوا الرعاية الطارئة.", wol: "Sama yaram dafa naqar lool. Waxal ndank." },
-  grossesse_saignement: { fr: "Je suis enceinte et je saigne. Appelez les urgences.", en: "I am pregnant and bleeding. Call emergency services.", ar: "أنا حامل وأنزف. اتصلوا بالطوارئ.", wol: "Maa ngi am doom, te maa ngi di dereet. Waxal ndank." },
-  grossesse_douleur: { fr: "Je suis enceinte et j'ai mal au ventre. Consultez en urgence.", en: "I am pregnant and have abdominal pain. Seek emergency care.", ar: "أنا حامل ولدي ألم في البطن. اطلبوا الرعاية الطارئة.", wol: "Maa ngi am doom, te sama biir dafa metti. Waxal ndank." },
-  perte_liquide_amniotique: { fr: "J'ai perdu les eaux. Consultez en urgence.", en: "My water broke. Seek emergency care.", ar: "انفجر كيس الماء. اطلبوا الرعاية الطارئة.", wol: "Sama ndox bi dafa dem. Waxal ndank." },
-  bebe_ne_reactit_pas: { fr: "Mon bébé ne réagit pas. Appelez les urgences.", en: "My baby is not responding. Call emergency services.", ar: "طفلي لا يستجيب. اتصلوا بالطوارئ.", wol: "Sama doom dafa nopp, doxul. Waxal ndank." },
-  fievre_nourrisson: { fr: "Mon bébé a de la fièvre. Consultez en urgence.", en: "My baby has a fever. Seek emergency care.", ar: "طفلي لديه حمى. اطلبوا الرعاية الطارئة.", wol: "Sama doom am na mbaam. Waxal ndank." },
-  deshydratation_nourrisson: { fr: "Mon bébé ne boit plus et ne mouille plus ses couches. Urgence.", en: "My baby won't drink and has no wet diapers. Emergency.", ar: "طفلي لا يشرب ولا يبلل حفاضاته. طارئ.", wol: "Sama doom du naan, te du naan ndox. Waxal ndank." },
-  idees_suicidaires: { fr: "J'ai des idées suicidaires. Appelez le 3114 ou les urgences.", en: "I have suicidal thoughts. Call 3114 or emergency services.", ar: "لدي أفكار انتحارية. اتصلوا بـ 3114 أو الطوارئ.", wol: "Maa ngi xalaat nànk. Wax 3114 walla ndank." },
-  intoxication: { fr: "J'ai pris trop de médicaments (overdose). Appelez les urgences.", en: "I took too many pills (overdose). Call emergency services.", ar: "تناولت الكثير من الأدوية (جرعة زائدة). اتصلوا بالطوارئ.", wol: "Maa ngi leen naan lool. Waxal ndank." },
-  fatigue: { fr: "Je me sens très fatigué depuis une semaine. Que me conseillez-vous ?", en: "I have been feeling very tired for a week. What do you recommend?", ar: "أشعر بتعب شديد منذ أسبوع. ماذا تنصحونني؟", wol: "Sama yaram dafa sonn lool ñaari ayu-bés. Lan nga ma digal ?" },
-  mal_gorge: { fr: "J'ai mal à la gorge et de la fièvre. Que me conseillez-vous ?", en: "I have a sore throat and fever. What do you recommend?", ar: "لدي ألم في الحلق وحمى. ماذا تنصحونني؟", wol: "Sama gàddaay dafa metti, te mbaam xam naa. Lan nga ma digal ?" },
-  mal_tete: { fr: "J'ai mal à la tête. Que me conseillez-vous ?", en: "I have a headache. What do you recommend?", ar: "لدي صداع. ماذا تنصحونني؟", wol: "Sama bopp dafa metti. Lan nga ma digal ?" },
-  deshydratation: { fr: "Je suis déshydraté (je ne bois plus, je n'urine plus). Urgence.", en: "I am dehydrated (I can't drink, I don't urinate). Emergency.", ar: "أنا أعاني من الجفاف (لا أشرب، لا أتبول). طارئ.", wol: "Sama yaram dafa mar. Waxal ndank." },
-  allergie: { fr: "J'ai une réaction allergique. Que faire ?", en: "I am having an allergic reaction. What should I do?", ar: "لدي رد فعل تحسسي. ماذا أفعل؟", wol: "Sama yaram dafa naqar. Lan ma war def ?" },
-  toux: { fr: "J'ai une toux persistante. Que me conseillez-vous ?", en: "I have a persistent cough. What do you recommend?", ar: "لدي سعال مستمر. ماذا تنصحونني؟", wol: "Sama tog dafa sax. Lan nga ma digal ?" },
-  essoufflement: { fr: "Je suis essoufflé même au repos. Que faire ?", en: "I am short of breath even at rest. What should I do?", ar: "أنا ضيق التنفس حتى في الراحة. ماذا أفعل؟", wol: "Sama xol bi dafa tëx bu ma nopp. Lan ma war def ?" },
-  digestion: { fr: "J'ai des troubles digestifs (nausées, diarrhée, constipation). Que faire ?", en: "I have digestive issues (nausea, diarrhea, constipation). What should I do?", ar: "لدي مشاكل في الهضم (غثيان، إسهال، إمساك). ماذا أفعل؟", wol: "Sama biir dafa dox bu baax. Lan ma war def ?" },
-  diarrhee: { fr: "J'ai de la diarrhée depuis plusieurs jours. Que faire ?", en: "I have had diarrhea for several days. What should I do?", ar: "لدي إسهال منذ عدة أيام. ماذا أفعل؟", wol: "Sama biir dafa dox ndànk ñaari fan. Lan ma war def ?" },
-  nausee: { fr: "J'ai des nausées et je vomis. Que faire ?", en: "I feel nauseous and I am vomiting. What should I do?", ar: "أشعر بالغثيان وأتقيأ. ماذا أفعل؟", wol: "Sama biir dafa jax, te maa ngi di fàq. Lan ma war def ?" }
+  douleur_poitrine: {
+    fr: "J'ai une douleur forte dans la poitrine. Appelez les urgences.",
+    en: "I have severe chest pain. Call emergency services."
+  },
+  difficulte_respirer: {
+    fr: "J'ai du mal à respirer. Appelez les urgences.",
+    en: "I have difficulty breathing. Call emergency services."
+  },
+  mal_gorge: {
+    fr: "J'ai mal à la gorge et de la fièvre. Que me conseillez-vous ?",
+    en: "I have a sore throat and fever. What do you recommend?"
+  },
+  fievre_moderee: {
+    fr: "J'ai de la fièvre depuis deux jours. Que puis-je faire ?",
+    en: "I have had a fever for two days. What can I do?"
+  },
+  fatigue: {
+    fr: "Je me sens très fatigué depuis une semaine. Que me conseillez-vous ?",
+    en: "I have been feeling very tired for a week. What do you recommend?"
+  }
 };
 
-// ----- INTERPRÉTATION POULS -----
-const POULS_INTERPRETATION = {
-  rapide: { signification: "Chaleur", profils: ["chaleur", "vide_yin"] },
-  lent: { signification: "Froid", profils: ["froid", "vide_yang"] },
-  faible: { signification: "Vide (Qi, Sang, Yin ou Yang)", profils: ["vide_qi", "vide_sang"] },
-  fort: { signification: "Plénitude / Stagnation", profils: ["foie", "stagnation_sang"] },
-  irregulier: { signification: "⚠️ À surveiller — peut être cardiaque", profils: [] },
-  normal: { signification: "Équilibre", profils: [] },
-  ne_sais_pas: { signification: "Non renseigné", profils: [] }
-};
+/* ---------- 5. MOTEUR DE TRIAGE ---------- */
+function normaliser(texte) {
+  return texte.toLowerCase()
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9\s]/g, ' ');
+}
 
-// ----- INTERPRÉTATION URINES -----
-const URINES_INTERPRETATION = {
-  jaune_fonce: { signification: "Chaleur / Vide de Yin", profils: ["chaleur", "vide_yin"], renvoi: null },
-  claires_abondantes: { signification: "Vide de Yang / Froid", profils: ["vide_yang", "froid"], renvoi: null },
-  rares: { signification: "Vide de Yin / Déshydratation", profils: ["vide_yin"], renvoi: "Buvez davantage. Si la raréfaction persiste, consultez." },
-  frequentes_nuit: { signification: "Vide de Yang / Rein", profils: ["vide_yang", "vide_qi"], renvoi: null },
-  douloureuses: { signification: "⚠️ Infection urinaire possible", profils: [], renvoi: "Consultez un médecin (infection urinaire probable)." },
-  sang: { signification: "⚠️ Signe grave", profils: [], renvoi: "URGENT — Consultez immédiatement un médecin." },
-  normal: { signification: "Équilibre", profils: [], renvoi: null },
-  ne_sais_pas: { signification: "Non renseigné", profils: [], renvoi: null }
-};
-
-// ----- INTERPRÉTATION SELLES -----
-const SELLES_INTERPRETATION = {
-  molles: { signification: "Vide de Rate / Humidité", profils: ["humidite", "vide_qi"], renvoi: null },
-  liquides: { signification: "Froid / Vide de Rate", profils: ["froid", "vide_rate"], renvoi: "Hydratez-vous. Si la diarrhée dure plus de 2 jours, consultez." },
-  dures: { signification: "Chaleur / Vide de Yin", profils: ["chaleur", "vide_yin"], renvoi: null },
-  rares: { signification: "Chaleur / Vide de Yin / Stagnation", profils: ["chaleur", "vide_yin"], renvoi: "Buvez davantage, mangez des fibres. Si la constipation dure, consultez." },
-  frequentes: { signification: "Vide de Rate / Froid", profils: ["vide_qi", "froid"], renvoi: null },
-  noires: { signification: "⚠️ Signe grave (saignement digestif)", profils: [], renvoi: "URGENT — Consultez immédiatement un médecin." },
-  sang: { signification: "⚠️ Signe grave (saignement digestif)", profils: [], renvoi: "URGENT — Consultez immédiatement un médecin." },
-  normal: { signification: "Équilibre", profils: [], renvoi: null },
-  ne_sais_pas: { signification: "Non renseigné", profils: [], renvoi: null }
-};
-
-// ----- 10 PROFILS MTC -----
-const PROFILS_MTC = {
-  vide_qi: { nom: "Vide de Qi", description: "Fatigue, manque d'énergie, digestion lente. Le Qi circule mal.", alimentation: "Repas chauds et cuits, riz, patate douce, gingembre. Éviter le cru et le froid.", hygiene: "Repos régulier, coucher tôt, respiration abdominale 5 min matin et soir.", points: "Zusanli (ST36) — 1 min chaque jambe. Sanyinjiao (SP6) — ⚠️ contre-indiqué grossesse.", renvoi: "Si fatigue > 2 semaines, consultez un médecin." },
-  vide_yang: { nom: "Vide de Yang", description: "Froid, mains et pieds froids, langue pâle. Le Yang ne réchauffe plus.", alimentation: "Aliments chauds, épices douces (cannelle, gingembre), viande mijotée. Éviter le froid.", hygiene: "Couverture, chaleur, mouvement doux (marche), pas de bain froid.", points: "Guanyuan (CV4) — ⚠️ contre-indiqué grossesse. Taixi (KI3) — 1 min chaque pied.", renvoi: "Si frilosité permanente, consultez un praticien MTC." },
-  vide_yin: { nom: "Vide de Yin", description: "Chaleur, bouche sèche, langue rouge sans enduit. Le Yin ne rafraîchit plus.", alimentation: "Aliments frais (concombre, pastèque, poire), hydratation abondante. Éviter épices et alcool.", hygiene: "Repos, éviter les efforts intenses le soir, sommeil régulier.", points: "Taixi (KI3) — 1 min chaque pied. Sanyinjiao (SP6) — ⚠️ grossesse.", renvoi: "Si chaleur persistante, consultez un praticien MTC." },
-  chaleur: { nom: "Chaleur", description: "Langue rouge, enduit jaune, goût amer. La chaleur est installée.", alimentation: "Aliments frais (légumes verts, fruits), thé vert. Éviter épices, alcool, friture.", hygiene: "Éviter le soleil direct, repos, hydratation.", points: "Taichong (LR3) — 1 min chaque pied. Neiguan (PC6) — 1 min chaque poignet.", renvoi: "Si fièvre ou chaleur intense, consultez un médecin." },
-  froid: { nom: "Froid", description: "Langue pâle, enduit blanc, goût sucré. Le froid est installé.", alimentation: "Aliments chauds, gingembre, cannelle, soupes. Éviter le cru et le froid.", hygiene: "Chaleur, couverture, mouvement doux.", points: "Zusanli (ST36) — 1 min chaque jambe. Guanyuan (CV4) — ⚠️ grossesse.", renvoi: "Si frilosité persistante, consultez un praticien MTC." },
-  humidite: { nom: "Humidité", description: "Langue gonflée, enduit épais, goût sucré. L'humidité stagne.", alimentation: "Aliments secs et cuits, céréales, légumes. Éviter laitages, sucres, crudités.", hygiene: "Mouvement, éviter l'humidité, aérer.", points: "Zusanli (ST36) — 1 min chaque jambe. Sanyinjiao (SP6) — ⚠️ grossesse.", renvoi: "Si lourdeur persistante, consultez un praticien MTC." },
-  foie: { nom: "Stagnation de Qi du Foie", description: "Stress, colère, goût acide. Le Qi du Foie stagne.", alimentation: "Aliments acidulés (citron), légumes verts, thé vert. Éviter alcool et friture.", hygiene: "Mouvement, respiration, relaxation, éviter la colère.", points: "Taichong (LR3) — 1 min chaque pied. Qimen (LR14) — 1 min.", renvoi: "Si stress intense ou dépression, consultez un professionnel." },
-  stagnation_sang: { nom: "Stagnation de Sang", description: "Langue pourpre, douleurs fixes. Le Sang circule mal.", alimentation: "Aliments rouges (betterave, grenade), gingembre, curcuma. Éviter le froid.", hygiene: "Mouvement régulier, éviter l'immobilité.", points: "Taichong (LR3) — 1 min chaque pied. Xuehai (SP10) — 1 min.", renvoi: "⚠️ Si douleur thoracique, appelez les urgences." },
-  vide_sang: { nom: "Vide de Sang", description: "Langue pâle et mince, fatigue, yeux secs. Le Sang est insuffisant.", alimentation: "Aliments riches en fer (viande rouge, lentilles, épinards), fruits secs.", hygiene: "Repos, sommeil régulier, éviter le surmenage.", points: "Zusanli (ST36) — 1 min chaque jambe. Xuehai (SP10) — 1 min.", renvoi: "Si fatigue intense, consultez un médecin (anémie possible)." },
-  vent_interne: { nom: "⚠️ Vent interne — CONSULTER", description: "Langue raide, tremblements, vertiges. Peut être grave.", alimentation: "—", hygiene: "—", points: "—", renvoi: "⚠️ Consultez un médecin immédiatement. Le Vent interne peut être un signe neurologique grave." }
-};
-
-// ----- EXTRAITS CARNET DE LYA -----
-const CARNET_EXTRAITS = {
-  vide_qi: { titre: "Chapitre 3 — La force qui manque", extrait: "Lya s'assit au bord du champ. Ses jambes ne la portaient plus. Lian s'approcha, s'accroupit près d'elle. — Ton Qi ne circule plus, dit-il doucement. Ce n'est pas une faiblesse. C'est un appel. Le corps demande du repos, pas de la volonté. — Mais je ne peux pas m'arrêter, murmura Lya. — Alors tu t'arrêteras encore plus longtemps, plus tard. Le Qi ne se force pas. Il se nourrit.", exercice: "Avant chaque repas, posez vos deux mains sur votre ventre. Respirez trois fois lentement. Mangez chaud. Buvez tiède.", piste: "Le Vide de Qi se nourrit de repos, de chaleur et de régularité. Pas de performance." },
-  vide_yang: { titre: "Chapitre 5 — Le feu qui s'éteint", extrait: "La grand-mère avait allumé le feu. Lya tendit les mains vers les flammes. — Tu as froid partout, dit la vieille femme. Même dans tes os. — Oui, admit Lya. — Alors il faut rallumer le feu intérieur. Pas avec des flammes. Avec de la chaleur douce, des épices, du temps. Le Yang ne revient pas vite. Mais il revient.", exercice: "Chaque matin, frottez vos mains l'une contre l'autre jusqu'à sentir la chaleur. Posez-les sur votre bas-ventre. Respirez 5 fois. Couvrez-vous.", piste: "Le Vide de Yang se réchauffe par l'alimentation chaude, les épices douces et la protection contre le froid." },
-  vide_yin: { titre: "Chapitre 7 — La soif qui ne s'éteint pas", extrait: "Lya but un verre d'eau. Puis un autre. La soif restait. — Ton Yin est comme un puits à sec, dit Lian. Tu as beau verser de l'eau, le puits ne se remplit pas. Il faut laisser le temps à la terre de boire. — Combien de temps ? — Le temps que tu as pris pour l'épuiser.", exercice: "Buvez de l'eau tiède, par petites gorgées, tout au long de la journée. Évitez les épices, l'alcool et le café le soir. Couchez-vous avant 23 h.", piste: "Le Vide de Yin se restaure par l'hydratation, le repos et la fraîcheur. Pas par l'excès d'activité." },
-  chaleur: { titre: "Chapitre 9 — Le feu dans la gorge", extrait: "Lya avait la gorge en feu. Elle voulut boire froid. Lian l'arrêta. — Le froid éteint le feu, mais il laisse la cendre. Ce qu'il faut, c'est retirer le bois. — Quel bois ? — La colère, les épices, l'alcool, le manque de sommeil. Le feu ne s'éteint pas en le combattant. Il s'éteint en le laissant sans nourriture.", exercice: "Pendant 3 jours, évitez épices, alcool, café. Buvez des infusions tièdes de menthe ou de chrysanthème. Couchez-vous tôt.", piste: "La Chaleur se calme par l'alimentation fraîche, l'hydratation et le repos. Pas par le froid violent." },
-  froid: { titre: "Chapitre 11 — L'hiver intérieur", extrait: "Lya claquait des dents. Le feu était pourtant allumé. — Le froid n'est pas dehors, dit Lian. Il est dedans. Tu as trop mangé de cru, trop bu de froid, trop dormi sans couverture. — Je ne savais pas. — Personne ne sait. On apprend.", exercice: "Pendant 5 jours, mangez chaud à chaque repas. Ajoutez gingembre et cannelle. Couvrez-vous la nuit. Évitez les boissons froides.", piste: "Le Froid se réchauffe par l'alimentation cuite, les épices et la protection contre le froid extérieur." },
-  humidite: { titre: "Chapitre 13 — Le poids de l'eau", extrait: "Lya se sentait lourde, comme si elle portait de l'eau dans ses membres. — C'est l'humidité, dit la grand-mère. Elle entre par les laitages, les sucres, le cru. Elle sort par le mouvement, les céréales, la chaleur. — Comment je la fais sortir ? — En bougeant. En mangeant sec. En laissant le temps.", exercice: "Pendant 5 jours : pas de laitages, pas de sucre ajouté, pas de crudités. Mangez cuit et sec. Marchez 20 min par jour.", piste: "L'Humidité se résorbe par le mouvement, l'alimentation sèche et cuite, et l'éviction des laitages." },
-  foie: { titre: "Chapitre 15 — La colère qui monte", extrait: "Lya sentait une boule dans la gorge. Elle ne savait pas si c'était de la colère ou de la tristesse. — C'est les deux, dit Lian. Le Foie porte la colère, le Poumon porte la tristesse. Quand l'un crie, l'autre se tait. — Et comment je fais ? — Tu respires. Tu bouges. Tu parles. Le Qi du Foie a besoin de sortir, pas de s'accumuler.", exercice: "Chaque matin : 5 min de respiration abdominale. Chaque soir : 10 min de marche lente. Exprimez une émotion par jour (parler, écrire, marcher).", piste: "La Stagnation de Qi du Foie se libère par le mouvement, la respiration et l'expression des émotions." },
-  stagnation_sang: { titre: "Chapitre 17 — Le sang qui ne circule pas", extrait: "Lya avait des bleus sans savoir pourquoi. — Le Sang stagne, dit Lian. Il ne circule plus assez. Il faut le réveiller. — Comment ? — Par le mouvement doux, l'alimentation rouge, la chaleur. Pas par le repos. Le repos aggrave la stagnation.", exercice: "Marchez 20 min par jour. Ajoutez betterave, grenade, gingembre à votre alimentation. Évitez l'immobilité prolongée.", piste: "La Stagnation de Sang se réveille par le mouvement, les aliments rouges et la chaleur douce." },
-  vide_sang: { titre: "Chapitre 19 — La pâleur", extrait: "Lya avait les lèvres pâles, les yeux secs. — Ton Sang est insuffisant, dit la grand-mère. Il faut le nourrir. — Avec quoi ? — Avec du fer, du repos, de la douceur. Le Sang ne se force pas. Il se nourrit.", exercice: "Mangez viande rouge, lentilles, épinards, fruits secs. Couchez-vous avant 23 h. Évitez le surmenage.", piste: "Le Vide de Sang se nourrit par l'alimentation riche en fer, le repos et la douceur. Consultez si fatigue intense (anémie possible)." },
-  vent_interne: { titre: "Chapitre 21 — Le vent qui tourne", extrait: "Lya tremblait. Ses mains, sa tête, tout bougeait. — C'est le Vent interne, dit Lian gravement. Ce n'est pas pour moi. Va voir un médecin. — Mais tu peux m'aider ? — Je peux t'accompagner. Pas te soigner. Le Vent interne peut être grave. Il faut un médecin.", exercice: "Ne prenez aucun risque. Consultez un médecin immédiatement. Le Vent interne peut être un signe neurologique grave.", piste: "⚠️ Le Vent interne nécessite un avis médical. Lya ne propose pas de piste MTC pour ce profil." }
-};
-
-// ----- TRIAGE -----
-function normaliser(t) { return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9\s]/g, ' '); }
-
-function detecterNiveau(texte) {
-  const t = normaliser(texte);
-  for (const flag of RED_FLAGS) for (const mot of flag.mots) if (t.includes(normaliser(mot))) return { niveau: 'rouge', flag };
-  for (const flag of YELLOW_FLAGS) for (const mot of flag.mots) if (t.includes(normaliser(mot))) return { niveau: 'jaune', flag };
+function detecterNiveau(texteUtilisateur) {
+  const t = normaliser(texteUtilisateur);
+  for (const flag of RED_FLAGS) {
+    for (const mot of flag.mots) {
+      if (t.includes(normaliser(mot))) return { niveau: 'rouge', flag };
+    }
+  }
+  for (const flag of YELLOW_FLAGS) {
+    for (const mot of flag.mots) {
+      if (t.includes(normaliser(mot))) return { niveau: 'jaune', flag };
+    }
+  }
   return { niveau: 'vert', flag: null };
 }
 
 function construireReponse(texte, region) {
   const { niveau, flag } = detecterNiveau(texte);
   const numeros = NUMEROS[region] || NUMEROS['default'];
-  if (niveau === 'rouge') return { niveau: 'rouge', titre: '🔴 URGENCE', message: flag.message, action: 'Appelez immédiatement les urgences. Ne conduisez pas. Asseyez-vous et déverrouillez votre porte.', numeros, phrase: flag.id };
-  if (niveau === 'jaune') return { niveau: 'jaune', titre: '🟡 SURVEILLANCE', message: flag.message, action: 'Repos, hydratation. Consultez si aggravation ou persistance.', numeros, phrase: flag.id };
-  return { niveau: 'vert', titre: "🟢 PAS D'URGENCE DÉTECTÉE", message: "Aucun signe d'alerte détecté dans votre description. Prenez soin de vous : repos, hydratation, alimentation simple.", action: "Si les symptômes persistent ou s'aggravent, consultez un professionnel de santé.", numeros, phrase: null };
-}
 
-// ----- AFFICHAGE TRIAGE -----
-function afficherResultat(rep, accesGratuit) {
-  const container = document.getElementById('resultat-contenu');
-  const classes = { rouge: 'niveau-rouge', jaune: 'niveau-jaune', vert: 'niveau-vert' };
-  let html = `<div class="${classes[rep.niveau]}"><div class="niveau-titre">${rep.titre}</div><div class="niveau-message">${rep.message}</div><div class="niveau-action">${rep.action}</div>`;
-  if (rep.numeros) { html += `<div class="numeros">📞 `; if (rep.numeros.samu) html += `SAMU : ${rep.numeros.samu} `; if (rep.numeros.pompiers) html += `| Pompiers : ${rep.numeros.pompiers} `; if (rep.numeros.europe) html += `| Europe : ${rep.numeros.europe}`; html += `</div>`; }
-  if (rep.phrase && PHRASES[rep.phrase]) {
-    const p = PHRASES[rep.phrase];
-    html += `<div class="phrase-bloc">`;
-    if (p.fr) html += `<div class="phrase-langue">🇫🇷 Français</div><div class="phrase-texte">${p.fr}</div>`;
-    if (p.en) html += `<div class="phrase-langue" style="margin-top:10px">🇬🇧 English</div><div class="phrase-texte">${p.en}</div>`;
-    if (p.ar) html += `<div class="phrase-langue" style="margin-top:10px">🇲🇦 العربية</div><div class="phrase-texte phrase-texte-arabe">${p.ar}</div>`;
-    if (p.wol) html += `<div class="phrase-langue" style="margin-top:10px">🇸🇳 Wolof</div><div class="phrase-texte">${p.wol}</div>`;
-    html += `</div>`;
+  if (niveau === 'rouge') {
+    return {
+      niveau: 'rouge', titre: '🔴 URGENCE',
+      message: flag.message,
+      action: 'Appelez immédiatement les urgences. Ne conduisez pas. Asseyez-vous et déverrouillez votre porte.',
+      numeros, phrase: flag.id
+    };
   }
-  if (rep.niveau === 'rouge') {
-    html += `<p class="avertissement" style="color:#e63946; font-weight:600;">Ne payez rien. Appelez les urgences maintenant.</p>`;
-  } else if (accesGratuit) {
-    html += `<div class="acces-gratuit"><div class="acces-gratuit-titre">✅ Accès gratuit activé</div><div class="paywall-desc">Vous avez accès à la réponse complète. Aucune condition. Prenez soin de vous.</div></div>`;
-    html += `<div class="paywall" style="background:#0f1a0f; border-color:#2a9d8f;"><div class="paywall-titre" style="color:#2a9d8f;">Réponse complète Lya</div><div class="paywall-desc">Plan d'action détaillé, dossier PDF, suivi 48 h.<br><span style="color:#2a9d8f;">Accès gratuit — solidarité Lya.</span></div></div>`;
-  } else {
-    html += `<div class="paywall"><div class="paywall-titre">Réponse complète Lya — 5 $</div><div class="paywall-desc">Plan d'action détaillé, dossier PDF, suivi 48 h.</div><button disabled style="opacity:0.5">Bientôt disponible</button><button class="btn-gratuit" id="btn-gratuit">Je ne peux pas payer — accès gratuit</button></div>`;
+  if (niveau === 'jaune') {
+    return {
+      niveau: 'jaune', titre: '🟡 SURVEILLANCE',
+      message: flag.message,
+      action: 'Repos, hydratation. Consultez si aggravation ou persistance.',
+      numeros, phrase: flag.id
+    };
   }
-  html += `<p class="avertissement-print">⚠️ Ce document est une orientation, pas un diagnostic médical. En cas d'aggravation, consultez un professionnel de santé ou appelez les urgences. Aucune donnée n'a été transmise — tout a été généré sur votre appareil.</p>`;
-  html += `</div>`;
-  container.innerHTML = html;
-  document.getElementById('accueil').classList.add('cache');
-  document.getElementById('resultat').classList.remove('cache');
-  const btnGratuit = document.getElementById('btn-gratuit');
-  if (btnGratuit) btnGratuit.addEventListener('click', () => afficherResultat(rep, true));
-}
-
-// ----- ANALYSE MTC -----
-function analyserMTC() {
-  const reponses = {};
-  for (let i = 1; i <= 18; i++) {
-    const el = document.getElementById('q' + i);
-    if (el) { const val = el.value; if (val) reponses['q' + i] = val; }
-  }
-
-  if (reponses.q9 === 'urgent') return { urgent: true, message: "⚠️ Goût de fer ou de sang dans la bouche. Consultez un médecin immédiatement." };
-  if (reponses.q8 === 'vent_interne') return { profil: PROFILS_MTC.vent_interne };
-
-  let poulsInfo = null;
-  if (reponses.q16 && POULS_INTERPRETATION[reponses.q16]) {
-    poulsInfo = POULS_INTERPRETATION[reponses.q16];
-    if (reponses.q16 === 'irregulier') return { urgent: true, message: "⚠️ Pouls irrégulier. Un pouls irrégulier peut être un signe cardiaque. Consultez un médecin." };
-  }
-
-  let urinesInfo = null;
-  if (reponses.q17 && URINES_INTERPRETATION[reponses.q17]) {
-    urinesInfo = URINES_INTERPRETATION[reponses.q17];
-    if (reponses.q17 === 'sang') return { urgent: true, message: "⚠️ Sang dans les urines. " + urinesInfo.renvoi };
-  }
-
-  let sellesInfo = null;
-  if (reponses.q18 && SELLES_INTERPRETATION[reponses.q18]) {
-    sellesInfo = SELLES_INTERPRETATION[reponses.q18];
-    if (reponses.q18 === 'noires' || reponses.q18 === 'sang') return { urgent: true, message: "⚠️ " + sellesInfo.signification + ". " + sellesInfo.renvoi };
-  }
-
-  const compteur = {};
-  if (poulsInfo && poulsInfo.profils.length > 0) for (const p of poulsInfo.profils) compteur[p] = (compteur[p] || 0) + 1;
-  if (urinesInfo && urinesInfo.profils.length > 0) for (const p of urinesInfo.profils) compteur[p] = (compteur[p] || 0) + 1;
-  if (sellesInfo && sellesInfo.profils.length > 0) for (const p of sellesInfo.profils) compteur[p] = (compteur[p] || 0) + 1;
-
-  for (const val of Object.values(reponses)) {
-    if (val && val !== 'normal') compteur[val] = (compteur[val] || 0) + 1;
-  }
-
-  let profilDominant = null;
-  let maxCount = 0;
-  for (const [profil, count] of Object.entries(compteur)) {
-    if (count > maxCount && PROFILS_MTC[profil]) { maxCount = count; profilDominant = profil; }
-  }
-
-  if (!profilDominant) return { message: "Aucun profil MTC dominant détecté. Vos réponses ne pointent pas vers un déséquilibre clair. Continuez à prendre soin de vous." };
-
   return {
-    profil: PROFILS_MTC[profilDominant],
-    profilKey: profilDominant,
-    poulsInfo, urinesInfo, sellesInfo,
-    autres: Object.entries(compteur).filter(([k, v]) => k !== profilDominant && PROFILS_MTC[k]).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([k]) => PROFILS_MTC[k].nom)
+    niveau: 'vert', titre: "🟢 PAS D'URGENCE DÉTECTÉE",
+    message: "Aucun signe d'alerte détecté dans votre description. Prenez soin de vous : repos, hydratation, alimentation simple.",
+    action: "Si les symptômes persistent ou s'aggravent, consultez un professionnel de santé.",
+    numeros, phrase: null
   };
 }
 
-// ----- AFFICHAGE MTC -----
-function afficherResultatMTC() {
-  const rep = analyserMTC();
+/* ---------- 6. AFFICHAGE ---------- */
+function afficherResultat(rep) {
   const container = document.getElementById('resultat-contenu');
-  let html = '';
+  const classes = { rouge: 'niveau-rouge', jaune: 'niveau-jaune', vert: 'niveau-vert' };
 
-  if (rep.urgent) {
-    html = `<div class="niveau-rouge"><div class="niveau-titre">🔴 CONSULTER</div><div class="niveau-message">${rep.message}</div><div class="niveau-action">Ne prenez pas de risque. Consultez un médecin ou appelez les urgences.</div></div>`;
-  } else if (rep.profil) {
-    const p = rep.profil;
-    html = `<div class="mtc-resultat"><div class="mtc-profil">🌿 ${p.nom}</div>
-      <div class="mtc-section"><div class="mtc-section-titre">Ce que ça signifie</div><div class="mtc-section-contenu">${p.description}</div></div>
-      <div class="mtc-section"><div class="mtc-section-titre">Pistes alimentaires (5 saveurs)</div><div class="mtc-section-contenu">${p.alimentation}</div></div>
-      <div class="mtc-section"><div class="mtc-section-titre">Hygiène de vie</div><div class="mtc-section-contenu">${p.hygiene}</div></div>
-      <div class="mtc-section"><div class="mtc-section-titre">Points d'acupression</div><div class="mtc-section-contenu">${p.points}</div></div>`;
+  let html = `<div class="${classes[rep.niveau]}">
+    <div class="niveau-titre">${rep.titre}</div>
+    <div class="niveau-message">${rep.message}</div>
+    <div class="niveau-action">${rep.action}</div>`;
 
-    if (rep.poulsInfo && rep.poulsInfo.signification !== "Non renseigné" && rep.poulsInfo.signification !== "Équilibre") {
-      html += `<div class="mtc-section"><div class="mtc-section-titre">Pouls</div><div class="mtc-section-contenu">${rep.poulsInfo.signification}</div></div>`;
-    }
-    if (rep.urinesInfo && rep.urinesInfo.signification !== "Non renseigné" && rep.urinesInfo.signification !== "Équilibre") {
-      html += `<div class="mtc-section"><div class="mtc-section-titre">Urines</div><div class="mtc-section-contenu">${rep.urinesInfo.signification}</div></div>`;
-    }
-    if (rep.sellesInfo && rep.sellesInfo.signification !== "Non renseigné" && rep.sellesInfo.signification !== "Équilibre") {
-      html += `<div class="mtc-section"><div class="mtc-section-titre">Selles</div><div class="mtc-section-contenu">${rep.sellesInfo.signification}</div></div>`;
-    }
-
-    if (rep.autres && rep.autres.length > 0) {
-      html += `<div class="mtc-section"><div class="mtc-section-titre">Profils secondaires possibles</div><div class="mtc-section-contenu">${rep.autres.join(', ')}</div></div>`;
-    }
-
-    if (rep.profilKey && CARNET_EXTRAITS[rep.profilKey]) {
-      const carnet = CARNET_EXTRAITS[rep.profilKey];
-      html += `<div class="carnet-bloc"><div class="carnet-titre">📖 Carnet de Lya — ${carnet.titre}</div><div class="carnet-extrait">${carnet.extrait}</div>
-        <div class="carnet-section"><div class="carnet-section-titre">Exercice pratique</div><div class="carnet-section-contenu">${carnet.exercice}</div></div>
-        <div class="carnet-section"><div class="carnet-section-titre">Piste MTC</div><div class="carnet-section-contenu">${carnet.piste}</div></div>
-        <div class="carnet-paywall"><div class="carnet-paywall-titre">Carnet de Lya complet — 20 $</div><div class="carnet-paywall-desc">20 chapitres adaptés à votre profil, exercices détaillés, pistes alimentaires personnalisées, PDF imprimable.</div><button disabled style="opacity:0.5; background:#c77dff;">Bientôt disponible</button></div>
-      </div>`;
-    }
-
-    html += `<div class="mtc-avertissement">⚠️ ${p.renvoi}<br><br>Ceci est une <strong>piste de terrain MTC</strong>, pas un diagnostic médical. Prototype non validé par un praticien MTC. Consultez un professionnel de santé en cas de doute.</div></div>`;
-  } else {
-    html = `<div class="mtc-resultat"><div class="mtc-section-contenu">${rep.message}</div><div class="mtc-avertissement">⚠️ Ceci est une piste de terrain MTC, pas un diagnostic.</div></div>`;
+  if (rep.numeros) {
+    html += `<div class="numeros">📞 `;
+    if (rep.numeros.samu) html += `SAMU : ${rep.numeros.samu} `;
+    if (rep.numeros.pompiers) html += `| Pompiers : ${rep.numeros.pompiers} `;
+    if (rep.numeros.europe) html += `| Europe : ${rep.numeros.europe}`;
+    html += `</div>`;
   }
+
+  if (rep.phrase && PHRASES[rep.phrase]) {
+    const p = PHRASES[rep.phrase];
+    html += `<div class="phrase-bloc">`;
+    if (p.fr) html += `<div class="phrase-langue">Français</div><div class="phrase-texte">${p.fr}</div>`;
+    if (p.en) html += `<div class="phrase-langue" style="margin-top:10px">English</div><div class="phrase-texte">${p.en}</div>`;
+    html += `</div>`;
+  }
+
+  if (rep.niveau !== 'rouge') {
+    html += `<div class="paywall">
+      <div class="paywall-titre">Réponse complète Lya — 5 $</div>
+      <div class="paywall-desc">Plan d'action détaillé, dossier PDF, suivi 48 h.</div>
+      <button disabled style="opacity:0.5">Bientôt disponible</button>
+    </div>`;
+  } else {
+    html += `<p class="avertissement" style="color:#e63946; font-weight:600;">
+      Ne payez rien. Appelez les urgences maintenant.
+    </p>`;
+  }
+
+  html += `<p class="avertissement">Cette réponse est une orientation, pas un diagnostic. En cas d'aggravation, consultez un professionnel de santé.</p></div>`;
 
   container.innerHTML = html;
   document.getElementById('accueil').classList.add('cache');
   document.getElementById('resultat').classList.remove('cache');
 }
 
-// ----- PDF -----
-function genererPDF() { window.print(); }
-
-// ----- MODE -----
-let modeActif = 'triage';
-document.querySelectorAll('.mode-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('actif'));
-    btn.classList.add('actif');
-    modeActif = btn.dataset.mode;
-    const zoneTriage = document.getElementById('zone-triage');
-    const zoneMTC = document.getElementById('zone-mtc');
-    const btnEnvoyer = document.getElementById('btn-envoyer');
-    if (modeActif === 'mtc') {
-      zoneTriage.classList.add('cache');
-      zoneMTC.classList.remove('cache');
-      btnEnvoyer.textContent = '🌿 Analyser mon profil MTC';
-    } else {
-      zoneTriage.classList.remove('cache');
-      zoneMTC.classList.add('cache');
-      btnEnvoyer.textContent = 'Analyser ma situation';
-      const saisie = document.getElementById('saisie');
-      saisie.placeholder = (modeActif === 'phrase') ? "Décrivez ce que vous voulez montrer (ex : j'ai mal au ventre, je suis allergique...)" : "Ex : J'ai mal à la gorge et de la fièvre depuis 2 jours...";
-    }
-  });
-});
-
-// ----- ÉVÉNEMENTS -----
+/* ---------- 7. ÉVÉNEMENTS ---------- */
 document.getElementById('btn-envoyer').addEventListener('click', () => {
-  if (modeActif === 'mtc') {
-    let toutesRepondues = true;
-    for (let i = 1; i <= 18; i++) {
-      const el = document.getElementById('q' + i);
-      if (el && !el.value) { toutesRepondues = false; break; }
-    }
-    if (!toutesRepondues) { alert('Merci de répondre aux 18 questions MTC (ou choisir « Je ne sais pas »).'); return; }
-    afficherResultatMTC();
-  } else {
-    const texte = document.getElementById('saisie').value.trim();
-    if (!texte) return;
-    afficherResultat(construireReponse(texte, document.getElementById('region').value), false);
-  }
+  const texte = document.getElementById('saisie').value.trim();
+  const region = document.getElementById('region').value;
+  if (!texte) return;
+  afficherResultat(construireReponse(texte, region));
 });
-
-document.getElementById('btn-pdf').addEventListener('click', genererPDF);
 
 document.getElementById('btn-nouveau').addEventListener('click', () => {
   document.getElementById('resultat').classList.add('cache');
   document.getElementById('accueil').classList.remove('cache');
   document.getElementById('saisie').value = '';
 });
+
+/* ---------- 8. LANGUES HORS LIGNE ---------- */
+const I18N = {
+fr:{
+ badge:"Lya Offline — Démo", subtitle:"Décrivez votre problème de santé dans la langue de votre choix.",
+ test:"⚠️ Version de test — règles d’alerte non validées médicalement.",
+ placeholder:"Ex. : J’ai mal à la gorge et de la fièvre depuis 2 jours…",
+ region:["France","Sénégal","Maroc","Autre / International"], send:"Analyser ma situation",
+ disclaimer:"⚠️ Lya est un outil d’orientation, pas un diagnostic médical. En cas de signe grave, appelez immédiatement les urgences. Aucune donnée n’est transmise : tout reste sur votre appareil.",
+ again:"Nouvelle analyse", label:"Langue de l’application",
+ title:{rouge:"🔴 URGENCE",jaune:"🟡 SURVEILLANCE",vert:"🟢 AUCUNE URGENCE DÉTECTÉE"},
+ action:{rouge:"Appelez immédiatement les urgences. Ne conduisez pas. Asseyez-vous et déverrouillez votre porte.",jaune:"Reposez-vous et hydratez-vous. Consultez si les symptômes s’aggravent ou persistent.",vert:"Si les symptômes persistent ou s’aggravent, consultez un professionnel de santé."},
+ paytitle:"Réponse complète Lya — 5 $", paydesc:"Plan d’action détaillé, dossier PDF, suivi pendant 48 h.", soon:"Bientôt disponible",
+ free:"Ne payez rien. Appelez les urgences maintenant.",
+ footer:"Cette réponse est une orientation, pas un diagnostic. En cas d’aggravation, consultez un professionnel de santé.",
+ numbers:["SAMU","Pompiers","Europe","Urgences"],
+ flags:{
+ douleur_poitrine:"Douleur thoracique potentiellement grave. Appelez immédiatement les urgences.",
+ difficulte_respirer:"Difficulté à respirer. Appelez immédiatement les urgences.",
+ perte_connaissance:"Perte de connaissance. Urgence immédiate.",
+ saignement:"Saignement important. Urgence immédiate.",
+ avc:"Signes possibles d’AVC. Appelez immédiatement les urgences.",
+ confusion:"Confusion inhabituelle. Une évaluation médicale urgente est nécessaire.",
+ fievre_haute:"Fièvre très élevée. Demandez immédiatement un avis médical urgent.",
+ deshydratation:"Signes possibles de déshydratation sévère. Demandez une aide médicale urgente.",
+ douleur_abdo_intense:"Douleur abdominale intense. Demandez une évaluation médicale urgente.",
+ grossesse_saignement:"Saignement pendant la grossesse. Demandez une aide médicale urgente.",
+ fievre_moderee:"Fièvre. Surveillez l’évolution et demandez conseil si elle persiste ou s’aggrave.",
+ mal_gorge:"Mal de gorge. Hydratez-vous. Consultez en cas de difficulté à avaler ou d’aggravation.",
+ toux:"Toux. Repos et hydratation. Consultez si elle persiste ou s’accompagne d’un essoufflement.",
+ digestion:"Troubles digestifs. Hydratez-vous et demandez conseil si les symptômes persistent.",
+ fatigue:"Fatigue. Repos et sommeil régulier. Consultez si elle persiste.",
+ mal_tete:"Mal de tête. Repos et hydratation. Consultez s’il est brutal, intense ou inhabituel."
+ },
+ phrases:{
+ douleur_poitrine:"J’ai une forte douleur dans la poitrine. Appelez les urgences.",
+ difficulte_respirer:"J’ai du mal à respirer. Appelez les urgences.",
+ mal_gorge:"J’ai mal à la gorge et de la fièvre. Que me conseillez-vous ?",
+ fievre_moderee:"J’ai de la fièvre depuis deux jours. Que puis-je faire ?",
+ fatigue:"Je me sens très fatigué depuis une semaine. Que me conseillez-vous ?"
+ }
+},
+en:{
+ badge:"Lya Offline — Demo", subtitle:"Describe your health concern in the language of your choice.",
+ test:"⚠️ Test version — warning rules have not been medically validated.",
+ placeholder:"E.g. I have a sore throat and fever for 2 days…", region:["France","Senegal","Morocco","Other / International"],
+ send:"Check my situation", disclaimer:"⚠️ Lya provides guidance, not a medical diagnosis. If you have a serious warning sign, contact emergency services immediately. No data is sent; everything stays on your device.",
+ again:"New check", label:"App language",
+ title:{rouge:"🔴 EMERGENCY",jaune:"🟡 MONITOR",vert:"🟢 NO EMERGENCY DETECTED"},
+ action:{rouge:"Call emergency services now. Do not drive. Sit down and unlock your door.",jaune:"Rest and drink fluids. Seek medical advice if symptoms worsen or persist.",vert:"If symptoms persist or worsen, consult a healthcare professional."},
+ paytitle:"Full Lya response — $5", paydesc:"Detailed action plan, PDF record, 48-hour follow-up.", soon:"Coming soon",
+ free:"Do not pay. Call emergency services now.",
+ footer:"This is guidance, not a diagnosis. If your condition worsens, seek medical care.",
+ numbers:["Emergency medical services","Fire service","Europe","Emergency services"],
+ flags:{
+ douleur_poitrine:"Potentially serious chest pain. Call emergency services immediately.",
+ difficulte_respirer:"Difficulty breathing. Call emergency services immediately.",
+ perte_connaissance:"Loss of consciousness. This is an emergency.",
+ saignement:"Heavy bleeding. This is an emergency.",
+ avc:"Possible signs of stroke. Call emergency services immediately.",
+ confusion:"Unusual confusion. Urgent medical assessment is needed.",
+ fievre_haute:"Very high fever. Seek urgent medical advice now.",
+ deshydratation:"Possible severe dehydration. Seek urgent medical help.",
+ douleur_abdo_intense:"Severe abdominal pain. Seek urgent medical assessment.",
+ grossesse_saignement:"Bleeding during pregnancy. Seek urgent medical help.",
+ fievre_moderee:"Fever. Monitor it and seek advice if it persists or worsens.",
+ mal_gorge:"Sore throat. Drink fluids. Seek care for difficulty swallowing or worsening symptoms.",
+ toux:"Cough. Rest and drink fluids. Seek care if it persists or you become short of breath.",
+ digestion:"Digestive symptoms. Drink fluids and seek advice if they persist.",
+ fatigue:"Fatigue. Rest and maintain regular sleep. Seek care if it continues.",
+ mal_tete:"Headache. Rest and hydrate. Seek care if sudden, severe or unusual."
+ },
+ phrases:{
+ douleur_poitrine:"I have severe chest pain. Call emergency services.",
+ difficulte_respirer:"I am having difficulty breathing. Call emergency services.",
+ mal_gorge:"I have a sore throat and fever. What do you recommend?",
+ fievre_moderee:"I have had a fever for two days. What can I do?",
+ fatigue:"I have been feeling very tired for a week. What do you recommend?"
+ }
+},
+zh:{
+ badge:"Lya 离线版 — 演示", subtitle:"请用您选择的语言描述健康问题。",
+ test:"⚠️ 测试版本 — 警示规则尚未经过医学验证。",
+ placeholder:"例如：我喉咙痛并且发烧两天了……", region:["法国","塞内加尔","摩洛哥","其他 / 国际"],
+ send:"分析我的情况", disclaimer:"⚠️ Lya 仅提供指引，不能替代医学诊断。如出现严重症状，请立即联系急救服务。数据不会发送，所有内容都保留在您的设备上。",
+ again:"重新分析", label:"应用语言",
+ title:{rouge:"🔴 紧急情况",jaune:"🟡 需要观察",vert:"🟢 未检测到紧急警示"},
+ action:{rouge:"立即拨打急救电话。不要自行驾车。请坐下并打开房门。",jaune:"休息并补充水分。如症状加重或持续，请寻求医疗建议。",vert:"如果症状持续或加重，请咨询医疗专业人员。"},
+ paytitle:"Lya 完整答复 — 5 美元", paydesc:"详细行动计划、PDF 记录、48 小时跟进。", soon:"即将推出",
+ free:"无需付费。请立即拨打急救电话。",
+ footer:"本内容仅供指引，并非诊断。如情况恶化，请就医。",
+ numbers:["急救医疗","消防","欧洲通用","急救电话"],
+ flags:{
+ douleur_poitrine:"可能严重的胸痛。请立即联系急救服务。",
+ difficulte_respirer:"呼吸困难。请立即联系急救服务。",
+ perte_connaissance:"失去意识，属于紧急情况。",
+ saignement:"大量出血，属于紧急情况。",
+ avc:"可能出现中风迹象。请立即联系急救服务。",
+ confusion:"出现异常意识混乱，需要紧急医疗评估。",
+ fievre_haute:"高烧。请立即寻求紧急医疗建议。",
+ deshydratation:"可能严重脱水。请立即寻求医疗帮助。",
+ douleur_abdo_intense:"严重腹痛。请立即接受医疗评估。",
+ grossesse_saignement:"妊娠期间出血。请立即寻求医疗帮助。",
+ fievre_moderee:"发烧。请观察变化；如持续或加重，请咨询医生。",
+ mal_gorge:"喉咙痛。请补充水分；吞咽困难或症状加重时就医。",
+ toux:"咳嗽。休息并补充水分；持续咳嗽或呼吸困难时就医。",
+ digestion:"消化不适。请补充水分；症状持续时寻求建议。",
+ fatigue:"疲劳。注意休息和规律睡眠；持续不缓解时就医。",
+ mal_tete:"头痛。休息并补水；若突然、剧烈或异常，请就医。"
+ },
+ phrases:{
+ douleur_poitrine:"我胸口剧烈疼痛。请呼叫急救服务。",
+ difficulte_respirer:"我呼吸困难。请呼叫急救服务。",
+ mal_gorge:"我喉咙痛并发烧。您有什么建议？",
+ fievre_moderee:"我已经发烧两天了。我该怎么办？",
+ fatigue:"我已经疲倦一周了。您有什么建议？"
+ }
+},
+hi:{
+ badge:"Lya ऑफ़लाइन — डेमो", subtitle:"अपनी पसंद की भाषा में अपनी स्वास्थ्य समस्या बताएं।",
+ test:"⚠️ परीक्षण संस्करण — चेतावनी नियमों की चिकित्सकीय पुष्टि नहीं हुई है।",
+ placeholder:"उदाहरण: मेरे गले में दर्द है और दो दिनों से बुखार है…", region:["फ़्रांस","सेनेगल","मोरक्को","अन्य / अंतरराष्ट्रीय"],
+ send:"मेरी स्थिति का विश्लेषण करें", disclaimer:"⚠️ Lya मार्गदर्शन देता है, चिकित्सा निदान नहीं। गंभीर लक्षण होने पर तुरंत आपातकालीन सेवा से संपर्क करें। कोई डेटा नहीं भेजा जाता; सब कुछ आपके डिवाइस पर रहता है।",
+ again:"नया विश्लेषण", label:"ऐप की भाषा",
+ title:{rouge:"🔴 आपातकाल",jaune:"🟡 निगरानी रखें",vert:"🟢 कोई आपात संकेत नहीं मिला"},
+ action:{rouge:"तुरंत आपातकालीन सेवा को कॉल करें। स्वयं गाड़ी न चलाएं। बैठ जाएं और दरवाज़ा खोल दें।",jaune:"आराम करें और पानी पिएं। लक्षण बढ़ें या बने रहें तो चिकित्सकीय सलाह लें।",vert:"लक्षण बने रहें या बढ़ें तो स्वास्थ्यकर्मी से सलाह लें।"},
+ paytitle:"Lya का पूरा उत्तर — $5", paydesc:"विस्तृत कार्ययोजना, PDF रिकॉर्ड, 48 घंटे का फॉलो-अप।", soon:"जल्द उपलब्ध होगा",
+ free:"भुगतान न करें। अभी आपातकालीन सेवा को कॉल करें।",
+ footer:"यह मार्गदर्शन है, निदान नहीं। स्थिति बिगड़ने पर चिकित्सा सहायता लें।",
+ numbers:["चिकित्सा आपातकाल","दमकल","यूरोप","आपातकालीन सेवा"],
+ flags:{
+ douleur_poitrine:"सीने में संभावित गंभीर दर्द। तुरंत आपातकालीन सेवा को कॉल करें।",
+ difficulte_respirer:"सांस लेने में कठिनाई। तुरंत आपातकालीन सेवा को कॉल करें।",
+ perte_connaissance:"बेहोशी। यह आपात स्थिति है।",
+ saignement:"बहुत अधिक रक्तस्राव। यह आपात स्थिति है।",
+ avc:"स्ट्रोक के संभावित लक्षण। तुरंत आपातकालीन सेवा को कॉल करें।",
+ confusion:"असामान्य भ्रम। तत्काल चिकित्सकीय जांच आवश्यक है।",
+ fievre_haute:"बहुत तेज बुखार। तुरंत चिकित्सा सलाह लें।",
+ deshydratation:"गंभीर निर्जलीकरण की आशंका। तत्काल चिकित्सा सहायता लें।",
+ douleur_abdo_intense:"पेट में तेज दर्द। तत्काल चिकित्सकीय जांच कराएं।",
+ grossesse_saignement:"गर्भावस्था के दौरान रक्तस्राव। तुरंत चिकित्सा सहायता लें।",
+ fievre_moderee:"बुखार। निगरानी रखें; बने रहने या बढ़ने पर सलाह लें।",
+ mal_gorge:"गले में दर्द। पानी पिएं; निगलने में कठिनाई या बिगड़ने पर डॉक्टर से मिलें।",
+ toux:"खांसी। आराम करें और पानी पिएं; बने रहने या सांस फूलने पर सलाह लें।",
+ digestion:"पाचन संबंधी परेशानी। पानी पिएं; बने रहने पर सलाह लें।",
+ fatigue:"थकान। आराम और नियमित नींद लें; बनी रहने पर सलाह लें।",
+ mal_tete:"सिरदर्द। आराम और पानी लें; अचानक या तेज दर्द पर चिकित्सा सहायता लें।"
+ },
+ phrases:{
+ douleur_poitrine:"मेरे सीने में तेज दर्द है। कृपया आपातकालीन सेवा बुलाएं।",
+ difficulte_respirer:"मुझे सांस लेने में कठिनाई हो रही है। कृपया आपातकालीन सेवा बुलाएं।",
+ mal_gorge:"मेरे गले में दर्द और बुखार है। आप क्या सलाह देंगे?",
+ fievre_moderee:"मुझे दो दिनों से बुखार है। मैं क्या कर सकता/सकती हूं?",
+ fatigue:"मैं एक सप्ताह से बहुत थका/थकी महसूस कर रहा/रही हूं। आप क्या सलाह देंगे?"
+ }
+},
+es:{
+ badge:"Lya Offline — Demostración", subtitle:"Describe tu problema de salud en el idioma que prefieras.",
+ test:"⚠️ Versión de prueba — las reglas de alerta no han sido validadas médicamente.",
+ placeholder:"Ej.: Me duele la garganta y tengo fiebre desde hace 2 días…", region:["Francia","Senegal","Marruecos","Otro / Internacional"],
+ send:"Analizar mi situación", disclaimer:"⚠️ Lya ofrece orientación, no un diagnóstico médico. Si hay una señal grave, llama inmediatamente a emergencias. No se envían datos; todo permanece en tu dispositivo.",
+ again:"Nuevo análisis", label:"Idioma de la aplicación",
+ title:{rouge:"🔴 EMERGENCIA",jaune:"🟡 VIGILANCIA",vert:"🟢 NO SE DETECTA UNA EMERGENCIA"},
+ action:{rouge:"Llama ahora a emergencias. No conduzcas. Siéntate y deja la puerta abierta.",jaune:"Descansa y bebe líquidos. Busca consejo médico si los síntomas empeoran o persisten.",vert:"Si los síntomas persisten o empeoran, consulta a un profesional sanitario."},
+ paytitle:"Respuesta completa de Lya — 5 $", paydesc:"Plan de acción detallado, informe PDF y seguimiento durante 48 h.", soon:"Próximamente",
+ free:"No pagues. Llama a emergencias ahora.",
+ footer:"Esta respuesta es orientación, no un diagnóstico. Si empeoras, busca atención médica.",
+ numbers:["Emergencias médicas","Bomberos","Europa","Emergencias"],
+ flags:{
+ douleur_poitrine:"Dolor torácico potencialmente grave. Llama inmediatamente a emergencias.",
+ difficulte_respirer:"Dificultad para respirar. Llama inmediatamente a emergencias.",
+ perte_connaissance:"Pérdida del conocimiento. Es una emergencia.",
+ saignement:"Hemorragia importante. Es una emergencia.",
+ avc:"Posibles signos de ictus. Llama inmediatamente a emergencias.",
+ confusion:"Confusión inusual. Se necesita una evaluación médica urgente.",
+ fievre_haute:"Fiebre muy alta. Busca atención médica urgente.",
+ deshydratation:"Posible deshidratación grave. Busca ayuda médica urgente.",
+ douleur_abdo_intense:"Dolor abdominal intenso. Busca evaluación médica urgente.",
+ grossesse_saignement:"Sangrado durante el embarazo. Busca ayuda médica urgente.",
+ fievre_moderee:"Fiebre. Vigila su evolución y pide consejo si persiste o empeora.",
+ mal_gorge:"Dolor de garganta. Bebe líquidos. Consulta si cuesta tragar o empeora.",
+ toux:"Tos. Descansa y bebe líquidos. Consulta si persiste o aparece dificultad respiratoria.",
+ digestion:"Molestias digestivas. Hidrátate y pide consejo si persisten.",
+ fatigue:"Cansancio. Descansa y mantén horarios regulares de sueño. Consulta si continúa.",
+ mal_tete:"Dolor de cabeza. Descansa e hidrátate. Consulta si es repentino, intenso o inusual."
+ },
+ phrases:{
+ douleur_poitrine:"Tengo un dolor fuerte en el pecho. Llame a emergencias.",
+ difficulte_respirer:"Tengo dificultad para respirar. Llame a emergencias.",
+ mal_gorge:"Me duele la garganta y tengo fiebre. ¿Qué me recomienda?",
+ fievre_moderee:"Tengo fiebre desde hace dos días. ¿Qué puedo hacer?",
+ fatigue:"Me siento muy cansado desde hace una semana. ¿Qué me recomienda?"
+ }
+},
+ar:{
+ badge:"Lya دون اتصال — نسخة تجريبية", subtitle:"صف مشكلتك الصحية باللغة التي تختارها.",
+ test:"⚠️ نسخة تجريبية — لم تتم المصادقة الطبية على قواعد التحذير.",
+ placeholder:"مثال: أعاني من ألم في الحلق وحمى منذ يومين…", region:["فرنسا","السنغال","المغرب","أخرى / دولي"],
+ send:"تحليل حالتي", disclaimer:"⚠️ تقدم Lya إرشاداً ولا تقدم تشخيصاً طبياً. عند وجود علامة خطيرة، اتصل بالطوارئ فوراً. لا يتم إرسال أي بيانات؛ تبقى جميع المعلومات على جهازك.",
+ again:"تحليل جديد", label:"لغة التطبيق",
+ title:{rouge:"🔴 حالة طارئة",jaune:"🟡 المراقبة",vert:"🟢 لم يتم رصد حالة طارئة"},
+ action:{rouge:"اتصل بالطوارئ فوراً. لا تقد السيارة. اجلس وافتح باب المنزل.",jaune:"استرح واشرب السوائل. اطلب المشورة الطبية إذا ساءت الأعراض أو استمرت.",vert:"إذا استمرت الأعراض أو ساءت، استشر مختصاً صحياً."},
+ paytitle:"إجابة Lya الكاملة — 5 دولارات", paydesc:"خطة عمل مفصلة، ملف PDF، متابعة لمدة 48 ساعة.", soon:"قريباً",
+ free:"لا تدفع. اتصل بالطوارئ الآن.",
+ footer:"هذه إرشادات وليست تشخيصاً. إذا ساءت الحالة، اطلب الرعاية الطبية.",
+ numbers:["الإسعاف الطبي","الإطفاء","أوروبا","الطوارئ"],
+ flags:{
+ douleur_poitrine:"ألم في الصدر قد يكون خطيراً. اتصل بالطوارئ فوراً.",
+ difficulte_respirer:"صعوبة في التنفس. اتصل بالطوارئ فوراً.",
+ perte_connaissance:"فقدان الوعي. هذه حالة طارئة.",
+ saignement:"نزيف شديد. هذه حالة طارئة.",
+ avc:"علامات محتملة لسكتة دماغية. اتصل بالطوارئ فوراً.",
+ confusion:"ارتباك غير معتاد. يلزم تقييم طبي عاجل.",
+ fievre_haute:"حمى شديدة الارتفاع. اطلب المشورة الطبية العاجلة فوراً.",
+ deshydratation:"احتمال وجود جفاف شديد. اطلب المساعدة الطبية العاجلة.",
+ douleur_abdo_intense:"ألم شديد في البطن. اطلب تقييماً طبياً عاجلاً.",
+ grossesse_saignement:"نزيف أثناء الحمل. اطلب المساعدة الطبية العاجلة.",
+ fievre_moderee:"حمى. راقب تطورها واطلب المشورة إذا استمرت أو ساءت.",
+ mal_gorge:"ألم في الحلق. اشرب السوائل وراجع الطبيب عند صعوبة البلع أو تفاقم الأعراض.",
+ toux:"سعال. استرح واشرب السوائل. اطلب المشورة إذا استمر أو ظهر ضيق تنفس.",
+ digestion:"اضطراب هضمي. اشرب السوائل واطلب المشورة إذا استمر.",
+ fatigue:"إرهاق. استرح ونظّم النوم. اطلب المشورة إذا استمر.",
+ mal_tete:"صداع. استرح واشرب الماء. اطلب الرعاية إذا كان مفاجئاً أو شديداً أو غير معتاد."
+ },
+ phrases:{
+ douleur_poitrine:"أعاني من ألم شديد في الصدر. اتصلوا بالطوارئ.",
+ difficulte_respirer:"أجد صعوبة في التنفس. اتصلوا بالطوارئ.",
+ mal_gorge:"أعاني من ألم في الحلق وحمى. بماذا تنصحونني؟",
+ fievre_moderee:"أعاني من الحمى منذ يومين. ماذا يمكنني أن أفعل؟",
+ fatigue:"أشعر بتعب شديد منذ أسبوع. بماذا تنصحونني؟"
+ }
+},
+sw:{
+ badge:"Lya Offline — Jaribio", subtitle:"Eleza tatizo lako la afya kwa lugha unayochagua.",
+ test:"⚠️ Toleo la majaribio — kanuni za tahadhari hazijathibitishwa kitabibu.",
+ placeholder:"Mf.: Nina maumivu ya koo na homa kwa siku 2…", region:["Ufaransa","Senegal","Moroko","Nyingine / Kimataifa"],
+ send:"Changanua hali yangu", disclaimer:"⚠️ Lya hutoa mwongozo, si utambuzi wa kitabibu. Ukiwa na dalili hatari, piga huduma za dharura mara moja. Hakuna data inayotumwa; kila kitu hubaki kwenye kifaa chako.",
+ again:"Uchambuzi mpya", label:"Lugha ya programu",
+ title:{rouge:"🔴 DHARURA",jaune:"🟡 Fuatilia",vert:"🟢 Hakuna dharura iliyogunduliwa"},
+ action:{rouge:"Piga huduma za dharura sasa. Usiendeshe gari. Kaa chini na ufungue mlango.",jaune:"Pumzika na kunywa maji. Tafuta ushauri wa afya dalili zikizidi au kuendelea.",vert:"Dalili zikiendelea au kuzidi, wasiliana na mtaalamu wa afya."},
+ paytitle:"Jibu kamili la Lya — $5", paydesc:"Mpango wa hatua, ripoti ya PDF na ufuatiliaji wa saa 48.", soon:"Inakuja hivi karibuni",
+ free:"Usilipe. Piga huduma za dharura sasa.",
+ footer:"Huu ni mwongozo, si utambuzi. Hali ikizidi kuwa mbaya, tafuta huduma ya afya.",
+ numbers:["Huduma ya dharura ya matibabu","Zimamoto","Ulaya","Dharura"],
+ flags:{
+ douleur_poitrine:"Maumivu ya kifua yanayoweza kuwa hatari. Piga huduma za dharura mara moja.",
+ difficulte_respirer:"Kupumua kwa shida. Piga huduma za dharura mara moja.",
+ perte_connaissance:"Kupoteza fahamu. Hii ni dharura.",
+ saignement:"Kutokwa damu nyingi. Hii ni dharura.",
+ avc:"Dalili zinazoweza kuashiria kiharusi. Piga huduma za dharura mara moja.",
+ confusion:"Kuchanganyikiwa kusiko kwa kawaida. Tathmini ya haraka ya kitabibu inahitajika.",
+ fievre_haute:"Homa kali sana. Tafuta ushauri wa haraka wa kitabibu.",
+ deshydratation:"Huenda kuna upungufu mkubwa wa maji mwilini. Tafuta msaada wa haraka.",
+ douleur_abdo_intense:"Maumivu makali ya tumbo. Tafuta tathmini ya haraka ya kitabibu.",
+ grossesse_saignement:"Kutokwa damu wakati wa ujauzito. Tafuta msaada wa haraka.",
+ fievre_moderee:"Homa. Fuatilia hali na tafuta ushauri ikiendelea au kuzidi.",
+ mal_gorge:"Maumivu ya koo. Kunywa maji; tafuta huduma ukishindwa kumeza au hali ikizidi.",
+ toux:"Kikohozi. Pumzika na kunywa maji; tafuta huduma kikiendelea au ukipumua kwa shida.",
+ digestion:"Matatizo ya mmeng'enyo. Kunywa maji na tafuta ushauri yakiendelea.",
+ fatigue:"Uchovu. Pumzika na lala kwa ratiba; tafuta ushauri ukiendelea.",
+ mal_tete:"Maumivu ya kichwa. Pumzika na kunywa maji; tafuta huduma yakiwa ya ghafla au makali."
+ },
+ phrases:{
+ douleur_poitrine:"Nina maumivu makali ya kifua. Pigeni huduma za dharura.",
+ difficulte_respirer:"Ninapata shida kupumua. Pigeni huduma za dharura.",
+ mal_gorge:"Nina maumivu ya koo na homa. Mnanipendekeza nini?",
+ fievre_moderee:"Nina homa kwa siku mbili. Nifanye nini?",
+ fatigue:"Nimekuwa mchovu sana kwa wiki moja. Mnanipendekeza nini?"
+ }
+},
+tr:{
+ badge:"Lya Offline — Demo", subtitle:"Sağlık sorununuzu istediğiniz dilde açıklayın.",
+ test:"⚠️ Deneme sürümü — uyarı kuralları tıbben doğrulanmamıştır.",
+ placeholder:"Örn.: İki gündür boğazım ağrıyor ve ateşim var…", region:["Fransa","Senegal","Fas","Diğer / Uluslararası"],
+ send:"Durumumu analiz et", disclaimer:"⚠️ Lya yönlendirme sağlar, tıbbi tanı koymaz. Ciddi bir belirti varsa hemen acil servisi arayın. Hiçbir veri gönderilmez; her şey cihazınızda kalır.",
+ again:"Yeni analiz", label:"Uygulama dili",
+ title:{rouge:"🔴 ACİL DURUM",jaune:"🟡 TAKİP EDİN",vert:"🟢 ACİL DURUM SAPTANMADI"},
+ action:{rouge:"Hemen acil servisi arayın. Araç kullanmayın. Oturun ve kapınızın kilidini açın.",jaune:"Dinlenin ve sıvı tüketin. Belirtiler kötüleşir veya sürerse tıbbi yardım alın.",vert:"Belirtiler sürer veya kötüleşirse bir sağlık uzmanına danışın."},
+ paytitle:"Lya tam yanıtı — 5 $", paydesc:"Ayrıntılı eylem planı, PDF dosyası, 48 saat takip.", soon:"Yakında",
+ free:"Ödeme yapmayın. Hemen acil servisi arayın.",
+ footer:"Bu bir yönlendirmedir, tanı değildir. Durum kötüleşirse tıbbi yardım alın.",
+ numbers:["Acil sağlık","İtfaiye","Avrupa","Acil servis"],
+ flags:{
+ douleur_poitrine:"Potansiyel olarak ciddi göğüs ağrısı. Hemen acil servisi arayın.",
+ difficulte_respirer:"Nefes almada güçlük. Hemen acil servisi arayın.",
+ perte_connaissance:"Bilinç kaybı. Bu acil bir durumdur.",
+ saignement:"Şiddetli kanama. Bu acil bir durumdur.",
+ avc:"Olası inme belirtileri. Hemen acil servisi arayın.",
+ confusion:"Olağandışı kafa karışıklığı. Acil tıbbi değerlendirme gerekir.",
+ fievre_haute:"Çok yüksek ateş. Derhal acil tıbbi görüş alın.",
+ deshydratation:"Ciddi susuz kalma olasılığı. Acil tıbbi yardım alın.",
+ douleur_abdo_intense:"Şiddetli karın ağrısı. Acil tıbbi değerlendirme alın.",
+ grossesse_saignement:"Gebelik sırasında kanama. Acil tıbbi yardım alın.",
+ fievre_moderee:"Ateş. Takip edin; sürerse veya kötüleşirse tıbbi görüş alın.",
+ mal_gorge:"Boğaz ağrısı. Sıvı tüketin; yutma güçlüğü veya kötüleşme varsa doktora başvurun.",
+ toux:"Öksürük. Dinlenin ve sıvı tüketin; sürerse veya nefes darlığı olursa başvurun.",
+ digestion:"Sindirim sorunu. Sıvı tüketin; sürerse tıbbi görüş alın.",
+ fatigue:"Yorgunluk. Dinlenin ve düzenli uyuyun; sürerse doktora başvurun.",
+ mal_tete:"Baş ağrısı. Dinlenin ve su için; ani, şiddetli veya alışılmadıksa yardım alın."
+ },
+ phrases:{
+ douleur_poitrine:"Göğsümde şiddetli ağrı var. Lütfen acil servisi arayın.",
+ difficulte_respirer:"Nefes almakta zorlanıyorum. Lütfen acil servisi arayın.",
+ mal_gorge:"Boğazım ağrıyor ve ateşim var. Ne önerirsiniz?",
+ fievre_moderee:"İki gündür ateşim var. Ne yapabilirim?",
+ fatigue:"Bir haftadır kendimi çok yorgun hissediyorum. Ne önerirsiniz?"
+ }
+}
+};
+
+let langueActive = "fr";
+const langueEl = document.getElementById("langue-global");
+function tr(key){ return I18N[langueActive] || I18N.fr; }
+function appliquerLangue(){
+ const d = I18N[langueActive] || I18N.fr;
+ const rtl = langueActive === "ar";
+ document.documentElement.lang = langueActive === "zh" ? "zh-CN" : langueActive;
+ document.documentElement.dir = rtl ? "rtl" : "ltr";
+ document.getElementById("label-langue").textContent = d.label;
+ document.querySelector(".badge").textContent = d.badge;
+ document.querySelector(".sous-titre").innerHTML =
+   d.subtitle + '<br><span style="color:#e63946;font-size:0.85rem;">' + d.test + '</span>';
+ document.getElementById("saisie").placeholder = d.placeholder;
+ document.getElementById("region").options[0].textContent = "🇫🇷 " + d.region[0];
+ document.getElementById("region").options[1].textContent = "🇸🇳 " + d.region[1];
+ document.getElementById("region").options[2].textContent = "🇲🇦 " + d.region[2];
+ document.getElementById("region").options[3].textContent = "🌍 " + d.region[3];
+ document.getElementById("btn-envoyer").textContent = d.send;
+ document.querySelector("#accueil .avertissement").textContent = d.disclaimer;
+ document.getElementById("btn-nouveau").textContent = d.again;
+ document.title = "Lya Offline — " + d.label;
+}
+langueEl.addEventListener("change", () => { langueActive = langueEl.value; appliquerLangue(); });
+appliquerLangue();
+
+/* Normalisation Unicode : conserve les lettres arabes, devanagari et chinoises. */
+normaliser = function(texte) {
+  return String(texte).toLowerCase()
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^\p{L}\p{N}\s]/gu, " ");
+};
+
+/* Synonymes simples pour permettre une détection dans plusieurs langues.
+   La détection reste rudimentaire et ne remplace jamais une évaluation clinique. */
+const MOTS_MULTI = {
+ douleur_poitrine:["chest pain","chest hurts","dolor de pecho","dolor toracico","ألم الصدر","ألم في الصدر","छाती में दर्द","胸痛","maumivu ya kifua","göğüs ağrısı"],
+ difficulte_respirer:["difficulty breathing","shortness of breath","trouble breathing","dificultad para respirar","falta de aire","ضيق التنفس","صعوبة التنفس","सांस लेने में कठिनाई","呼吸困难","kupumua kwa shida","nefes darlığı"],
+ perte_connaissance:["unconscious","fainted","passed out","desmayo","pérdida del conocimiento","فقدان الوعي","बेहोशी","昏厥","kupoteza fahamu","bayılma"],
+ saignement:["heavy bleeding","bleeding heavily","hemorragia","sangrado abundante","نزيف شديد","भारी रक्तस्राव","大量出血","kutokwa damu nyingi","şiddetli kanama"],
+ avc:["stroke","face drooping","slurred speech","ictus","derrame cerebral","سكتة دماغية","स्ट्रोक","中风","kiharusi","inme"],
+ confusion:["confused","disoriented","confusión","desorientado","ارتباك","भ्रम","意识混乱","kuchanganyikiwa","kafa karışıklığı"],
+ fievre_haute:["high fever","very high fever","fiebre alta","fiebre muy alta","حمى شديدة","तेज बुखार","高烧","homa kali","yüksek ateş"],
+ deshydratation:["dehydration","severe dehydration","deshidratación","جفاف","निर्जलीकरण","脱水","upungufu wa maji","susuz kalma"],
+ douleur_abdo_intense:["severe abdominal pain","severe stomach pain","dolor abdominal intenso","dolor fuerte de estómago","ألم شديد في البطن","पेट में तेज दर्द","剧烈腹痛","maumivu makali ya tumbo","şiddetli karın ağrısı"],
+ grossesse_saignement:["bleeding while pregnant","pregnancy bleeding","sangrado durante el embarazo","نزيف أثناء الحمل","गर्भावस्था में रक्तस्राव","妊娠出血","kutokwa damu wakati wa ujauzito","gebelikte kanama"],
+ fievre_moderee:["fever","feverish","fiebre","حمى","बुखार","发烧","homa","ateş"],
+ mal_gorge:["sore throat","throat pain","dolor de garganta","ألم الحلق","गले में दर्द","喉咙痛","maumivu ya koo","boğaz ağrısı"],
+ toux:["cough","coughing","tos","سعال","खांसी","咳嗽","kikohozi","öksürük"],
+ digestion:["nausea","diarrhea","diarrhoea","constipation","diarrea","náuseas","غثيان","إسهال","मतली","दस्त","腹泻","kichefuchefu","kuhara","ishal"],
+ fatigue:["tired","exhausted","fatigue","cansancio","تعب","إرهاق","थकान","疲劳","uchovu","yorgunluk"],
+ mal_tete:["headache","migraine","dolor de cabeza","صداع","सिरदर्द","头痛","maumivu ya kichwa","baş ağrısı"]
+};
+const detecterNiveauBase = detecterNiveau;
+detecterNiveau = function(texteUtilisateur){
+ const t = normaliser(texteUtilisateur);
+ for(const f of RED_FLAGS){
+   const mots = [...f.mots, ...(MOTS_MULTI[f.id] || [])];
+   for(const mot of mots){ if(t.includes(normaliser(mot))) return {niveau:"rouge",flag:f}; }
+ }
+ for(const f of YELLOW_FLAGS){
+   const mots = [...f.mots, ...(MOTS_MULTI[f.id] || [])];
+   for(const mot of mots){ if(t.includes(normaliser(mot))) return {niveau:"jaune",flag:f}; }
+ }
+ return {niveau:"vert",flag:null};
+};
+
+/* Remplace l'affichage du résultat par les textes de la langue active. */
+construireReponse = function(texte, region){
+ const {niveau, flag} = detecterNiveau(texte);
+ const d = I18N[langueActive] || I18N.fr;
+ const numeros = NUMEROS[region] || NUMEROS.default;
+ const id = flag ? flag.id : null;
+ const titre = d.title[niveau];
+ const message = id && d.flags[id] ? d.flags[id] : (niveau === "vert" ?
+   ({en:"No warning sign was detected in your description. Take care: rest, drink fluids and eat simply.",
+     zh:"您的描述中未检测到警示信号。请注意休息、补充水分并合理饮食。",
+     hi:"आपके विवरण में कोई चेतावनी संकेत नहीं मिला। आराम करें, पानी पिएं और संतुलित भोजन करें।",
+     es:"No se detectaron señales de alerta en tu descripción. Cuídate: descansa, hidrátate y come de forma sencilla.",
+     ar:"لم يتم رصد أي علامة تحذير في وصفك. اعتنِ بنفسك: استرح واشرب السوائل وتناول طعاماً بسيطاً.",
+     sw:"Hakuna dalili ya tahadhari iliyogunduliwa. Jitunze: pumzika, kunywa maji na kula chakula chepesi.",
+     tr:"Açıklamanızda uyarı işareti saptanmadı. Kendinize iyi bakın: dinlenin, sıvı tüketin ve hafif beslenin."
+    }[langueActive] || "Aucun signe d'alerte détecté dans votre description. Prenez soin de vous : repos, hydratation, alimentation simple.") : flag.message);
+ return {niveau,titre,message,action:d.action[niveau],numeros,phrase:id};
+};
+
+/* Affichage localisé et échappement du texte saisi dans les éléments générés. */
+afficherResultat = function(rep){
+ const d = I18N[langueActive] || I18N.fr;
+ const container = document.getElementById("resultat-contenu");
+ const classes = {rouge:"niveau-rouge",jaune:"niveau-jaune",vert:"niveau-vert"};
+ const safe = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ let html = `<div class="${classes[rep.niveau]}">
+ <div class="niveau-titre">${safe(rep.titre)}</div>
+ <div class="niveau-message">${safe(rep.message)}</div>
+ <div class="niveau-action">${safe(rep.action)}</div>`;
+ if(rep.numeros){
+   html += `<div class="numeros">📞 `;
+   if(rep.numeros.samu) html += `${safe(d.numbers[0])} : ${safe(rep.numeros.samu)} `;
+   if(rep.numeros.pompiers) html += `| ${safe(d.numbers[1])} : ${safe(rep.numeros.pompiers)} `;
+   if(rep.numeros.europe) html += `| ${safe(d.numbers[2])} : ${safe(rep.numeros.europe)}`;
+   if(rep.numeros.international) html += `| ${safe(d.numbers[3])} : ${safe(rep.numeros.international)}`;
+   html += `</div>`;
+ }
+ if(rep.phrase && d.phrases[rep.phrase]){
+   const label = {fr:"Phrase à montrer",en:"Show this phrase",zh:"可出示的短句",hi:"दिखाने के लिए वाक्य",es:"Frase para mostrar",ar:"عبارة يمكنك إظهارها",sw:"Sentensi ya kuonyesha",tr:"Gösterilecek ifade"}[langueActive];
+   html += `<div class="phrase-bloc"><div class="phrase-langue">${safe(label)}</div><div class="phrase-texte">${safe(d.phrases[rep.phrase])}</div></div>`;
+ }
+ if(rep.niveau !== "rouge"){
+   html += `<div class="paywall"><div class="paywall-titre">${safe(d.paytitle)}</div><div class="paywall-desc">${safe(d.paydesc)}</div><button disabled style="opacity:.5">${safe(d.soon)}</button></div>`;
+ } else {
+   html += `<p class="avertissement" style="color:#e63946;font-weight:600;">${safe(d.free)}</p>`;
+ }
+ html += `<p class="avertissement">${safe(d.footer)}</p></div>`;
+ container.innerHTML = html;
+ document.getElementById("accueil").classList.add("cache");
+ document.getElementById("resultat").classList.remove("cache");
+};
+
 </script>
 </body>
 </html>
