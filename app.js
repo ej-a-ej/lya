@@ -18,6 +18,15 @@ const NUMEROS = {
 // ---------- Phrases multilingues ----------
 
 const PHRASES = {
+  douleur_localisee: {
+  fr: "J’ai très mal au niveau de : [ZONE].",
+  en: "I have severe pain in my: [ZONE].",
+  es: "Tengo mucho dolor en: [ZONE].",
+  ar: "لدي ألم شديد في: [ZONE].",
+  zh: "我的[ZONE]非常疼。",
+  hi: "मुझे [ZONE] में बहुत दर्द है।",
+  wo: "Sama [ZONE] dafa metti lool."
+}
   urgence: {
     fr: "J’ai besoin d’aide médicale urgente.",
     en: "I need urgent medical help.",
@@ -54,6 +63,85 @@ const PHRASES = {
     hi: "मुझे लगता है कि मुझे गंभीर एलर्जी है।",
     wo: "Sama yaram dafa naqar lool."
   }
+const ZONES_DOULEUR = {
+  fr: {
+    "Tête": "la tête",
+    "Gorge": "la gorge",
+    "Poitrine": "la poitrine",
+    "Ventre": "le ventre",
+    "Dos": "le dos",
+    "Bras": "le bras",
+    "Jambe": "la jambe",
+    "Autre": "une autre zone",
+    "Je ne sais pas": "une zone que je ne peux pas préciser"
+  },
+  en: {
+    "Tête": "head",
+    "Gorge": "throat",
+    "Poitrine": "chest",
+    "Ventre": "abdomen",
+    "Dos": "back",
+    "Bras": "arm",
+    "Jambe": "leg",
+    "Autre": "another area",
+    "Je ne sais pas": "an area I cannot specify"
+  },
+  es: {
+    "Tête": "la cabeza",
+    "Gorge": "la garganta",
+    "Poitrine": "el pecho",
+    "Ventre": "el abdomen",
+    "Dos": "la espalda",
+    "Bras": "el brazo",
+    "Jambe": "la pierna",
+    "Autre": "otra zona",
+    "Je ne sais pas": "una zona que no puedo precisar"
+  },
+  ar: {
+    "Tête": "الرأس",
+    "Gorge": "الحلق",
+    "Poitrine": "الصدر",
+    "Ventre": "البطن",
+    "Dos": "الظهر",
+    "Bras": "الذراع",
+    "Jambe": "الساق",
+    "Autre": "منطقة أخرى",
+    "Je ne sais pas": "منطقة لا أستطيع تحديدها"
+  },
+  zh: {
+    "Tête": "头部",
+    "Gorge": "喉咙",
+    "Poitrine": "胸部",
+    "Ventre": "腹部",
+    "Dos": "背部",
+    "Bras": "手臂",
+    "Jambe": "腿部",
+    "Autre": "其他部位",
+    "Je ne sais pas": "无法确定的部位"
+  },
+  hi: {
+    "Tête": "सिर",
+    "Gorge": "गला",
+    "Poitrine": "छाती",
+    "Ventre": "पेट",
+    "Dos": "पीठ",
+    "Bras": "बांह",
+    "Jambe": "पैर",
+    "Autre": "अन्य स्थान",
+    "Je ne sais pas": "एक स्थान जिसे मैं नहीं बता सकता"
+  },
+  wo: {
+    "Tête": "bopp",
+    "Gorge": "gàddaay",
+    "Poitrine": "xol",
+    "Ventre": "biir",
+    "Dos": "rin",
+    "Bras": "loxo",
+    "Jambe": "tàngal",
+    "Autre": "benn bérëg",
+    "Je ne sais pas": "benn bérëg bu maa xamul"
+  }
+};
 };
 
 // ---------- Signes nécessitant une orientation urgente ----------
@@ -149,6 +237,21 @@ const SIGNES_A_SURVEILLER = [
 // ---------- Questionnaire MTC : 22 questions ----------
 
 const QUESTIONS_MTC = [
+  {
+  id: "localisation_douleur",
+  texte: "Où avez-vous mal ?",
+  options: [
+    "Tête",
+    "Gorge",
+    "Poitrine",
+    "Ventre",
+    "Dos",
+    "Bras",
+    "Jambe",
+    "Autre",
+    "Je ne sais pas"
+  ]
+},
   {
     id: "securite_poitrine",
     texte: "Avez-vous actuellement une douleur ou une oppression dans la poitrine ?",
