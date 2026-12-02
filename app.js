@@ -669,13 +669,36 @@ function afficherResultatTriage() {
       <div class="resultat-message">${analyse.message}</div>
       <div class="resultat-action">${action}</div>
       ${afficherNumeros(elements.pays.value)}
-      ${afficherPhrases(estRouge ? "urgence" : "douleur")}
+      ${afficherPhraseDouleur()}
       <div class="phrase">
         <div class="phrase-langue">Prompt préparé</div>
         <div class="prompt-sortie">${prompt}</div>
       </div>
     </div>
   `);
+  function afficherPhraseDouleur() {
+  const zone = document.getElementById("mtc-localisation_douleur")?.value;
+  const langue = elements.langue.value;
+
+  if (!zone || zone === "Je ne sais pas") {
+    return afficherPhrases("douleur");
+  }
+
+  const phrase = PHRASES.douleur_localisee;
+  const zones = ZONES_DOULEUR[langue] || ZONES_DOULEUR.fr;
+  const zoneTraduite = zones[zone] || zone;
+
+  const texte = phrase[langue]
+    ? phrase[langue].replace("[ZONE]", zoneTraduite)
+    : phrase.fr.replace("[ZONE]", zoneTraduite);
+
+  return `
+    <div class="phrase">
+      <div class="phrase-langue">${langue}</div>
+      <div class="${langue === "ar" ? "phrase-arabe" : ""}">${texte}</div>
+    </div>
+  `;
+}
 }
 
 // ---------- Géolocalisation ----------
