@@ -1,0 +1,581 @@
+
+
+# Option 3 — PWA (installation sur téléphone)
+
+Transformer Lya en **Progressive Web App** : icône sur l'écran d'accueil, fonctionnement hors ligne après première ouverture, plein écran comme une vraie app.
+
+**Principe** : une PWA, ce n'est pas une app à télécharger sur un store. C'est un site web qui s'installe sur le téléphone et fonctionne sans Internet. C'est **exactement** ce qu'il faut pour Lya.
+
+---
+
+## Ce dont tu as besoin
+
+Une PWA nécessite 4 fichiers :
+
+| Fichier | Rôle |
+|---|---|
+| `index.html` | Ton app (déjà existant) |
+| `manifest.json` | Décrit l'app (nom, icône, couleurs) |
+| `service-worker.js` | Met en cache les fichiers pour le hors ligne |
+| `icon-192.png` + `icon-512.png` | Icônes de l'app |
+
+**⚠️ Limite importante** : une PWA **ne peut pas fonctionner en `file://`** (double-clic). Elle doit être servie par un serveur local (`localhost`) ou un hébergement (GitHub Pages, Netlify, etc.). Pour tester en local, on va utiliser un petit serveur Python.
+
+---
+
+## Étape 1 — Créer la structure PWA
+
+On va créer un **dossier PWA séparé** pour ne pas casser ce qui marche déjà :
+
+```bash
+cd "/home/takai/Bureau/Mes Créations de Livres/FAIT/LYA MTC/Lya MTC"
+mkdir -p 07-PWA
+```
+
+---
+
+## Étape 2 — Créer le script d'installation PWA
+
+```bash
+nano ~/creer-pwa.sh
+```
+
+Colle **tout** le contenu ci-dessous :
+
+```bash
+#!/bin/bash
+# ============================================================
+# Création de la PWA Lya
+# Dossier : 07-PWA/
+# ============================================================
+
+set -e
+
+BASE="/home/takai/Bureau/Mes Créations de Livres/FAIT/LYA MTC/Lya MTC"
+PWA_DIR="$BASE/07-PWA"
+
+echo "=========================================="
+echo "Création de la PWA Lya"
+echo "Dossier : $PWA_DIR"
+echo "=========================================="
+
+# --- Créer le dossier ---
+mkdir -p "$PWA_DIR"
+cd "$PWA_DIR"
+
+# ============================================================
+# 1. index.html — copié depuis la version complète
+# ============================================================
+echo ""
+echo "📝 Copie de index.html depuis lya-voyage-v1.2.html..."
+
+if [ -f "$BASE/01-PRODUIT/lya-voyage-v1.2.html" ]; then
+  cp "$BASE/01-PRODUIT/lya-voyage-v1.2.html" "$PWA_DIR/index.html"
+  echo "✅ index.html copié"
+else
+  echo "❌ lya-voyage-v1.2.html introuvable"
+  echo "   Lance d'abord le script Option 2 (completer-voyage-v12.sh)"
+  exit 1
+fi
+
+# ============================================================
+# 2. manifest.json
+# ============================================================
+echo ""
+echo "📝 Création de manifest.json..."
+cat > manifest.json << 'EOF'
+{
+  "name": "Lya — Orientation santé",
+  "short_name": "Lya",
+  "description": "Assistant d'orientation santé offline — triage, voyage, urgences",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0a0a0a",
+  "theme_color": "#4a9eff",
+  "orientation": "portrait",
+  "lang": "fr",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["health", "medical", "travel"],
+  "shortcuts": [
+    {
+      "name": "Urgence",
+      "short_name": "Urgence",
+      "description": "Accès rapide au triage d'urgence",
+      "url": "./index.html?mode=urgence",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}
+EOF
+echo "✅ manifest.json créé"
+
+# ============================================================
+# 3. service-worker.js
+# ============================================================
+echo ""
+echo "📝 Création de service-worker.js..."
+cat > service-worker.js << 'EOF'
+// ============================================================
+// Lya — Service Worker v1.0
+// Met en cache tous les fichiers pour le fonctionnement hors ligne
+// ============================================================
+
+const CACHE_NAME = 'lya-v1.0';
+const FICHIERS_A_CACHER = [
+  './',
+  './index.html',
+  './manifest.json',
+  './icon-192.png',
+  './icon-512.png'
+];
+
+// Installation : mise en cache des fichiers
+self.addEventListener('install', (event) => {
+  console.log('[SW] Installation');
+  event.waitUntil(
+    caches.open(CACHE_NAME)
+      .then((cache) => {
+        console.log('[SW] Mise en cache des fichiers');
+        return cache.addAll(FICHIERS_A_CACHER);
+      })
+      .then(() => self.skipWaiting())
+  );
+});
+
+// Activation : nettoyage des anciens caches
+self.addEventListener('activate', (event) => {
+  console.log('[SW] Activation');
+  event.waitUntil(
+    caches.keys().then((noms) => {
+      return Promise.all(
+        noms.map((nom) => {
+          if (nom !== CACHE_NAME) {
+            console.log('[SW] Suppression ancien cache :', nom);
+            return caches.delete(nom);
+          }
+        })
+      );
+    }).then(() => self.clients.claim())
+  );
+});
+
+// Fetch : servir depuis le cache, sinon réseau
+self.addEventListener('fetch', (event) => {
+  event.respondWith(
+    caches.match(event.request)
+      .then((reponse) => {
+        if (reponse) {
+          return reponse;
+        }
+        return fetch(event.request).then((reponseReseau) => {
+          if (!reponseReseau || reponseReseau.status !== 200 || reponseReseau.type !== 'basic') {
+            return reponseReseau;
+          }
+          const reponseClone = reponseReseau.clone();
+          caches.open(CACHE_NAME).then((cache) => {
+            cache.put(event.request, reponseClone);
+          });
+          return reponseReseau;
+        });
+      })
+      .catch(() => {
+        return caches.match('./index.html');
+      })
+  );
+});
+EOF
+echo "✅ service-worker.js créé"
+
+# ============================================================
+# 4. Icônes PNG (générées avec ImageMagick ou Python)
+# ============================================================
+echo ""
+echo "📝 Génération des icônes..."
+
+# Essayer avec ImageMagick d'abord
+if command -v convert &> /dev/null; then
+  convert -size 192x192 xc:'#0a0a0a' \
+    -fill '#4a9eff' -draw "circle 96,96 96,40" \
+    -fill '#ffffff' -pointsize 80 -gravity center -annotate +0+0 'L' \
+    icon-192.png 2>/dev/null && echo "✅ icon-192.png (ImageMagick)" || echo "⚠️ ImageMagick a échoué pour 192"
+
+  convert -size 512x512 xc:'#0a0a0a' \
+    -fill '#4a9eff' -draw "circle 256,256 256,100" \
+    -fill '#ffffff' -pointsize 200 -gravity center -annotate +0+0 'L' \
+    icon-512.png 2>/dev/null && echo "✅ icon-512.png (ImageMagick)" || echo "⚠️ ImageMagick a échoué pour 512"
+
+# Sinon, essayer avec Python + Pillow
+elif python3 -c "import PIL" 2>/dev/null; then
+  python3 << 'PYTHON'
+from PIL import Image, ImageDraw, ImageFont
+
+def creer_icone(taille, chemin):
+    img = Image.new('RGB', (taille, taille), '#0a0a0a')
+    draw = ImageDraw.Draw(img)
+    # Cercle bleu
+    marge = taille // 4
+    draw.ellipse([marge, marge, taille - marge, taille - marge], fill='#4a9eff')
+    # Lettre L au centre
+    try:
+        font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", taille // 2)
+    except:
+        font = ImageFont.load_default()
+    texte = "L"
+    bbox = draw.textbbox((0, 0), texte, font=font)
+    x = (taille - (bbox[2] - bbox[0])) // 2
+    y = (taille - (bbox[3] - bbox[1])) // 2 - bbox[1]
+    draw.text((x, y), texte, fill='#ffffff', font=font)
+    img.save(chemin)
+
+creer_icone(192, 'icon-192.png')
+creer_icone(512, 'icon-512.png')
+print("✅ Icônes générées avec Python/Pillow")
+PYTHON
+
+# Sinon, créer des icônes vides (fallback)
+else
+  echo "⚠️ Ni ImageMagick ni Pillow. Création d'icônes vides (PNG 1x1)..."
+  # PNG 1x1 transparent en base64
+  echo "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" | base64 -d > icon-192.png
+  cp icon-192.png icon-512.png
+  echo "⚠️ Icônes vides créées. Remplace-les par les vraies plus tard."
+fi
+
+# ============================================================
+# 5. Ajout du service worker dans index.html
+# ============================================================
+echo ""
+echo "📝 Ajout du service worker dans index.html..."
+
+# Vérifier si le script est déjà présent
+if grep -q "serviceWorker.register" "$PWA_DIR/index.html"; then
+  echo "✅ Service worker déjà enregistré"
+else
+  # Ajouter l'enregistrement du SW avant </body>
+  python3 << PYTHON
+with open('$PWA_DIR/index.html', 'r', encoding='utf-8') as f:
+    contenu = f.read()
+
+script_sw = '''
+<script>
+// Enregistrement du service worker pour le mode hors ligne
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./service-worker.js')
+      .then((reg) => console.log('[PWA] Service worker enregistré :', reg.scope))
+      .catch((err) => console.warn('[PWA] Échec service worker :', err));
+  });
+}
+</script>
+'''
+
+# Ajouter aussi le lien manifest dans <head> si absent
+if 'manifest.json' not in contenu:
+    contenu = contenu.replace('</head>', '  <link rel="manifest" href="./manifest.json">\n  <meta name="theme-color" content="#4a9eff">\n</head>')
+
+# Ajouter le script SW avant </body>
+if 'serviceWorker.register' not in contenu:
+    contenu = contenu.replace('</body>', script_sw + '\n</body>')
+
+with open('$PWA_DIR/index.html', 'w', encoding='utf-8') as f:
+    f.write(contenu)
+
+print("✅ Service worker et manifest ajoutés dans index.html")
+PYTHON
+fi
+
+# ============================================================
+# 6. Script de lancement (serveur local)
+# ============================================================
+echo ""
+echo "📝 Création du script de lancement..."
+cat > lancer-lya.sh << 'EOF'
+#!/bin/bash
+# Lance un serveur local pour tester la PWA
+# Usage : ./lancer-lya.sh
+
+PORT=8000
+echo "=========================================="
+echo "Lya PWA — Serveur local"
+echo "=========================================="
+echo ""
+echo "Ouvre ton navigateur sur :"
+echo "  http://localhost:$PORT"
+echo ""
+echo "Pour installer la PWA sur ton téléphone :"
+echo "  1. Ouvre http://[IP-de-ton-PC]:$PORT sur le téléphone"
+echo "  2. Menu du navigateur → 'Ajouter à l'écran d'accueil'"
+echo ""
+echo "Appuie sur Ctrl+C pour arrêter le serveur."
+echo "=========================================="
+echo ""
+
+# Détecter l'IP locale
+IP=$(hostname -I | awk '{print $1}')
+echo "IP locale détectée : $IP"
+echo "Depuis un téléphone sur le même WiFi : http://$IP:$PORT"
+echo ""
+
+python3 -m http.server $PORT
+EOF
+chmod +x lancer-lya.sh
+echo "✅ lancer-lya.sh créé"
+
+# ============================================================
+# 7. README
+# ============================================================
+echo ""
+echo "📝 Création du README..."
+cat > README.md << 'EOF'
+# Lya PWA — Guide d'installation
+
+## Qu'est-ce que c'est ?
+
+Lya en mode **PWA (Progressive Web App)** : une application qui s'installe sur ton téléphone et fonctionne **hors ligne** après la première ouverture.
+
+## Structure
+
+```
+07-PWA/
+├── index.html          ← l'app Lya (version complète)
+├── manifest.json       ← description de l'app
+├── service-worker.js   ← cache pour le hors ligne
+├── icon-192.png        ← icône petite
+├── icon-512.png        ← icône grande
+├── lancer-lya.sh       ← serveur local pour tester
+└── README.md           ← ce fichier
+```
+
+## Tester en local (sur ton PC)
+
+```bash
+cd "07-PWA"
+./lancer-lya.sh
+```
+
+Puis ouvre **http://localhost:8000** dans ton navigateur.
+
+## Installer sur téléphone
+
+1. Assure-toi que ton téléphone est sur le **même WiFi** que ton PC
+2. Lance `./lancer-lya.sh` sur le PC
+3. Note l'IP affichée (ex: `192.168.1.42`)
+4. Sur le téléphone, ouvre `http://192.168.1.42:8000`
+5. **Chrome Android** : menu ⋮ → « Ajouter à l'écran d'accueil »
+6. **Safari iOS** : bouton Partager → « Sur l'écran d'accueil »
+
+L'app s'installe avec l'icône Lya. Une fois installée, elle fonctionne **sans Internet**.
+
+## Mettre en ligne (gratuit)
+
+Une fois testée en local, tu peux héberger la PWA gratuitement :
+
+### GitHub Pages
+1. Crée un compte GitHub
+2. Crée un repo `lya-pwa`
+3. Upload les fichiers de `07-PWA/`
+4. Settings → Pages → Branche `main` → Save
+5. Ton app est sur `https://[ton-user].github.io/lya-pwa/`
+
+### Netlify
+1. Va sur netlify.com
+2. Drag & drop le dossier `07-PWA/`
+3. Ton app est en ligne en 30 secondes
+
+**⚠️ Important** : le service worker (hors ligne) ne fonctionne **que sur HTTPS** (ou localhost). GitHub Pages et Netlify fournissent HTTPS automatiquement.
+
+## Ce que la PWA apporte
+
+- ✅ Icône sur l'écran d'accueil (comme une vraie app)
+- ✅ Plein écran (pas de barre d'adresse)
+- ✅ Fonctionne **hors ligne** après la première ouverture
+- ✅ Mise à jour automatique quand tu modifies les fichiers
+- ✅ Aucun store à passer (pas de validation Apple/Google)
+
+## Limites
+
+- ❌ Ne fonctionne pas en `file://` (double-clic) — il faut un serveur
+- ❌ Sur iOS, certaines fonctionnalités PWA sont limitées (mais le hors ligne marche)
+- ❌ La première ouverture nécessite Internet (pour télécharger les fichiers)
+EOF
+echo "✅ README.md créé"
+
+# ============================================================
+# RÉSUMÉ
+# ============================================================
+echo ""
+echo "=========================================="
+echo "✅ PWA CRÉÉE"
+echo "=========================================="
+echo ""
+echo "Contenu de $PWA_DIR :"
+ls -la "$PWA_DIR"
+echo ""
+echo "=========================================="
+echo "POUR TESTER :"
+echo "=========================================="
+echo ""
+echo "1. Lance le serveur local :"
+echo "   cd \"$PWA_DIR\""
+echo "   ./lancer-lya.sh"
+echo ""
+echo "2. Ouvre ton navigateur sur :"
+echo "   http://localhost:8000"
+echo ""
+echo "3. Pour installer sur téléphone :"
+echo "   - Même WiFi que le PC"
+echo "   - Ouvre http://[IP]:8000 sur le téléphone"
+echo "   - Menu → 'Ajouter à l'écran d'accueil'"
+echo ""
+echo "4. Pour mettre en ligne (gratuit) :"
+echo "   - GitHub Pages ou Netlify"
+echo "   - Voir README.md pour les détails"
+echo ""
+```
+
+---
+
+## Étape 3 — Lancer
+
+```bash
+chmod +x ~/creer-pwa.sh
+~/creer-pwa.sh
+```
+
+---
+
+## Étape 4 — Tester en local
+
+```bash
+cd "/home/takai/Bureau/Mes Créations de Livres/FAIT/LYA MTC/Lya MTC/07-PWA"
+./lancer-lya.sh
+```
+
+Puis ouvre ton navigateur sur **http://localhost:8000**.
+
+---
+
+## Étape 5 — Installer sur téléphone (optionnel)
+
+1. Note l'IP affichée par le script (ex: `192.168.1.42`)
+2. Sur ton téléphone (même WiFi), ouvre `http://192.168.1.42:8000`
+3. **Chrome Android** : menu ⋮ → « Ajouter à l'écran d'accueil »
+4. **Safari iOS** : Partager → « Sur l'écran d'accueil »
+
+L'app s'installe avec l'icône Lya. Une fois installée, tu peux couper le WiFi et l'app fonctionne toujours.
+
+---
+
+## Ce que tu obtiens
+
+| Fonction | Avant (fichier HTML) | Après (PWA) |
+|---|---|---|
+| Double-clic | ✅ | ❌ (besoin serveur) |
+| Icône sur téléphone | ❌ | ✅ |
+| Plein écran | ❌ | ✅ |
+| Hors ligne après 1ère ouverture | ❌ | ✅ |
+| Mise à jour auto | ❌ | ✅ |
+| Installation sans store | ❌ | ✅ |
+
+---
+
+## Vérifications à faire
+
+Après avoir lancé `~/creer-pwa.sh`, vérifie :
+
+```bash
+cd "/home/takai/Bureau/Mes Créations de Livres/FAIT/LYA MTC/Lya MTC/07-PWA"
+ls -la
+```
+
+Tu dois voir :
+
+```
+index.html
+manifest.json
+service-worker.js
+icon-192.png
+icon-512.png
+lancer-lya.sh
+README.md
+```
+
+Puis dans le navigateur (http://localhost:8000) :
+
+1. Ouvre les **DevTools** (F12)
+2. Onglet **Application** → **Service Workers** → doit afficher « activated and running »
+3. Onglet **Application** → **Manifest** → doit afficher « Lya — Orientation santé »
+4. Coupe le WiFi → recharge la page → doit fonctionner
+
+---
+
+## Si ça ne marche pas
+
+| Problème | Cause | Solution |
+|---|---|---|
+| `404 Not Found` sur manifest | Chemin incorrect | Vérifie que `manifest.json` est dans le même dossier que `index.html` |
+| Service worker ne s'enregistre pas | Pas en HTTPS/localhost | Utilise `localhost` ou mets en ligne (GitHub Pages) |
+| Icônes manquantes | ImageMagick/Pillow absents | `sudo apt install imagemagick` ou `pip install Pillow` |
+| `Permission denied` sur `lancer-lya.sh` | Pas les droits | `chmod +x lancer-lya.sh` |
+| `python3: command not found` | Python absent | `sudo apt install python3` |
+
+
+
+
+
+---
+
+{
+  "id": "./",
+  "name": "Lya Voyage",
+  "short_name": "Lya Voyage",
+  "description": "Assistant de repérage et d'orientation santé en déplacement.",
+  "lang": "fr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0a0a0a",
+  "theme_color": "#0a0a0a",
+  "icons": [
+    {"src":"icon-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},
+    {"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
+  ]
+}
+
+
+
+
+const CACHE_NAME = 'lya-voyage-v1-2';
+const APP_FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
+self.addEventListener('install', event => {
+  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_FILES)));
+  self.skipWaiting();
+});
+self.addEventListener('activate', event => {
+  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key)))));
+  self.clients.claim();
+});
+self.addEventListener('fetch', event => {
+  if (event.request.method !== 'GET' || new URL(event.request.url).origin !== self.location.origin) return;
+  event.respondWith(caches.match(event.request).then(cached => cached || fetch(event.request).then(response => {
+    if (response.ok) { const copy = response.clone(); caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy)); }
+    return response;
+  }).catch(() => caches.match('./index.html'))));
+});
+
+
+
