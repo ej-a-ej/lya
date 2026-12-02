@@ -1,59 +1,218 @@
-lyaLyaLe bon geste, au bon moment Installer
-SANTÉ · VOYAGE · COMMUNICATION
-Quand les mots manquent,
-Lya est là.
-Des repères simples pour demander de l’aide, expliquer ce que vous ressentez et trouver le bon interlocuteur.
+<!-- ========================================== -->
+<!-- LYA — INTERFACE CORRIGÉE                    -->
+<!-- ========================================== -->
 
-Fonctionne hors ligne après installation
-✚ Besoin d’aide ▤ Mes phrases ⌖ Où aller ? ☘ Bien-être
-01 — EXPLIQUER
-Que se passe-t-il ?
-01 / 04
-Décrivez librement ce que vous ressentez. Lya repère quelques mots d’alerte connus, mais ne peut pas évaluer votre état de santé.
+<header class="lya-header">
+  <h1>Lya</h1>
+  <p class="lya-subtitle">Le bon geste, au bon moment</p>
 
-Votre description 
-Ex. : J’ai une douleur dans la poitrine depuis 10 minutes…
+  <p class="lya-intro">
+    Quand les mots manquent, Lya est là.<br>
+    Des repères simples pour demander de l’aide,
+    expliquer ce que vous ressentez
+    et trouver le bon interlocuteur.
+  </p>
 
-Pays où je me trouve
-France
-Langue à afficher
-Français
-Voir les prochaines étapes →
-Vous pensez être en danger immédiat ?N’attendez pas l’analyse de Lya.
-Urgence
-02 — COMMUNIQUER
-Une phrase à montrer
-02 / 04
-Choisissez une situation pour afficher une phrase courte dans la langue sélectionnée.
+  <p class="lya-offline">
+    Fonctionne hors ligne après installation
+  </p>
+</header>
 
-Situation 
-J’ai mal / I am in pain
-Copier la phrase
-Les traductions sont des phrases d’appoint. En cas d’urgence, montrez aussi cette page à un professionnel ou à un proche.
+<nav class="lya-tabs">
+  <button class="tab active" data-tab="aide">✚ Besoin d’aide</button>
+  <button class="tab" data-tab="phrases">▤ Mes phrases</button>
+  <button class="tab" data-tab="ou-aller">⌖ Où aller ?</button>
+  <button class="tab" data-tab="bien-etre">☘ Bien-être</button>
+</nav>
 
-03 — S’ORIENTER
-Où trouver de l’aide ?
-03 / 04
-La recherche locale nécessite une connexion. Lya n’envoie pas votre position automatiquement.
+<!-- ========================================== -->
+<!-- 01 — EXPLIQUER                              -->
+<!-- ========================================== -->
 
-Quel service cherchez-vous ? 
-Pharmacie
- Ville ou adresse (facultatif) 
-Ex. : Saint-Étienne
- Rechercher à proximité ↗
-En cas de doute sur la gravité : appelez le numéro d’urgence local plutôt que de vous déplacer seul.
-04 — PRENDRE SOIN DE SOI
-Un moment pour souffler
-04 / 04
-Une pause de respiration peut aider à retrouver son calme. Elle ne soigne pas un symptôme et ne doit jamais retarder une prise en charge.
+<section id="aide" class="tab-panel active">
 
-Prêt ?
-Suivez un rythme confortable, sans forcer ni retenir votre souffle.
+  <h2>01 — Expliquer</h2>
+  <h3>Que se passe-t-il ?</h3>
+  <p class="step-count">01 / 04</p>
 
-Commencer 1 minute
-À propos de la MTC : Lya peut présenter des notions culturelles de bien-être, mais ce prototype ne déduit aucun « profil », ne pose aucun diagnostic et ne recommande ni plantes, ni médicaments, ni points d’acupuncture. Demandez conseil à un professionnel qualifié.
-🔒
-Vos informations restent sur votre appareil.
-Cette version ne crée pas de compte et n’envoie pas votre description à un serveur. Évitez toutefois de saisir des informations identifiantes.
+  <p>
+    Décrivez ce que vous ressentez, dans votre langue.<br>
+    Lya repère certains signes d’alerte,
+    mais ne pose pas de diagnostic.
+  </p>
 
-Lya · Prototype d’orientation et de communication santé Ce service ne remplace jamais un médecin.
+  <label for="description">Votre description</label>
+  <textarea
+    id="description"
+    rows="4"
+    placeholder="Ex. : J’ai une douleur dans la poitrine depuis 10 minutes.">
+  </textarea>
+
+  <label for="pays">Pays où je me trouve</label>
+  <select id="pays">
+    <option value="france">France</option>
+    <option value="senegal">Sénégal</option>
+    <option value="maroc">Maroc</option>
+  </select>
+
+  <label for="langue">Langue à afficher</label>
+  <select id="langue">
+    <option value="fr">Français</option>
+    <option value="en">English</option>
+    <option value="ar">العربية</option>
+    <option value="wol">Wolof</option>
+  </select>
+
+  <button
+    class="primary-button"
+    onclick="analyserDescription()">
+    Obtenir une orientation
+  </button>
+
+  <div id="resultat" class="result-box"></div>
+
+  <div class="emergency-box">
+    <p>
+      Vous pensez être en danger immédiat ?<br>
+      N’attendez pas l’analyse de Lya.
+    </p>
+
+    <button
+      class="emergency-button"
+      onclick="appelerUrgence()">
+      Appeler les urgences
+    </button>
+  </div>
+
+</section>
+
+<!-- ========================================== -->
+<!-- 02 — COMMUNIQUER                            -->
+<!-- ========================================== -->
+
+<section id="phrases" class="tab-panel">
+
+  <h2>02 — Communiquer</h2>
+  <h3>Une phrase à montrer</h3>
+  <p class="step-count">02 / 04</p>
+
+  <p>
+    Choisissez une situation.
+    Lya affiche une phrase courte dans la langue sélectionnée.
+  </p>
+
+  <label for="situation">Situation</label>
+  <select id="situation" onchange="afficherPhrase()">
+    <option value="mal">J’ai mal</option>
+    <option value="fievre">J’ai de la fièvre</option>
+    <option value="ventre">J’ai mal au ventre</option>
+    <option value="tete">J’ai mal à la tête</option>
+    <option value="respiration">J’ai du mal à respirer</option>
+    <option value="aide">J’ai besoin d’aide</option>
+  </select>
+
+  <div class="phrase-box">
+    <p id="phrase-affichee">Sélectionnez une situation.</p>
+
+    <button onclick="copierPhrase()">
+      Copier la phrase
+    </button>
+  </div>
+
+  <p class="small-note">
+    Les traductions sont des phrases d’appoint.<br>
+    En cas d’urgence, montrez aussi cette page
+    à un professionnel ou à un proche.
+  </p>
+
+</section>
+
+<!-- ========================================== -->
+<!-- 03 — S’ORIENTER                             -->
+<!-- ========================================== -->
+
+<section id="ou-aller" class="tab-panel">
+
+  <h2>03 — S’orienter</h2>
+  <h3>Où trouver de l’aide ?</h3>
+  <p class="step-count">03 / 04</p>
+
+  <p>
+    La recherche nécessite une connexion Internet.<br>
+    Lya n’envoie pas votre position automatiquement.
+  </p>
+
+  <label for="service">Quel service cherchez-vous ?</label>
+  <select id="service">
+    <option value="pharmacie">Pharmacie</option>
+    <option value="medecin">Médecin</option>
+    <option value="hopital">Hôpital</option>
+  </select>
+
+  <label for="ville">Ville ou adresse</label>
+  <input
+    id="ville"
+    type="text"
+    placeholder="Ex. : Saint-Étienne">
+
+  <button onclick="rechercherLieu()">
+    Rechercher
+  </button>
+
+  <p class="small-note">
+    En cas de doute sur la gravité,
+    appelez le numéro d’urgence local.
+  </p>
+
+</section>
+
+<!-- ========================================== -->
+<!-- 04 — PRENDRE SOIN DE SOI                    -->
+<!-- ========================================== -->
+
+<section id="bien-etre" class="tab-panel">
+
+  <h2>04 — Prendre soin de soi</h2>
+  <h3>Faire une pause</h3>
+  <p class="step-count">04 / 04</p>
+
+  <p>
+    Une pause de respiration peut aider à retrouver son calme.<br>
+    Elle ne remplace pas une prise en charge médicale.
+  </p>
+
+  <p>Suivez un rythme confortable,
+  sans forcer ni retenir votre souffle.</p>
+
+  <button onclick="demarrerRespiration()">
+    Commencer 1 minute
+  </button>
+
+</section>
+
+<!-- ========================================== -->
+<!-- PIED DE PAGE                                 -->
+<!-- ========================================== -->
+
+<footer class="lya-footer">
+
+  <p class="privacy">
+    🔒 Vos informations restent sur votre appareil.<br>
+    Cette version ne crée pas de compte
+    et n’envoie pas votre description à un serveur.<br>
+    Évitez toutefois de saisir des informations identifiantes.
+  </p>
+
+  <p class="mtc-note">
+    À propos de la MTC : Lya peut présenter des notions culturelles
+    de bien-être, mais ce prototype ne déduit aucun profil,
+    ne pose aucun diagnostic et ne recommande ni plantes,
+    ni médicaments, ni points d’acupuncture.
+  </p>
+
+  <p class="disclaimer">
+    Lya · Prototype d’orientation et de communication santé.<br>
+    Lya ne remplace pas un médecin.
+  </p>
+
+</footer>
