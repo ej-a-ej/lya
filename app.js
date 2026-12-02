@@ -525,17 +525,32 @@ const QUESTIONS_MTC = [
 ];
 
 const LIBELLES_TENDANCES = {
-  fatigue: "Fatigue et besoin de récupération",
-  vide: "Sensation de manque d’énergie",
-  froid: "Tendance à la sensation de froid",
-  chaleur: "Tendance à la sensation de chaleur",
-  tension: "Tension, stress ou agitation",
-  tristesse: "Tristesse ou besoin de soutien émotionnel",
-  digestion: "Digestion à surveiller",
-  humidite: "Sensation de lourdeur ou de gonflement",
-  stagnation: "Douleur ou gêne localisée",
-  circulation: "Circulation ou sensations inhabituelles",
-  alternance: "Alternance entre sensations de chaud et de froid"
+  fr: {
+    fatigue: "Fatigue et besoin de récupération",
+    vide: "Sensation de manque d’énergie",
+    froid: "Tendance à la sensation de froid",
+    chaleur: "Tendance à la sensation de chaleur",
+    tension: "Tension, stress ou agitation",
+    tristesse: "Tristesse ou besoin de soutien émotionnel",
+    digestion: "Digestion à surveiller",
+    humidite: "Sensation de lourdeur ou de gonflement",
+    stagnation: "Douleur ou gêne localisée",
+    circulation: "Circulation ou sensations inhabituelles",
+    alternance: "Alternance entre sensations de chaud et de froid"
+  },
+  en: {
+    fatigue: "Fatigue and need for recovery",
+    vide: "Feeling of low energy",
+    froid: "Tendency to feel cold",
+    chaleur: "Tendency to feel hot",
+    tension: "Tension, stress or agitation",
+    tristesse: "Sadness or need for emotional support",
+    digestion: "Digestion to monitor",
+    humidite: "Feeling of heaviness or bloating",
+    stagnation: "Localised pain or discomfort",
+    circulation: "Circulation or unusual sensations",
+    alternance: "Alternating sensations of hot and cold"
+  }
 };
 
 // ---------- Éléments de la page ----------
@@ -595,11 +610,97 @@ function afficherPhrases(cle) {
   `).join("");
 }
 
-function afficherResultat(html) {
-  elements.contenu.innerHTML = html;
-  elements.accueil.classList.add("cache");
-  elements.resultat.classList.remove("cache");
-  window.scrollTo({ top: 0, behavior: "smooth" });
+function afficherResultatMtc() {
+  const resultat = analyserQuestionnaireMtc();
+  const langue = elements.langue.value;
+
+  if (resultat.urgence) {
+    const messages = {
+      fr: "Un signe nécessitant une orientation médicale a été signalé. Consultez sans attendre ou appelez les urgences.",
+      en: "A sign requiring medical attention has been reported. Seek care without delay or call emergency services.",
+      es: "Se ha señalado un signo que requiere atención médica. Busque atención sin demora o llame a emergencias.",
+      ar: "تم الإبلاغ عن علامة تتطلب تقييمًا طبيًا. اطلب الرعاية دون تأخير أو اتصل بالطوارئ.",
+      zh: "已报告需要医疗评估的征象。请立即就医或拨打急救电话。",
+      hi: "चिकित्सा ध्यान की आवश्यकता वाला लक्षण दर्ज किया गया है। बिना देर किए देखभाल लें या आपातकालीन सेवा को कॉल करें।",
+      wo: "Am na benn sànj bu soxla ngir ngirum dëkkale ak ngirum tawat. Bëggal ngir tawat walla woote ngirum dëkkale."
+    };
+
+    afficherResultat(`
+      <div class="resultat rouge">
+        <div class="resultat-titre">🔴 ${langue === "fr" ? "Orientation médicale nécessaire" : "Medical orientation needed"}</div>
+        <div class="resultat-message">${messages[langue] || messages.fr}</div>
+        <div class="resultat-action">
+          ${langue === "fr"
+            ? "Appelez les urgences ou consultez un professionnel de santé sans attendre."
+            : "Call emergency services or seek medical care without delay."}
+        </div>
+        ${afficherNumeros(elements.pays.value)}
+      </div>
+    `);
+    return;
+  }
+
+  const textes = {
+    fr: {
+      titre: "Repères exploratoires MTC",
+      intro: "À partir de vos réponses, voici des thèmes à explorer. Il ne s’agit pas d’un diagnostic, d’un traitement ou d’une recommandation médicale.",
+      aucune: "Aucune tendance dominante clairement identifiée",
+      conseil: "Si un symptôme persiste, s’aggrave ou vous inquiète, consultez un professionnel de santé."
+    },
+    en: {
+      titre: "Exploratory traditional-medicine themes",
+      intro: "Based on your answers, here are themes to explore. This is not a diagnosis, treatment or medical recommendation.",
+      aucune: "No clearly dominant theme identified",
+      conseil: "If a symptom persists, worsens or concerns you, consult a healthcare professional."
+    },
+    es: {
+      titulo: "Temas exploratorios de medicina tradicional",
+      intro: "Según tus respuestas, estos son temas para explorar. No es un diagnóstico, tratamiento ni recomendación médica.",
+      ninguna: "No se identificó una tendencia claramente dominante",
+      consejo: "Si un síntoma persiste, empeora o te preocupa, consulta a un profesional de salud."
+    },
+    ar: {
+      titre: "محاور استكشافية في الطب التقليدي",
+      intro: "بناءً على إجاباتك، هذه محاور يمكن استكشافها. هذا ليس تشخيصًا أو علاجًا أو توصية طبية.",
+      aucune: "لم يتم تحديد اتجاه واضح",
+      conseil: "إذا استمر العرض أو ازداد أو كان يقلقك، فاستشر مختصًا في الرعاية الصحية."
+    },
+    zh: {
+      titre: "传统医学探索主题",
+      intro: "根据您的回答，以下是一些可以了解的主题。这不是诊断、治疗或医疗建议。",
+      aucune: "未发现明显的主导主题",
+      conseil: "如果症状持续、加重或令您担心，请咨询医疗专业人员。"
+    },
+    hi: {
+      titre: "पारंपरिक चिकित्सा के अन्वेषणात्मक विषय",
+      intro: "आपके उत्तरों के आधार पर, ये कुछ विषय हैं जिन्हें जाना जा सकता है। यह निदान, उपचार या चिकित्सीय सलाह नहीं है।",
+      aucune: "कोई स्पष्ट प्रमुख विषय नहीं मिला",
+      conseil: "यदि कोई लक्षण बना रहे, बढ़े या चिंता का कारण हो, तो स्वास्थ्य पेशेवर से संपर्क करें।"
+    },
+    wo: {
+      titre: "Ay tema yu ngir gis tey",
+      intro: "Ci sa tontu, ñaata ay tema mën nga gis. Du diagnostic, du traitement, te du ndigal ngir wér-gu-yaram.",
+      aucune: "Amul benn tema bu feeñ lool",
+      conseil: "Bu fekk benn sànj sax, yokku walla nga sonn, woote ngirum wér-gu-yaram."
+    }
+  };
+
+  const t = textes[langue] || textes.fr;
+
+  afficherResultat(`
+    <div class="resultat">
+      <div class="resultat-titre">🌿 ${t.titre}</div>
+      <div class="resultat-message">${t.intro}</div>
+      <div class="resultat-action">
+        <ul>
+          ${resultat.tendances.length
+            ? resultat.tendances.map(tendance => `<li>${tendance}</li>`).join("")
+            : `<li>${t.aucune}</li>`}
+        </ul>
+      </div>
+      <div class="resultat-action">${t.conseil}</div>
+    </div>
+  `);
 }
 
 function retourAccueil() {
@@ -889,7 +990,11 @@ function analyserQuestionnaireMtc() {
   const tendancesTriees = Object.entries(tendances)
     .sort((a, b) => b[1] - a[1])
     .slice(0, 4)
-    .map(([cle]) => LIBELLES_TENDANCES[cle]);
+    .map(([cle]) => {
+  const langue = elements.langue.value;
+  const libelles = LIBELLES_TENDANCES[langue] || LIBELLES_TENDANCES.fr;
+  return libelles[cle] || cle;
+});
 
   return {
     urgence: false,
@@ -997,14 +1102,9 @@ document.querySelectorAll(".service").forEach(bouton => {
 
 document.getElementById("btn-analyser").addEventListener("click", () => {
   if (modeActif === "mtc") {
-    const questionsNonRepondues = QUESTIONS_MTC.some(question => {
-      const element = document.getElementById(`mtc-${question.id}`);
-      return !element?.value;
-    });
-
-    if (questionsNonRepondues) {
-      alert("Merci de répondre aux 22 questions ou de choisir « Je ne sais pas ».");
-      return;
+  afficherResultatMtc();
+  return;
+}
     }
 
     afficherResultatMtc();
