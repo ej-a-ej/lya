@@ -1,186 +1,130 @@
-<!doctype html>
-<html lang="fr" dir="ltr">
+<!DOCTYPE html>
+<html lang="fr">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#10251d"><title>Lya — Santé & bien-être</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lya Offline v1.0 — Triage santé</title>
 <style>
-:root{--bg:#f4f7f4;--ink:#17251e;--muted:#66766d;--green:#246b49;--green2:#e7f2eb;--line:#dce6df;--white:#fff;--red:#a93232;--shadow:0 12px 35px #173a2410}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
-button,input,textarea,select{font:inherit}button{cursor:pointer}.shell{max-width:900px;margin:auto;padding:20px 18px 100px}
-header{display:flex;align-items:center;gap:12px;padding:8px 0 22px}.logo{width:48px;height:48px;border-radius:16px;background:#1f6545;color:white;display:grid;place-items:center;font-size:23px;font-weight:800}.brand{flex:1}.brand strong{display:block;font-size:21px;letter-spacing:-.4px}.brand small{color:var(--muted)}.lang{max-width:160px;border:1px solid var(--line);border-radius:12px;padding:10px;background:white;color:var(--ink)}
-h1{font-size:clamp(27px,5vw,39px);line-height:1.13;letter-spacing:-1px;margin:0 0 10px}h2{font-size:21px;letter-spacing:-.4px;margin:0 0 8px}h3{font-size:16px;margin:0 0 5px}.muted{color:var(--muted)}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:1.1px;font-weight:750;color:var(--green)}
-.hero{padding:28px;border-radius:25px;background:linear-gradient(130deg,#e7f2eb,#f8fbf8);border:1px solid #d6e8dc;margin-bottom:18px}.hero p{max-width:600px;color:#50645a;margin:0}.hero .eyebrow{margin-bottom:10px}
-.card{background:var(--white);border:1px solid var(--line);border-radius:19px;padding:20px;box-shadow:var(--shadow);margin:14px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tile{border:1px solid var(--line);border-radius:16px;padding:17px;background:white;text-align:left;min-height:130px;color:var(--ink)}.tile:hover{border-color:#8eb79c;background:#fbfefb}.tile .ico{font-size:24px;display:block;margin-bottom:9px}.tile small{display:block;color:var(--muted);margin-top:5px}.tile strong{font-size:16px}
-.tabs{display:flex;gap:7px;overflow:auto;padding:4px 0 14px;position:sticky;top:0;background:var(--bg);z-index:3}.tab{border:1px solid var(--line);background:white;color:#405249;border-radius:99px;padding:10px 15px;white-space:nowrap;font-size:14px}.tab[aria-selected=true]{background:#1f6545;color:white;border-color:#1f6545}
-.panel{display:none}.panel.active{display:block}
-label{display:block;font-size:13px;font-weight:700;margin:14px 0 6px}textarea,input,select{width:100%;border:1px solid #cbd9cf;border-radius:12px;padding:13px;background:#fff;color:var(--ink)}textarea{min-height:100px;resize:vertical}button.primary,.primary{background:#216846;color:white;border:0;border-radius:12px;padding:13px 18px;font-weight:700}.secondary{background:var(--green2);color:#20583c;border:1px solid #cfe2d4;border-radius:12px;padding:12px 16px;font-weight:700}.full{width:100%;margin-top:12px}.danger{background:#fff1f0;color:#9d2929;border:1px solid #f0c9c6;border-radius:14px;padding:15px;width:100%;text-align:left}.notice{font-size:13px;color:var(--muted);line-height:1.55}.chatlog{display:flex;flex-direction:column;gap:10px;margin:16px 0;max-height:430px;overflow:auto}.bubble{max-width:88%;padding:12px 14px;border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere}.bubble.user{align-self:flex-end;background:#e4f1e8}.bubble.bot{align-self:flex-start;background:#f0f4f1;border:1px solid var(--line)}.chatrow{display:flex;gap:8px;align-items:end}.chatrow textarea{min-height:52px;max-height:130px;flex:1}.chatrow button{height:50px}.emergency{border-left:4px solid var(--red)}.tag{display:inline-block;padding:4px 9px;border-radius:99px;background:var(--green2);color:#235b3e;font-size:12px;font-weight:700}.split{display:flex;justify-content:space-between;gap:10px;align-items:center}.hidden{display:none!important}.footer{font-size:12px;color:var(--muted);line-height:1.6;padding:14px 4px}.empty{padding:20px;border:1px dashed #cbd9cf;border-radius:14px;color:var(--muted);text-align:center}
-[dir=rtl] body{text-align:right}[dir=rtl] .tile{text-align:right}[dir=rtl] textarea,[dir=rtl] input,[dir=rtl] select{direction:rtl;text-align:right}[dir=rtl] .bubble.user{align-self:flex-start}[dir=rtl] .bubble.bot{align-self:flex-end}[dir=rtl] .emergency{border-left:0;border-right:4px solid var(--red)}
-@media(max-width:600px){.shell{padding:12px 12px 90px}.hero{padding:22px}.grid{gap:9px}.tile{padding:14px;min-height:120px}.card{padding:16px}.lang{max-width:125px}}
-
-.mtc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:16px}
-.mtc-card{background:#f7faf7;border:1px solid var(--line);border-radius:15px;padding:15px}
-.mtc-card>span{font-size:23px}.mtc-card h3{margin:7px 0 5px}.mtc-card p,.practice-list p{font-size:13px;color:var(--muted);margin:0;line-height:1.55}
-.five-elements{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:14px 0}
-.five-elements>div{background:#f7faf7;border:1px solid var(--line);border-radius:13px;padding:12px 8px;text-align:center}
-.five-elements b{display:block;font-size:13px}.five-elements small{display:block;font-size:11px;color:var(--muted);margin-top:5px}
-.practice-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
-.practice-list>div{padding:12px 0;border-top:1px solid var(--line)}.practice-list b{font-size:14px}
-.mtc-actions button{min-height:54px}
-@media(max-width:600px){.mtc-grid,.practice-list{grid-template-columns:1fr}.five-elements{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style></head>
-<body><main class="shell">
-<header><div class="logo">L</div><div class="brand"><strong>Lya</strong><small id="brandSub">Santé & bien-être, dans votre langue</small></div>
-<select class="lang" id="language" aria-label="Langue"><option value="auto">Auto-detect</option><option value="fr">Français</option><option value="ar">العربية</option><option value="en">English</option><option value="es">Español</option><option value="tr">Türkçe</option><option value="fa">فارسی</option><option value="ur">اردو</option><option value="wol">Wolof</option></select></header>
-<nav class="tabs" aria-label="Navigation">
-<button class="tab" data-tab="home" aria-selected="true" id="navHome">Accueil</button>
-<button class="tab" data-tab="assistant" aria-selected="false" id="navChat">Assistant</button>
-<button class="tab" data-tab="health" aria-selected="false" id="navHealth">Comprendre ma santé</button>
-<button class="tab" data-tab="wellbeing" aria-selected="false" id="navWell">Bien-être</button>
-<button class="tab" data-tab="access" aria-selected="false" id="navAccess">Trouver de l'aide</button>
-</nav>
-
-<section id="home" class="panel active">
-<div class="hero"><div class="eyebrow" id="heroEyebrow">Un espace pour vous</div><h1 id="heroTitle">Bonjour. Comment pouvons-nous vous aider ?</h1><p id="heroText">Posez vos questions dans votre langue. Lya vous aide à mieux comprendre les informations de santé et à prendre soin de votre bien-être, sans remplacer un professionnel.</p></div>
-<div class="card emergency"><div class="split"><h2 id="urgentTitle">Besoin d'une aide urgente ?</h2><span class="tag" id="urgentTag">Priorité sécurité</span></div><p class="notice" id="urgentText">En cas de difficulté à respirer, douleur thoracique, perte de connaissance ou danger immédiat, contactez directement les urgences locales. N'attendez pas une réponse de l'assistant.</p><button class="danger" id="urgentButton">🚨 Voir les consignes d'urgence</button></div>
-<h2 id="chooseTitle">Que souhaitez-vous faire ?</h2>
-<div class="grid">
-<button class="tile" data-go="assistant"><span class="ico">💬</span><strong id="tileChat">Parler avec Lya</strong><small id="tileChatSub">Écrire librement dans votre langue</small></button>
-<button class="tile" data-go="health"><span class="ico">🩺</span><strong id="tileHealth">Comprendre ma santé</strong><small id="tileHealthSub">Des explications simples et prudentes</small></button>
-<button class="tile" data-go="wellbeing"><span class="ico">🌿</span><strong id="tileWell">Prendre soin de moi</strong><small id="tileWellSub">Sommeil, détente et habitudes</small></button>
-<button class="tile" data-go="access"><span class="ico">📍</span><strong id="tileAccess">Trouver un professionnel</strong><small id="tileAccessSub">Chercher un service près d'une adresse</small></button>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #0a0a0a; color: #e8e8e8; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+  .container { max-width: 640px; width: 100%; }
+  .card { background: #151515; border: 1px solid #2a2a2a; border-radius: 16px; padding: 32px; margin-bottom: 16px; }
+  .badge { display: inline-block; background: #1a1a2e; color: #4a9eff; font-size: 0.75rem; padding: 4px 10px; border-radius: 20px; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 1px; }
+  h1 { font-size: 1.6rem; font-weight: 700; margin-bottom: 8px; }
+  .sous-titre { color: #888; font-size: 0.95rem; margin-bottom: 24px; line-height: 1.5; }
+  textarea, select { width: 100%; background: #0f0f0f; border: 1px solid #2a2a2a; border-radius: 10px; color: #e8e8e8; padding: 14px; font-size: 1rem; font-family: inherit; margin-bottom: 12px; }
+  textarea:focus, select:focus { outline: none; border-color: #4a9eff; }
+  button { width: 100%; background: #4a9eff; color: #000; border: none; border-radius: 10px; padding: 14px; font-size: 1rem; font-weight: 600; cursor: pointer; }
+  button:hover { opacity: 0.9; }
+  .niveau-rouge { border-left: 4px solid #e63946; padding-left: 20px; }
+  .niveau-jaune { border-left: 4px solid #f4a261; padding-left: 20px; }
+  .niveau-vert  { border-left: 4px solid #2a9d8f; padding-left: 20px; }
+  .niveau-titre { font-size: 1.4rem; font-weight: 700; margin-bottom: 12px; }
+  .niveau-message { font-size: 1.05rem; line-height: 1.6; margin-bottom: 16px; }
+  .niveau-action { background: #0f0f0f; padding: 14px; border-radius: 10px; margin-bottom: 16px; line-height: 1.5; }
+  .numeros { font-size: 1.15rem; font-weight: 700; color: #4a9eff; margin: 12px 0; }
+  .phrase-bloc { background: #0f0f0f; border: 1px solid #2a2a2a; border-radius: 10px; padding: 14px; margin: 12px 0; }
+  .phrase-langue { color: #888; font-size: 0.8rem; text-transform: uppercase; margin-bottom: 6px; }
+  .phrase-texte { font-size: 1.05rem; line-height: 1.4; }
+  .avertissement { font-size: 0.85rem; color: #888; margin-top: 24px; line-height: 1.5; }
+  .paywall { background: #1a1a2e; border: 1px solid #4a9eff; border-radius: 10px; padding: 20px; margin-top: 16px; text-align: center; }
+  .paywall-titre { font-weight: 700; margin-bottom: 8px; }
+  .paywall-desc { color: #aaa; font-size: 0.9rem; margin-bottom: 16px; }
+  .cache { display: none; }
+  .btn-secondaire { background: #2a2a2a; color: #e8e8e8; margin-top: 16px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="card" id="accueil">
+    <span class="badge">Lya Offline v1.0 — Démo</span>
+    <h1>Lya</h1>
+    <p class="sous-titre">Décrivez votre problème de santé dans la langue de votre choix.<br><span style="color:#e63946; font-size:0.85rem;">⚠️ Version de test — red flags non validés médicalement.</span></p>
+    <textarea id="saisie" rows="4" placeholder="Ex : J'ai mal à la gorge et de la fièvre depuis 2 jours..."></textarea>
+    <select id="region">
+      <option value="FR">🇫🇷 France</option>
+      <option value="SN">🇸🇳 Sénégal</option>
+      <option value="MA">🇲🇦 Maroc</option>
+      <option value="default">🌍 Autre / International</option>
+    </select>
+    <button id="btn-envoyer">Analyser ma situation</button>
+    <p class="avertissement">⚠️ Lya est un outil d'orientation, pas un diagnostic médical. En cas de signe grave, appelez immédiatement les urgences.</p>
+  </div>
+  <div class="card cache" id="resultat">
+    <div id="resultat-contenu"></div>
+    <button id="btn-nouveau" class="btn-secondaire">Nouvelle analyse</button>
+  </div>
 </div>
-<p class="footer" id="homeFoot">Lya informe et oriente. Elle ne pose pas de diagnostic, ne prescrit pas de traitement et ne remplace jamais les services d'urgence.</p>
-</section>
-
-<section id="assistant" class="panel">
-<div class="card"><div class="split"><div><div class="eyebrow" id="assistantEyebrow">Votre espace de dialogue</div><h2 id="assistantTitle">Parler avec Lya</h2></div><span class="tag" id="langTag">Multilingue</span></div><p class="notice" id="assistantIntro">Écrivez quelques mots pour obtenir une orientation simple à partir de repères prédéfinis. Ce module n’utilise pas d’intelligence artificielle et ne peut pas évaluer votre état de santé.</p>
-<div id="chatlog" class="chatlog" aria-live="polite"><div class="bubble bot" id="welcomeBubble">Bonjour, je suis Lya. Que souhaitez-vous comprendre aujourd'hui ?</div></div>
-<div class="chatrow"><textarea id="message" placeholder="Écrivez votre message…" aria-label="Votre message"></textarea><button class="primary" id="send">Envoyer</button></div>
-<p class="notice" id="chatPrivacy">Cette version fonctionne sans intelligence artificielle et sans envoi de vos messages à un serveur. Évitez tout de même de saisir des informations personnelles sensibles.</p></div>
-</section>
-
-<section id="health" class="panel">
-<div class="hero"><div class="eyebrow" id="healthEyebrow">Information santé</div><h1 id="healthTitle">Mieux comprendre, sans se diagnostiquer</h1><p id="healthIntro">Lya peut expliquer des notions générales et vous aider à préparer vos questions pour un professionnel.</p></div>
-<div class="card"><h2 id="healthTopics">Quelques sujets pour commencer</h2><div class="grid">
-<button class="tile topic" data-topic="fever"><span class="ico">🌡️</span><strong id="topicFever">Fièvre</strong><small id="topicFeverSub">Repères généraux et quand demander de l'aide</small></button>
-<button class="tile topic" data-topic="pain"><span class="ico">🩹</span><strong id="topicPain">Douleur</strong><small id="topicPainSub">Décrire et suivre ses symptômes</small></button>
-<button class="tile topic" data-topic="medication"><span class="ico">💊</span><strong id="topicMedication">Médicaments</strong><small id="topicMedicationSub">Comprendre une notice avec un professionnel</small></button>
-<button class="tile topic" data-topic="appointment"><span class="ico">📝</span><strong id="topicAppointment">Préparer un rendez-vous</strong><small id="topicAppointmentSub">Organiser ses questions et informations</small></button>
-</div></div>
-<p class="notice" id="healthDisclaimer">Les informations générales ne remplacent pas une évaluation individuelle. Ne commencez, n'arrêtez ou ne modifiez jamais un traitement sur la seule base d'une réponse de Lya.</p>
-</section>
-
-<section id="wellbeing" class="panel">
-<div class="hero"><div class="eyebrow" id="wellEyebrow">Bien-être au quotidien</div><h1 id="wellTitle">Des habitudes simples, à votre rythme</h1><p id="wellIntro">Cette partie est consacrée au confort, à la détente et aux habitudes de vie. Elle est distincte de l'information médicale.</p></div>
-<div class="card"><h2 id="breathTitle">Pause respiration</h2><p id="breathDesc">Une respiration lente et confortable peut aider certaines personnes à se détendre. Ne forcez pas et arrêtez si vous êtes gêné.</p><button class="primary" id="breathStart">Commencer une pause d'une minute</button><p id="breathStatus" class="notice" aria-live="polite"></p></div>
-<div class="card mtc-intro">
-<div class="eyebrow">Espace dédié — MTC</div>
-<h2 id="tradTitle">Découvrir la médecine traditionnelle chinoise</h2>
-<p id="tradDesc">Un patrimoine de pensée et de pratiques qui observe la personne dans son ensemble : rythme de vie, environnement, sensations et équilibre. Lya présente ses concepts avec respect, sans les confondre avec un diagnostic médical moderne.</p>
-<div class="mtc-grid">
-<div class="mtc-card"><span>☯️</span><h3>Yin et Yang</h3><p>Deux notions complémentaires et changeantes : repos et activité, fraîcheur et chaleur, intériorité et expression. Il ne s'agit pas de catégories médicales mesurables au sens moderne.</p></div>
-<div class="mtc-card"><span>🌬️</span><h3>Qi — le souffle vital</h3><p>Dans la pensée chinoise, le Qi décrit une dynamique de vitalité et de circulation. C'est un concept traditionnel, pas une substance ou une énergie scientifiquement mesurée.</p></div>
-<div class="mtc-card"><span>🧭</span><h3>Les méridiens</h3><p>Cartographie traditionnelle utilisée notamment en acupuncture et en acupression. Les méridiens ne correspondent pas directement aux nerfs, vaisseaux ou organes anatomiques.</p></div>
-<div class="mtc-card"><span>🌱</span><h3>Les cinq mouvements</h3><p>Bois, Feu, Terre, Métal et Eau : un modèle symbolique pour décrire des relations et des cycles dans la nature et dans la tradition médicale chinoise.</p></div>
-</div>
-</div>
-<div class="card">
-<div class="split"><h2>Les cinq mouvements</h2><span class="tag">Modèle traditionnel</span></div>
-<div class="five-elements">
-<div><b>🌳 Bois</b><small>Élan, croissance, printemps</small></div>
-<div><b>🔥 Feu</b><small>Chaleur, expression, été</small></div>
-<div><b>🌾 Terre</b><small>Transformation, stabilité, intersaison</small></div>
-<div><b>⚪ Métal</b><small>Structure, intériorité, automne</small></div>
-<div><b>💧 Eau</b><small>Réserve, repos, hiver</small></div>
-</div>
-<p class="notice">Ces associations appartiennent au cadre culturel de la MTC. Elles ne permettent pas de déterminer à elles seules l'état de santé d'une personne.</p>
-</div>
-<div class="card">
-<h2>Les grandes familles de pratiques</h2>
-<div class="practice-list">
-<div><b>Taiji / Tai-chi</b><p>Mouvements lents, coordination et attention au corps. À adapter à ses capacités et à ses éventuelles limitations.</p></div>
-<div><b>Qigong</b><p>Exercices traditionnels associant mouvements doux, posture et respiration. Pratiquer sans forcer ni retenir sa respiration.</p></div>
-<div><b>Tuina</b><p>Massage manuel traditionnel. Demander l'avis d'un professionnel de santé en cas de blessure, douleur inexpliquée, fragilité osseuse ou grossesse.</p></div>
-<div><b>Acupuncture</b><p>Pratique avec aiguilles réalisée par un praticien qualifié. Les preuves d'efficacité varient selon les indications; les règles d'hygiène et les qualifications sont essentielles.</p></div>
-<div><b>Diététique chinoise</b><p>Approche traditionnelle de l'alimentation par les saisons, les textures et les modes de préparation. Elle ne remplace pas un régime médical adapté.</p></div>
-<div><b>Pharmacopée chinoise</b><p>Plantes et préparations traditionnelles. Elles peuvent provoquer des effets indésirables, interactions ou contaminations : jamais d'automédication ni de dosage proposé par Lya.</p></div>
-</div>
-</div>
-<div class="card">
-<h2>Explorer la MTC avec Lya</h2>
-<p class="notice">Choisissez un thème pour afficher directement une fiche interactive, sans IA ni connexion à un serveur.</p>
-<div class="grid mtc-actions">
-<button class="secondary mtc-topic" data-mtc="yin">☯️ Yin & Yang</button>
-<button class="secondary mtc-topic" data-mtc="qi">🌬️ Qi & méridiens</button>
-<button class="secondary mtc-topic" data-mtc="five">🌱 Cinq mouvements</button>
-<button class="secondary mtc-topic" data-mtc="practice">🧘 Les pratiques</button>
-<button class="secondary mtc-topic" data-mtc="diet">🥣 Diététique chinoise</button>
-<button class="secondary mtc-topic" data-mtc="plants">🌿 Plantes & sécurité</button>
-</div>
-<div id="mtcDetail" class="card hidden" style="margin-top:14px" aria-live="polite"><div class="split"><h3 id="mtcDetailTitle">Explorer un thème</h3><button type="button" class="secondary" id="mtcClose">Fermer</button></div><div id="mtcDetailText"></div></div>
-<div class="card" style="margin-top:16px">
-<h3>Explorer les repères traditionnels du quotidien</h3>
-<p class="notice">Dans le modèle traditionnel de la MTC, certaines sensations sont décrites à l'aide de notions comme le froid, la chaleur ou le tonus. Ce sont des repères culturels, pas des diagnostics.</p>
-<label for="mtc-sujet">Que souhaitez-vous explorer ?</label>
-<select id="mtc-sujet"><option value="">Choisissez une situation</option><option value="fatigue">Fatigue et énergie</option><option value="digestion">Digestion et ventre</option><option value="stress">Stress et sommeil</option><option value="froid">Sensation de froid</option><option value="chaleur">Sensation de chaleur</option></select>
-<div id="mtc-resultat" class="notice hidden" style="margin-top:12px;padding:14px;background:#f7faf7;border-radius:12px" aria-live="polite"></div>
-</div>
-</div>
-<div class="card emergency">
-<h2>Une tradition à découvrir, pas un substitut aux soins</h2>
-<p class="notice">La MTC est un ensemble historique de théories et de pratiques hétérogènes. Certains exercices doux peuvent contribuer au bien-être, mais l'efficacité dépend de la pratique et de l'indication. Les concepts traditionnels ne sont pas des diagnostics validés. Ne retardez jamais une consultation, un traitement prescrit ou un recours aux urgences. Signalez toujours à votre médecin ou pharmacien les pratiques, plantes et compléments utilisés.</p>
-</div>
-</section>
-
-<section id="access" class="panel">
-<div class="hero"><div class="eyebrow" id="accessEyebrow">Accès aux soins</div><h1 id="accessTitle">Trouver le bon interlocuteur</h1><p id="accessIntro">Indiquez une ville ou une adresse. Votre position n'est pas transmise automatiquement.</p></div>
-<div class="card"><label id="serviceLabel" for="service">Quel service recherchez-vous ?</label><select id="service"><option value="pharmacie">Pharmacie</option><option value="médecin">Médecin / centre de santé</option><option value="hôpital urgences">Hôpital / urgences</option></select><label id="placeLabel" for="place">Ville ou adresse</label><input id="place" placeholder="Ex. : Saint-Étienne"><button class="primary full" id="searchPlace">Rechercher sur la carte</button><p class="notice" id="mapNotice">La recherche s'ouvre dans OpenStreetMap. En cas d'urgence, appelez directement les secours au lieu d'attendre une recherche.</p></div>
-</section>
-<footer class="footer" id="globalFoot">Prototype local sans intelligence artificielle : les réponses sont limitées à des repères prédéfinis. Lya n'est pas un dispositif médical. Les contenus doivent être vérifiés et les traductions relues avant toute diffusion.</footer>
-</main>
 <script>
-const $=id=>document.getElementById(id);
-const translations={
-fr:{brandSub:"Santé & bien-être, dans votre langue",navHome:"Accueil",navChat:"Assistant",navHealth:"Comprendre ma santé",navWell:"Bien-être",navAccess:"Trouver de l'aide",heroEyebrow:"Un espace pour vous",heroTitle:"Bonjour. Comment pouvons-nous vous aider ?",heroText:"Posez vos questions dans votre langue. Lya vous aide à mieux comprendre les informations de santé et à prendre soin de votre bien-être, sans remplacer un professionnel.",urgentTitle:"Besoin d'une aide urgente ?",urgentTag:"Priorité sécurité",urgentText:"En cas de difficulté à respirer, douleur thoracique, perte de connaissance ou danger immédiat, contactez directement les urgences locales. N'attendez pas une réponse de l'assistant.",urgentButton:"🚨 Voir les consignes d'urgence",chooseTitle:"Que souhaitez-vous faire ?",tileChat:"Parler avec Lya",tileChatSub:"Écrire librement dans votre langue",tileHealth:"Comprendre ma santé",tileHealthSub:"Des explications simples et prudentes",tileWell:"Prendre soin de moi",tileWellSub:"Sommeil, détente et habitudes",tileAccess:"Trouver un professionnel",tileAccessSub:"Chercher un service près d'une adresse",homeFoot:"Lya informe et oriente. Elle ne pose pas de diagnostic, ne prescrit pas de traitement et ne remplace jamais les services d'urgence.",assistantEyebrow:"Votre espace de dialogue",assistantTitle:"Parler avec Lya",langTag:"Multilingue",assistantIntro:"Écrivez quelques mots pour obtenir une orientation simple à partir de repères prédéfinis. Ce module n’utilise pas d’intelligence artificielle et ne peut pas évaluer votre état de santé.",welcomeBubble:"Bonjour, je suis Lya. Que souhaitez-vous comprendre aujourd'hui ?",send:"Envoyer",messagePlaceholder:"Écrivez votre message…",chatPrivacy:"Cette version fonctionne sans intelligence artificielle et sans envoi de vos messages à un serveur. Évitez tout de même de saisir des informations personnelles sensibles.",healthEyebrow:"Information santé",healthTitle:"Mieux comprendre, sans se diagnostiquer",healthIntro:"Lya peut expliquer des notions générales et vous aider à préparer vos questions pour un professionnel.",healthTopics:"Quelques sujets pour commencer",topicFever:"Fièvre",topicFeverSub:"Repères généraux et quand demander de l'aide",topicPain:"Douleur",topicPainSub:"Décrire et suivre ses symptômes",topicMedication:"Médicaments",topicMedicationSub:"Comprendre une notice avec un professionnel",topicAppointment:"Préparer un rendez-vous",topicAppointmentSub:"Organiser ses questions et informations",healthDisclaimer:"Les informations générales ne remplacent pas une évaluation individuelle. Ne commencez, n'arrêtez ou ne modifiez jamais un traitement sur la seule base d'une réponse de Lya.",wellEyebrow:"Bien-être au quotidien",wellTitle:"Des habitudes simples, à votre rythme",wellIntro:"Cette partie est consacrée au confort, à la détente et aux habitudes de vie. Elle est distincte de l'information médicale.",breathTitle:"Pause respiration",breathDesc:"Une respiration lente et confortable peut aider certaines personnes à se détendre. Ne forcez pas et arrêtez si vous êtes gêné.",breathStart:"Commencer une pause d'une minute",breathTrad:"Approches traditionnelles & culturelles",tradTitle:"Approches traditionnelles & culturelles",tradDesc:"Lya peut présenter des pratiques culturelles comme des repères de bien-être, sans les présenter comme des traitements prouvés. Elles ne remplacent pas les soins recommandés.",tradAsk:"En savoir plus dans ma langue",accessEyebrow:"Accès aux soins",accessTitle:"Trouver le bon interlocuteur",accessIntro:"Indiquez une ville ou une adresse. Votre position n'est pas transmise automatiquement.",serviceLabel:"Quel service recherchez-vous ?",placeLabel:"Ville ou adresse",searchPlace:"Rechercher sur la carte",mapNotice:"La recherche s'ouvre dans OpenStreetMap. En cas d'urgence, appelez directement les secours au lieu d'attendre une recherche.",globalFoot:"Prototype local sans intelligence artificielle : les réponses sont limitées à des repères prédéfinis. Lya n'est pas un dispositif médical. Les contenus doivent être vérifiés et les traductions relues avant toute diffusion.",urgentAlert:"Si vous êtes en danger immédiat, appelez le numéro d'urgence local maintenant. En France, composez le 15 (SAMU) ou le 112. Ne retardez pas l'appel pour utiliser Lya.",thinking:"Lya réfléchit…",offline:"Le service conversationnel n'est pas encore connecté. Configurez le serveur et la clé API en suivant le guide fourni.",networkError:"Impossible de joindre le serveur. Vérifiez qu'il est démarré puis réessayez.",breathDone:"Pause terminée. Reprenez votre rythme habituel. Arrêtez toujours si vous ressentez un malaise.",topicPrompt:"Explique-moi ce sujet de façon simple et générale, et indique-moi quand il faut demander un avis médical : "},
-ar:{brandSub:"الصحة والعافية بلغتك",navHome:"الرئيسية",navChat:"المساعد",navHealth:"فهم صحتي",navWell:"العافية",navAccess:"طلب المساعدة",heroEyebrow:"مساحة لك",heroTitle:"مرحباً، كيف يمكننا مساعدتك؟",heroText:"اطرح أسئلتك بلغتك. تساعدك ليا على فهم المعلومات الصحية والعناية بالعافية، دون أن تحل محل المختص.",urgentTitle:"هل تحتاج إلى مساعدة عاجلة؟",urgentTag:"السلامة أولاً",urgentText:"عند صعوبة التنفس أو ألم الصدر أو فقدان الوعي أو الخطر الفوري، اتصل بالطوارئ المحلية مباشرة. لا تنتظر رد المساعد.",urgentButton:"🚨 إرشادات الطوارئ",chooseTitle:"ماذا تريد أن تفعل؟",tileChat:"تحدث مع ليا",tileChatSub:"اكتب بحرية بلغتك",tileHealth:"فهم صحتي",tileHealthSub:"معلومات عامة واضحة وحذرة",tileWell:"العناية بنفسي",tileWellSub:"النوم والاسترخاء والعادات",tileAccess:"العثور على مختص",tileAccessSub:"البحث عن خدمة صحية",assistantEyebrow:"مساحة الحوار",assistantTitle:"تحدث مع ليا",langTag:"متعدد اللغات",assistantIntro:"اكتب بشكل طبيعي. ستحاول ليا الرد باللغة التي تستخدمها.",welcomeBubble:"مرحباً، أنا ليا. ما الذي تريد فهمه اليوم؟",send:"إرسال",messagePlaceholder:"اكتب رسالتك…",healthEyebrow:"معلومات صحية",healthTitle:"افهم أكثر دون تشخيص نفسك",healthIntro:"يمكن لليا شرح معلومات عامة ومساعدتك على إعداد أسئلتك للمختص.",healthTopics:"مواضيع للبدء",topicFever:"الحمى",topicPain:"الألم",topicMedication:"الأدوية",topicAppointment:"التحضير للموعد",wellEyebrow:"العافية اليومية",wellTitle:"عادات بسيطة حسب وتيرتك",wellIntro:"هذا القسم للاسترخاء والعادات اليومية، وهو منفصل عن المعلومات الطبية.",breathTitle:"استراحة تنفس",breathDesc:"قد يساعد التنفس الهادئ والمريح بعض الأشخاص على الاسترخاء. لا تجبر نفسك وتوقف إذا شعرت بعدم الراحة.",breathStart:"ابدأ دقيقة من الهدوء",tradTitle:"ممارسات تقليدية وثقافية",tradDesc:"يمكن عرض الممارسات الثقافية كأفكار للعافية، لا كعلاجات مثبتة أو بدائل للرعاية الطبية.",tradAsk:"اعرف المزيد بلغتي",accessEyebrow:"الوصول إلى الرعاية",accessTitle:"اعثر على الجهة المناسبة",accessIntro:"أدخل مدينة أو عنواناً. لا نرسل موقعك تلقائياً.",serviceLabel:"ما الخدمة التي تبحث عنها؟",placeLabel:"المدينة أو العنوان",searchPlace:"البحث على الخريطة",mapNotice:"سيُفتح البحث في OpenStreetMap. في الطوارئ اتصل بالإسعاف مباشرة.",urgentAlert:"إذا كنت في خطر فوري، اتصل بالطوارئ المحلية الآن. في فرنسا اتصل بالرقم 15 أو 112.",thinking:"ليا تفكر…",offline:"خدمة المحادثة غير متصلة بعد. اتبع دليل الإعداد المرفق.",networkError:"تعذر الاتصال بالخادم. تحقق من تشغيله ثم حاول مجدداً.",breathDone:"انتهت الاستراحة. عد إلى تنفسك الطبيعي وتوقف إذا شعرت بدوار أو انزعاج.",topicPrompt:"اشرح لي هذا الموضوع ببساطة وبشكل عام، ومتى ينبغي طلب المشورة الطبية: "},
-en:{brandSub:"Health & wellbeing, in your language",navHome:"Home",navChat:"Assistant",navHealth:"Understand my health",navWell:"Wellbeing",navAccess:"Find help",heroEyebrow:"A space for you",heroTitle:"Hello. How can we help you today?",heroText:"Ask questions in your language. Lya helps you understand health information and care for your wellbeing, without replacing a professional.",urgentTitle:"Need urgent help?",urgentTag:"Safety first",urgentText:"For trouble breathing, chest pain, loss of consciousness or immediate danger, contact local emergency services directly. Do not wait for the assistant.",urgentButton:"🚨 Emergency guidance",chooseTitle:"What would you like to do?",tileChat:"Talk with Lya",tileChatSub:"Write freely in your language",tileHealth:"Understand my health",tileHealthSub:"Clear, careful general information",tileWell:"Care for myself",tileWellSub:"Sleep, relaxation and habits",tileAccess:"Find a professional",tileAccessSub:"Search for a nearby service",assistantEyebrow:"Your conversation space",assistantTitle:"Talk with Lya",langTag:"Multilingual",assistantIntro:"Write naturally. Lya will try to reply in the language you use.",welcomeBubble:"Hello, I'm Lya. What would you like to understand today?",send:"Send",messagePlaceholder:"Write your message…",healthEyebrow:"Health information",healthTitle:"Understand more, without self-diagnosing",healthIntro:"Lya can explain general topics and help you prepare questions for a professional.",healthTopics:"Topics to get started",topicFever:"Fever",topicPain:"Pain",topicMedication:"Medication",topicAppointment:"Prepare for an appointment",wellEyebrow:"Everyday wellbeing",wellTitle:"Simple habits, at your pace",wellIntro:"This area is for comfort, relaxation and daily habits. It is separate from medical information.",breathTitle:"Breathing pause",breathDesc:"Slow, comfortable breathing may help some people relax. Do not force it and stop if uncomfortable.",breathStart:"Start a one-minute pause",tradTitle:"Traditional & cultural approaches",tradDesc:"Cultural practices can be presented as wellbeing ideas, not as proven treatments or substitutes for medical care.",tradAsk:"Learn more in my language",accessEyebrow:"Access to care",accessTitle:"Find the right support",accessIntro:"Enter a city or address. Your location is not shared automatically.",serviceLabel:"What service are you looking for?",placeLabel:"City or address",searchPlace:"Search the map",mapNotice:"Search opens in OpenStreetMap. In an emergency, call emergency services directly.",urgentAlert:"If you are in immediate danger, call local emergency services now. In France, call 15 (SAMU) or 112.",thinking:"Lya is thinking…",offline:"The conversation service is not connected yet. Follow the setup guide included.",networkError:"Could not reach the server. Check that it is running and try again.",breathDone:"Pause complete. Return to your normal breathing. Stop if you feel dizzy or uncomfortable.",topicPrompt:"Explain this topic in simple, general terms and tell me when to seek medical advice: "},
-es:{brandSub:"Salud y bienestar en tu idioma",navHome:"Inicio",navChat:"Asistente",navHealth:"Entender mi salud",navWell:"Bienestar",navAccess:"Buscar ayuda",heroEyebrow:"Un espacio para ti",heroTitle:"Hola. ¿Cómo podemos ayudarte?",heroText:"Haz tus preguntas en tu idioma. Lya te ayuda a comprender información de salud y cuidar tu bienestar, sin sustituir a un profesional.",urgentTitle:"¿Necesitas ayuda urgente?",urgentTag:"Seguridad primero",urgentText:"Ante dificultad para respirar, dolor en el pecho, pérdida de conocimiento o peligro inmediato, contacta directamente con emergencias locales.",urgentButton:"🚨 Indicaciones de emergencia",chooseTitle:"¿Qué deseas hacer?",tileChat:"Hablar con Lya",tileChatSub:"Escribe libremente en tu idioma",tileHealth:"Entender mi salud",tileHealthSub:"Información general clara y prudente",tileWell:"Cuidarme",tileWellSub:"Sueño, relajación y hábitos",tileAccess:"Encontrar un profesional",tileAccessSub:"Buscar un servicio",assistantTitle:"Hablar con Lya",send:"Enviar",messagePlaceholder:"Escribe tu mensaje…",thinking:"Lya está pensando…",offline:"El servicio de conversación aún no está conectado. Consulta la guía de configuración.",networkError:"No se pudo contactar con el servidor.",urgentAlert:"Si estás en peligro inmediato, llama a emergencias locales ahora.",breathDone:"Pausa terminada. Vuelve a respirar normalmente.",topicPrompt:"Explícame este tema de forma sencilla y general, e indica cuándo pedir consejo médico: "},
-tr:{brandSub:"Dilinizde sağlık ve iyi yaşam",navHome:"Ana sayfa",navChat:"Asistan",navHealth:"Sağlığımı anla",navWell:"İyi yaşam",navAccess:"Yardım bul",heroTitle:"Merhaba. Size nasıl yardımcı olabiliriz?",heroText:"Sorularınızı kendi dilinizde sorun. Lya, bir uzmanın yerini almadan sağlık bilgilerini anlamanıza yardımcı olur.",urgentTitle:"Acil yardıma mı ihtiyacınız var?",urgentText:"Nefes darlığı, göğüs ağrısı, bilinç kaybı veya acil tehlikede yerel acil servisi doğrudan arayın.",urgentButton:"🚨 Acil durum bilgisi",chooseTitle:"Ne yapmak istersiniz?",tileChat:"Lya ile konuş",tileHealth:"Sağlığımı anla",tileWell:"Kendime iyi bak",tileAccess:"Uzman bul",assistantTitle:"Lya ile konuş",send:"Gönder",messagePlaceholder:"Mesajınızı yazın…",thinking:"Lya düşünüyor…",offline:"Sohbet hizmeti henüz bağlanmadı. Kurulum kılavuzunu izleyin.",networkError:"Sunucuya ulaşılamadı.",urgentAlert:"Acil tehlikedeyseniz yerel acil servisi hemen arayın.",breathDone:"Mola tamamlandı. Normal nefesinize dönün.",topicPrompt:"Bu konuyu basit ve genel şekilde açıkla, ne zaman tıbbi yardım alınması gerektiğini belirt: "},
-fa:{brandSub:"سلامت و تندرستی به زبان شما",navHome:"خانه",navChat:"دستیار",navHealth:"درک سلامت من",navWell:"تندرستی",navAccess:"یافتن کمک",heroTitle:"سلام. امروز چگونه می‌توانیم کمک کنیم؟",heroText:"به زبان خودتان سؤال بپرسید. لیا به درک اطلاعات سلامت و مراقبت از تندرستی کمک می‌کند، اما جایگزین متخصص نیست.",urgentTitle:"به کمک فوری نیاز دارید؟",urgentText:"در صورت تنگی نفس، درد قفسه سینه، بیهوشی یا خطر فوری با اورژانس محلی تماس بگیرید.",urgentButton:"🚨 راهنمای شرایط اضطراری",chooseTitle:"چه کاری می‌خواهید انجام دهید؟",tileChat:"گفت‌وگو با لیا",tileHealth:"درک سلامت من",tileWell:"مراقبت از خود",tileAccess:"یافتن متخصص",assistantTitle:"گفت‌وگو با لیا",send:"ارسال",messagePlaceholder:"پیام خود را بنویسید…",thinking:"لیا در حال فکر کردن است…",offline:"گفت‌وگو هنوز به سرویس هوش مصنوعی متصل نشده است. راهنمای راه‌اندازی را دنبال کنید.",networkError:"ارتباط با سرور برقرار نشد.",urgentAlert:"در خطر فوری با اورژانس محلی تماس بگیرید.",breathDone:"مکث تمام شد. به تنفس عادی برگردید.",topicPrompt:"این موضوع را ساده و کلی توضیح بده و بگو چه زمانی باید مشاوره پزشکی گرفت: "},
-ur:{brandSub:"آپ کی زبان میں صحت اور تندرستی",navHome:"گھر",navChat:"معاون",navHealth:"اپنی صحت سمجھیں",navWell:"تندرستی",navAccess:"مدد تلاش کریں",heroTitle:"سلام۔ آج ہم آپ کی کیا مدد کر سکتے ہیں؟",heroText:"اپنی زبان میں سوال پوچھیں۔ لیا صحت کی معلومات سمجھنے اور تندرستی کا خیال رکھنے میں مدد کرتی ہے، مگر ماہر کا متبادل نہیں۔",urgentTitle:"کیا فوری مدد چاہیے؟",urgentText:"سانس میں دشواری، سینے میں درد، بے ہوشی یا فوری خطرے میں مقامی ایمرجنسی سروس سے براہ راست رابطہ کریں۔",urgentButton:"🚨 ہنگامی رہنمائی",chooseTitle:"آپ کیا کرنا چاہتے ہیں؟",tileChat:"لیا سے بات کریں",tileHealth:"اپنی صحت سمجھیں",tileWell:"اپنا خیال رکھیں",tileAccess:"ماہر تلاش کریں",assistantTitle:"لیا سے بات کریں",send:"بھیجیں",messagePlaceholder:"اپنا پیغام لکھیں…",thinking:"لیا سوچ رہی ہے…",offline:"گفتگو کی سروس ابھی منسلک نہیں۔ سیٹ اپ گائیڈ دیکھیں۔",networkError:"سرور سے رابطہ نہیں ہو سکا۔",urgentAlert:"فوری خطرے میں مقامی ایمرجنسی سروس کو ابھی کال کریں۔",breathDone:"وقفہ مکمل ہوا۔ معمول کے مطابق سانس لیں۔",topicPrompt:"اس موضوع کو آسان اور عمومی انداز میں سمجھائیں اور بتائیں کہ طبی مشورہ کب لینا چاہیے: "},
-wol:{brandSub:"Wér-gu-yaram ak jàmm ci sa làkk",navHome:"Kër",navChat:"Wax ak Lya",navHealth:"Xam sama wér-gu-yaram",navWell:"Jàmm",navAccess:"Wut ndimbal",heroTitle:"Salaam. Lan la nuy mën a la dimbali?",heroText:"Laajal ci sa làkk. Lya dina la dimbali nga xam ay xibaar yu wér-gu-yaram, waaye du wuutu doktor.",urgentTitle:"Ndax dangay soxla ndimbal bu gaaw?",urgentText:"Su la neexul a noyyi, nga am metit ci dënn, nga fàwwu, walla am danger bu gaaw, woo secours yi ci sa réew.",urgentButton:"🚨 Xibaaru urgence",chooseTitle:"Lan nga bëgg def?",tileChat:"Wax ak Lya",tileHealth:"Xam sama wér-gu-yaram",tileWell:"Sàmm sama bopp",tileAccess:"Wut ab professionnel",assistantTitle:"Wax ak Lya",send:"Yónnee",messagePlaceholder:"Bindal sa bataaxal…",thinking:"Lya mi ngi xalaat…",offline:"Service conversationnel bi jëfandikooagul. Seetal guide bi.",networkError:"Mëneesul jokkoo ak serveur bi.",urgentAlert:"Su amee danger bu gaaw, woo secours yi ci sa réew.",breathDone:"Noppalu bi jeex na. Dellul ci sa noyyi bu normaal.",topicPrompt:"Fàttali ma ci mbir mii ci anam bu yomb, te wax ma kañ la war a seet doktor: "}
+const RED_FLAGS = [
+  { id: "douleur_poitrine", mots: ["douleur poitrine", "mal poitrine", "oppression", "poitrine serrée", "irradie bras", "bras gauche"], message: "Douleur thoracique possiblement grave. Appelez immédiatement les urgences." },
+  { id: "difficulte_respirer", mots: ["difficile respirer", "difficulté respirer", "essoufflement", "étouffe", "respire mal"], message: "Difficulté à respirer. Appelez les urgences." },
+  { id: "perte_connaissance", mots: ["évanoui", "perdu connaissance", "inconscient", "syncope"], message: "Perte de connaissance. Urgence immédiate." },
+  { id: "saignement", mots: ["saigne beaucoup", "hémorragie", "sang abondant", "saignement important"], message: "Saignement important. Urgence immédiate." },
+  { id: "avc", mots: ["visage paralysé", "bras faible", "parole trouble", "bouche tordue", "paralysie"], message: "Signes possibles d'AVC. Appelez les urgences immédiatement." },
+  { id: "confusion", mots: ["confus", "désorienté", "ne sais plus où", "délire"], message: "Confusion. Urgence médicale." },
+  { id: "fievre_haute", mots: ["fièvre 40", "fièvre 41", "39.5", "40°", "41°"], message: "Fièvre très élevée. Consultez en urgence." },
+  { id: "deshydratation", mots: ["ne bois plus", "ne urine plus", "déshydraté", "bouche très sèche"], message: "Déshydratation sévère. Urgence." },
+  { id: "douleur_abdo_intense", mots: ["ventre très dur", "douleur ventre intense", "abdomen dur"], message: "Douleur abdominale intense. Consultez en urgence." },
+  { id: "grossesse_saignement", mots: ["enceinte saigne", "grossesse saignement", "perte sang grossesse"], message: "Saignement pendant la grossesse. Urgence." }
+];
+const YELLOW_FLAGS = [
+  { id: "fievre_moderee", mots: ["fièvre", "fievre", "38", "38.5", "39"], message: "Fièvre modérée. Surveillez, consultez si elle persiste plus de 3 jours ou dépasse 39°C." },
+  { id: "mal_gorge", mots: ["mal gorge", "gorge", "angine", "avaler"], message: "Douleur de gorge. Repos, hydratation. Consultez si fièvre > 39°C ou difficulté à avaler." },
+  { id: "toux", mots: ["toux", "tousse"], message: "Toux. Hydratation, repos. Consultez si > 3 semaines ou essoufflement." },
+  { id: "digestion", mots: ["digestion", "ventre", "nausée", "diarrhée", "constipation"], message: "Trouble digestif. Alimentation simple, hydratation." },
+  { id: "fatigue", mots: ["fatigue", "épuisé", "faible", "sommeil"], message: "Fatigue. Repos, sommeil régulier. Consultez si > 2 semaines." },
+  { id: "mal_tete", mots: ["mal tête", "migraine", "céphalée"], message: "Mal de tête. Repos, hydratation. Consultez si brutal ou avec fièvre." }
+];
+const NUMEROS = {
+  FR: { samu: "15", pompiers: "18", europe: "112" },
+  SN: { samu: "1515", pompiers: "18" },
+  MA: { samu: "141", pompiers: "15" },
+  default: { europe: "112", international: "112" }
 };
-let currentLang="fr", responseId=null, chatBusy=false;
-function detectScript(text){if(/[\u0600-\u06FF\u0750-\u077F]/.test(text))return "ar";if(/[\u0980-\u09FF]/.test(text))return "bn";if(/[\u0900-\u097F]/.test(text))return "hi";if(/[\u4E00-\u9FFF]/.test(text))return "zh";if(/[\u0400-\u04FF]/.test(text))return "ru";return null}
-function lang(){const selected=$("language").value;if(selected!=="auto")return selected;return currentLang||"fr"}
-function t(key){return (translations[lang()]||translations.fr)[key]??translations.fr[key]??""}
-function applyLanguage(code){currentLang=code;const d=translations[code]||translations.fr;document.documentElement.lang=code;document.documentElement.dir=["ar","fa","ur"].includes(code)?"rtl":"ltr";Object.keys(d).forEach(k=>{const el=$(k);if(el){if(k==="messagePlaceholder")el.placeholder=d[k];else el.textContent=d[k]}});$("language").value=code}
-$("language").addEventListener("change",()=>{const v=$("language").value;if(v!=="auto")applyLanguage(v)});
-function switchTab(name){document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===name));document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.tab===name)));window.scrollTo({top:0,behavior:"smooth"})}
-document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>switchTab(b.dataset.tab)));
-document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>switchTab(b.dataset.go)));
-$("urgentButton").addEventListener("click",()=>alert(t("urgentAlert")));
-function addBubble(text,who){const b=document.createElement("div");b.className="bubble "+who;b.textContent=text;$("chatlog").appendChild(b);$("chatlog").scrollTop=$("chatlog").scrollHeight;return b}
-function sendMessage(textOverride){const input=$("message");const message=(textOverride??input.value).trim();if(!message)return;input.value="";const guessed=detectScript(message);if($("language").value==="auto"&&guessed){applyLanguage(guessed)}addBubble(message,"user");const q=message.toLowerCase();let answer="Je peux seulement donner des repères généraux. Si un symptôme vous inquiète, persiste ou s'aggrave, demandez conseil à un professionnel de santé. En cas de danger immédiat, contactez les urgences locales.";if(/douleur poitrine|poitrine|respir|étouff|perte de connaissance|évanou|avc/.test(q)){answer="Cela peut être une urgence. Appelez immédiatement les services d'urgence locaux. N'attendez pas une réponse de Lya."}else if(/fièvre|fievre|température/.test(q)){answer="En cas de fièvre, surveillez votre état général et demandez un avis médical si elle persiste, s'aggrave ou vous inquiète. Une difficulté à respirer, une confusion ou une raideur de nuque nécessite une aide urgente."}else if(/douleur|mal|j'ai mal/.test(q)){answer="Je ne peux pas déterminer la cause d'une douleur. Notez où elle se situe, depuis quand elle est présente, son intensité et ce qui la modifie, puis parlez-en à un professionnel. Si elle est brutale ou intense, demandez une aide urgente."}addBubble(answer,"bot");}
-$("send").addEventListener("click",()=>sendMessage());$("message").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendMessage()}});
-document.querySelectorAll(".topic").forEach(b=>b.addEventListener("click",()=>{switchTab("assistant");const topic=b.dataset.topic;const labels={fever:"la fièvre",pain:"la douleur",medication:"les médicaments",appointment:"la préparation d'un rendez-vous médical"};sendMessage(t("topicPrompt")+(labels[topic]||topic))}));
-$("searchPlace").addEventListener("click",()=>{const p=$("place").value.trim();if(!p){$("place").focus();return}window.open("https://www.openstreetmap.org/search?query="+encodeURIComponent($("service").value+" "+p),"_blank","noopener")});
-let breathTimer; $("breathStart").addEventListener("click",()=>{let left=60;$("breathStatus").textContent="60 s";clearInterval(breathTimer);breathTimer=setInterval(()=>{left--;if(left<=0){clearInterval(breathTimer);$("breathStatus").textContent=t("breathDone")}else $("breathStatus").textContent=left+" s — inspirez et expirez doucement, sans forcer."},1000)});
-const mtcPages={
-yin:["Yin et Yang","Dans la pensée chinoise, Yin et Yang décrivent deux aspects complémentaires et changeants. Le Yin est traditionnellement associé au repos, à la fraîcheur et à l'intériorité ; le Yang à l'activité, à la chaleur et à l'expression. Aucun des deux n'est considéré comme bon ou mauvais : le modèle insiste sur leur relation et leur transformation."],
-qi:["Qi et méridiens","Le Qi est une notion centrale de la pensée chinoise, souvent traduite par souffle ou dynamique vitale. Les méridiens sont des trajets décrits par les traditions d'acupuncture. Ce sont des concepts traditionnels : ils ne correspondent pas directement à une énergie mesurée ni aux nerfs ou aux vaisseaux connus en anatomie moderne."],
-five:["Les cinq mouvements","Bois, Feu, Terre, Métal et Eau forment un modèle symbolique de transformations et de relations. Le Bois évoque l'élan ; le Feu, l'expression ; la Terre, la transformation ; le Métal, la structure ; l'Eau, la réserve. Les cycles d'engendrement et de contrôle servent à organiser la pensée traditionnelle, pas à établir un diagnostic."],
-practice:["Les pratiques","Le Taiji et le Qigong associent mouvements, posture et attention à la respiration. Le Tuina est un massage traditionnel. L'acupuncture utilise de fines aiguilles et doit être pratiquée par une personne qualifiée, avec du matériel stérile. Les bénéfices étudiés varient selon les pratiques et les indications ; adaptez toujours l'activité à votre état de santé."],
-diet:["La diététique chinoise","La diététique chinoise traditionnelle classe notamment les aliments selon des qualités symboliques, les saisons et les modes de préparation. C'est un cadre culturel qui peut inspirer la découverte culinaire, mais il ne remplace pas les recommandations nutritionnelles ou un régime prescrit pour une maladie."],
-plants:["Pharmacopée et sécurité","Les préparations de pharmacopée chinoise peuvent contenir plusieurs substances. Elles présentent des risques d'effets indésirables, d'interactions avec des médicaments, de contamination ou d'erreur d'identification. N'en prenez pas sans avis d'un médecin ou pharmacien compétent. Lya ne fournit ni ordonnance ni dosage de plantes."]};
-document.querySelectorAll(".mtc-topic").forEach(b=>b.addEventListener("click",()=>{const page=mtcPages[b.dataset.mtc];if(!page)return;$("mtcDetailTitle").textContent=page[0];$("mtcDetailText").textContent=page[1];$("mtcDetail").classList.remove("hidden");$("mtcDetail").scrollIntoView({behavior:"smooth",block:"nearest"});}));
-$("mtcClose").addEventListener("click",()=>$("mtcDetail").classList.add("hidden"));
-const mtcSituations={
-fatigue:"Dans certains cadres traditionnels, la fatigue peut être décrite à l'aide de notions comme le Qi et le repos. Cette lecture ne permet pas d'en connaître la cause. Une fatigue nouvelle, importante ou persistante mérite un avis médical.",
-digestion:"La tradition chinoise accorde une place importante aux habitudes de repas et à la digestion. Ces repères culturels ne permettent pas d'expliquer une douleur abdominale. Consultez si les troubles persistent, s'aggravent ou s'accompagnent de signes inquiétants.",
-stress:"Le repos, les rythmes quotidiens et les exercices doux occupent une place dans plusieurs pratiques traditionnelles. Ils peuvent être explorés comme activités de bien-être, sans remplacer une aide adaptée en cas d'anxiété ou de troubles du sommeil persistants.",
-froid:"La sensation de froid fait partie des notions traditionnelles de description des sensations. Elle peut aussi avoir de nombreuses causes médicales. Si elle est inhabituelle ou persistante, parlez-en à un professionnel.",
-chaleur:"La sensation de chaleur est décrite dans certains modèles traditionnels, mais ne permet pas de conclure à un déséquilibre médical. En cas de forte fièvre, malaise ou aggravation, demandez un avis médical."};
-$("mtc-sujet").addEventListener("change",()=>{const key=$("mtc-sujet").value;const box=$("mtc-resultat");if(!key){box.classList.add("hidden");box.textContent="";return;}box.textContent=mtcSituations[key];box.classList.remove("hidden")});
-applyLanguage("fr");
-</script></body></html>
+const PHRASES = {
+  douleur_poitrine: { fr: "J'ai une douleur forte dans la poitrine. Appelez les urgences.", en: "I have severe chest pain. Call emergency services." },
+  difficulte_respirer: { fr: "J'ai du mal à respirer. Appelez les urgences.", en: "I have difficulty breathing. Call emergency services." },
+  mal_gorge: { fr: "J'ai mal à la gorge et de la fièvre. Que me conseillez-vous ?", en: "I have a sore throat and fever. What do you recommend?" },
+  fievre_moderee: { fr: "J'ai de la fièvre depuis deux jours. Que puis-je faire ?", en: "I have had a fever for two days. What can I do?" },
+  fatigue: { fr: "Je me sens très fatigué depuis une semaine. Que me conseillez-vous ?", en: "I have been feeling very tired for a week. What do you recommend?" }
+};
+function normaliser(t) { return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9\s]/g, ' '); }
+function detecterNiveau(texte) {
+  const t = normaliser(texte);
+  for (const flag of RED_FLAGS) for (const mot of flag.mots) if (t.includes(normaliser(mot))) return { niveau: 'rouge', flag };
+  for (const flag of YELLOW_FLAGS) for (const mot of flag.mots) if (t.includes(normaliser(mot))) return { niveau: 'jaune', flag };
+  return { niveau: 'vert', flag: null };
+}
+function construireReponse(texte, region) {
+  const { niveau, flag } = detecterNiveau(texte);
+  const numeros = NUMEROS[region] || NUMEROS['default'];
+  if (niveau === 'rouge') return { niveau: 'rouge', titre: '🔴 URGENCE', message: flag.message, action: 'Appelez immédiatement les urgences. Ne conduisez pas.', numeros, phrase: flag.id };
+  if (niveau === 'jaune') return { niveau: 'jaune', titre: '🟡 SURVEILLANCE', message: flag.message, action: 'Repos, hydratation. Consultez si aggravation.', numeros, phrase: flag.id };
+  return { niveau: 'vert', titre: "🟢 PAS D'URGENCE DÉTECTÉE", message: "Aucun signe d'alerte détecté.", action: "Si les symptômes persistent, consultez.", numeros, phrase: null };
+}
+function afficherResultat(rep) {
+  const container = document.getElementById('resultat-contenu');
+  const classes = { rouge: 'niveau-rouge', jaune: 'niveau-jaune', vert: 'niveau-vert' };
+  let html = `<div class="${classes[rep.niveau]}"><div class="niveau-titre">${rep.titre}</div><div class="niveau-message">${rep.message}</div><div class="niveau-action">${rep.action}</div>`;
+  if (rep.numeros) { html += `<div class="numeros">📞 `; if (rep.numeros.samu) html += `SAMU : ${rep.numeros.samu} `; if (rep.numeros.pompiers) html += `| Pompiers : ${rep.numeros.pompiers} `; if (rep.numeros.europe) html += `| Europe : ${rep.numeros.europe}`; html += `</div>`; }
+  if (rep.phrase && PHRASES[rep.phrase]) { const p = PHRASES[rep.phrase]; html += `<div class="phrase-bloc">`; if (p.fr) html += `<div class="phrase-langue">Français</div><div class="phrase-texte">${p.fr}</div>`; if (p.en) html += `<div class="phrase-langue" style="margin-top:10px">English</div><div class="phrase-texte">${p.en}</div>`; html += `</div>`; }
+  if (rep.niveau !== 'rouge') html += `<div class="paywall"><div class="paywall-titre">Réponse complète Lya — 5 $</div><div class="paywall-desc">Bientôt disponible</div></div>`;
+  html += `<p class="avertissement">Cette réponse est une orientation, pas un diagnostic.</p></div>`;
+  container.innerHTML = html;
+  document.getElementById('accueil').classList.add('cache');
+  document.getElementById('resultat').classList.remove('cache');
+}
+document.getElementById('btn-envoyer').addEventListener('click', () => {
+  const texte = document.getElementById('saisie').value.trim();
+  if (!texte) return;
+  afficherResultat(construireReponse(texte, document.getElementById('region').value));
+});
+document.getElementById('btn-nouveau').addEventListener('click', () => {
+  document.getElementById('resultat').classList.add('cache');
+  document.getElementById('accueil').classList.remove('cache');
+  document.getElementById('saisie').value = '';
+});
+</script>
+</body>
+</html>
