@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Lya — Orientation santé</title>
   <meta name="description" content="Outil éducatif d’orientation santé. Ne remplace pas un professionnel de santé ni les urgences.">
+
   <style>
     :root {
       --fond: #0b0b12;
@@ -19,7 +20,11 @@
       --rouge: #e63946;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -56,9 +61,20 @@
       letter-spacing: .8px;
     }
 
-    h1 { font-size: 1.5rem; margin-bottom: 8px; }
-    h2 { font-size: 1.15rem; margin-bottom: 10px; }
-    h3 { font-size: 1rem; margin-bottom: 6px; }
+    h1 {
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+    }
+
+    h3 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
 
     .sous-titre {
       color: var(--texte-doux);
@@ -88,7 +104,9 @@
       margin-bottom: 5px;
     }
 
-    textarea, select, input {
+    textarea,
+    select,
+    input {
       width: 100%;
       background: #0a0a12;
       border: 1px solid var(--bordure);
@@ -100,9 +118,14 @@
       margin-bottom: 12px;
     }
 
-    textarea { min-height: 90px; resize: vertical; }
+    textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
 
-    textarea:focus, select:focus, input:focus {
+    textarea:focus,
+    select:focus,
+    input:focus {
       outline: none;
       border-color: var(--bleu);
       box-shadow: 0 0 0 3px rgba(74, 158, 255, .15);
@@ -120,8 +143,14 @@
       cursor: pointer;
     }
 
-    button:hover { filter: brightness(1.08); }
-    button:disabled { opacity: .45; cursor: not-allowed; }
+    button:hover {
+      filter: brightness(1.08);
+    }
+
+    button:disabled {
+      opacity: .45;
+      cursor: not-allowed;
+    }
 
     .bouton-secondaire {
       background: #232338;
@@ -133,11 +162,6 @@
       background: linear-gradient(135deg, #c77dff, #9d4edd);
       color: #12021f;
       margin-top: 10px;
-    }
-
-    .bouton-prompt {
-      background: linear-gradient(135deg, #9d4edd, #7b2fbe);
-      color: #fff;
     }
 
     .bouton-imprimer {
@@ -198,7 +222,9 @@
       margin-top: 8px;
     }
 
-    .geo-erreur { color: var(--rouge); }
+    .geo-erreur {
+      color: var(--rouge);
+    }
 
     .services {
       display: grid;
@@ -217,7 +243,9 @@
       cursor: pointer;
     }
 
-    .service:hover { border-color: var(--violet); }
+    .service:hover {
+      border-color: var(--violet);
+    }
 
     .resultats-geo {
       margin-top: 14px;
@@ -232,16 +260,28 @@
       margin-bottom: 10px;
     }
 
-    .lieu h3 { color: var(--violet); }
-    .lieu p { color: var(--texte-doux); font-size: .85rem; margin-bottom: 8px; }
+    .lieu h3 {
+      color: var(--violet);
+    }
+
+    .lieu p {
+      color: var(--texte-doux);
+      font-size: .85rem;
+      margin-bottom: 8px;
+    }
 
     .resultat {
       border-left: 4px solid var(--vert);
       padding-left: 16px;
     }
 
-    .resultat.rouge { border-color: var(--rouge); }
-    .resultat.orange { border-color: var(--orange); }
+    .resultat.rouge {
+      border-color: var(--rouge);
+    }
+
+    .resultat.orange {
+      border-color: var(--orange);
+    }
 
     .resultat-titre {
       font-size: 1.25rem;
@@ -290,17 +330,6 @@
       font-size: 1.08rem;
     }
 
-    .mtc-resultat {
-      background: #0f1a1a;
-      border: 1px solid var(--vert);
-      border-radius: 12px;
-      padding: 16px;
-    }
-
-    .mtc-section { margin-bottom: 12px; }
-    .mtc-titre { color: var(--bleu); font-weight: 700; margin-bottom: 4px; }
-    .mtc-contenu { color: #c9c9d6; line-height: 1.55; font-size: .9rem; }
-
     .prompt-sortie {
       background: #0a0a12;
       border: 1px solid #2a2a4e;
@@ -321,23 +350,97 @@
       margin-top: 18px;
     }
 
-    .cache { display: none; }
+    .cache {
+      display: none;
+    }
 
-    .en-tete-impression, .pied-impression { display: none; }
+    .mtc-question {
+      margin-bottom: 14px;
+    }
+
+    .mtc-question label {
+      color: var(--texte);
+      font-size: .88rem;
+      text-transform: none;
+      letter-spacing: 0;
+      margin-bottom: 6px;
+    }
+
+    .mtc-question select {
+      margin-bottom: 0;
+    }
+
+    .en-tete-impression,
+    .pied-impression {
+      display: none;
+    }
 
     @media print {
-      body { background: #fff; color: #000; padding: 0; display: block; }
-      .carte { background: #fff; border: none; padding: 0; margin: 0; }
-      .badge, .selecteur-mode, .geo, .services, .note, button, .alerte, .resultats-geo, .prompt-sortie, #accueil { display: none !important; }
-      .resultat, .mtc-resultat, .phrase { background: #fff; border: 1px solid #ddd; color: #000; }
-      .resultat-titre, .resultat-message, .resultat-action, .mtc-titre, .mtc-contenu, .phrase-langue { color: #000; }
-      .numeros { color: #000; }
-      .en-tete-impression, .pied-impression { display: block; text-align: center; }
-      .en-tete-impression { margin-bottom: 20px; padding-bottom: 12px; border-bottom: 2px solid #000; }
-      .pied-impression { margin-top: 24px; padding-top: 12px; border-top: 1px solid #ddd; font-size: .78rem; color: #555; }
+      body {
+        background: #fff;
+        color: #000;
+        padding: 0;
+        display: block;
+      }
+
+      .carte {
+        background: #fff;
+        border: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      .badge,
+      .selecteur-mode,
+      .geo,
+      .services,
+      .note,
+      button,
+      .alerte,
+      .resultats-geo,
+      .prompt-sortie,
+      #accueil {
+        display: none !important;
+      }
+
+      .resultat,
+      .phrase {
+        background: #fff;
+        border: 1px solid #ddd;
+        color: #000;
+      }
+
+      .resultat-titre,
+      .resultat-message,
+      .resultat-action,
+      .phrase-langue,
+      .numeros {
+        color: #000;
+      }
+
+      .en-tete-impression,
+      .pied-impression {
+        display: block;
+        text-align: center;
+      }
+
+      .en-tete-impression {
+        margin-bottom: 20px;
+        padding-bottom: 12px;
+        border-bottom: 2px solid #000;
+      }
+
+      .pied-impression {
+        margin-top: 24px;
+        padding-top: 12px;
+        border-top: 1px solid #ddd;
+        font-size: .78rem;
+        color: #555;
+      }
     }
   </style>
 </head>
+
 <body>
   <main class="conteneur">
 
@@ -360,7 +463,9 @@
           La géolocalisation est optionnelle. Elle nécessite votre autorisation et fonctionne
           généralement sur HTTPS ou localhost.
         </p>
+
         <button class="bouton-geo" id="btn-localiser">📍 Me localiser</button>
+
         <div class="geo-coords" id="geo-coords"></div>
         <div class="geo-message geo-erreur" id="geo-erreur"></div>
 
@@ -385,25 +490,27 @@
         <textarea id="saisie" placeholder="Exemple : j’ai mal à la gorge et de la fièvre depuis deux jours."></textarea>
       </div>
 
-    <div id="zone-mtc" class="cache">
-  <label>🌿 Exploration MTC — 22 questions</label>
+      <div id="zone-mtc" class="cache">
+        <label>🌿 Exploration MTC — 22 questions</label>
 
-  <div class="alerte">
-    ⚠️ Cette exploration ne constitue pas un diagnostic.  
-    En cas de douleur thoracique, difficulté à respirer, perte de connaissance,
-    saignement, confusion ou idées suicidaires, appelez immédiatement les urgences.
-  </div>
+        <div class="alerte">
+          ⚠️ Cette exploration ne constitue pas un diagnostic.<br>
+          En cas de douleur thoracique, difficulté à respirer, perte de connaissance,
+          saignement, confusion ou idées suicidaires, appelez immédiatement les urgences.
+        </div>
 
-  <div id="questions-mtc"></div>
+        <div id="questions-mtc"></div>
 
-  <button class="bouton-secondaire" id="btn-mtc">Voir mes repères exploratoires</button>
+        <button class="bouton-secondaire" id="btn-mtc">
+          Voir mes repères exploratoires
+        </button>
 
-  <p class="note">
-    Les notions de Qi, Yin, Yang, froid, chaleur ou humidité appartiennent à des cadres
-    traditionnels et culturels. Elles ne permettent pas de déterminer un état de santé.
-    Pour toute plante, complément ou pratique corporelle, parlez-en à un professionnel de santé.
-  </p>
-</div>
+        <p class="note">
+          Les notions de Qi, Yin, Yang, froid, chaleur ou humidité appartiennent à des cadres
+          traditionnels et culturels. Elles ne permettent pas de déterminer un état de santé.
+          Pour toute plante, complément ou pratique corporelle, parlez-en à un professionnel de santé.
+        </p>
+      </div>
 
       <div class="grille">
         <div>
@@ -456,13 +563,23 @@
         ou appelez les urgences.
       </div>
 
-      <button class="bouton-imprimer" id="btn-imprimer">🖨️ Imprimer / Enregistrer en PDF</button>
-      <button class="bouton-secondaire" id="btn-nouveau">Nouvelle analyse</button>
+      <button class="bouton-imprimer" id="btn-imprimer">
+        🖨️ Imprimer / Enregistrer en PDF
+      </button>
+
+      <button class="bouton-secondaire" id="btn-nouveau">
+        Nouvelle analyse
+      </button>
     </section>
 
   </main>
 
   <script>
+    // ============================================================
+    // LYA — Orientation santé
+    // Prototype éducatif : ne remplace pas un professionnel de santé
+    // ============================================================
+
     const NUMEROS = {
       FR: { urgence: "15 ou 112", pompiers: "18", police: "17" },
       SN: { urgence: "1515", pompiers: "18" },
@@ -472,32 +589,6 @@
       CM: { urgence: "112", pompiers: "17", police: "17" },
       international: { urgence: "112" }
     };
-
-    const SIGNES_GRAVES = [
-      { mots: ["douleur poitrine", "mal poitrine", "oppression", "poitrine serree"], message: "Douleur ou oppression thoracique : appelez immédiatement les urgences." },
-      { mots: ["difficulte respirer", "difficulte a respirer", "essouffle", "etouffe", "suffoque"], message: "Difficulté à respirer : appelez immédiatement les urgences." },
-      { mots: ["perte connaissance", "evanoui", "inconscient", "syncope"], message: "Perte de connaissance : appelez immédiatement les urgences." },
-      { mots: ["convulsion", "crise epilepsie"], message: "Convulsions : appelez immédiatement les urgences." },
-      { mots: ["visage paralys", "bras faible", "parole trouble", "bouche torde", "paralysie"], message: "Signes possibles d’accident vasculaire cérébral : appelez immédiatement les urgences." },
-      { mots: ["confus", "desorient", "delire"], message: "Confusion soudaine : consultez en urgence." },
-      { mots: ["saigne beaucoup", "hemorragie", "sang abondant"], message: "Saignement abondant : appelez immédiatement les urgences." },
-      { mots: ["vomit sang", "sang dans vomi", "selle noire", "sang dans selle"], message: "Saignement digestif possible : consultez en urgence." },
-      { mots: ["fievre nuque raide", "nuque raide"], message: "Fièvre avec raideur de la nuque : consultez en urgence." },
-      { mots: ["mal tete brutal", "pire mal tete", "mal tete intense soudain"], message: "Mal de tête brutal et intense : consultez en urgence." },
-      { mots: ["enceinte saigne", "enceinte mal ventre", "perte eaux"], message: "Saignement, douleur abdominale ou perte de liquide pendant la grossesse : consultez en urgence." },
-      { mots: ["bebe ne reagit pas", "bebe mou", "bebe inconscient"], message: "Bébé qui ne réagit pas : appelez immédiatement les urgences." },
-      { mots: ["veux mourir", "suicide", "me tuer", "plus envie de vivre"], message: "Détresse immédiate : appelez les urgences ou un numéro d’aide local. Ne restez pas seul·e si possible." },
-      { mots: ["overdose", "intoxication", "trop pris medicament"], message: "Intoxication possible : appelez immédiatement les urgences ou un centre antipoison." }
-    ];
-
-    const SIGNES_A_SURVEILLER = [
-      { mots: ["fievre", "38", "39"], message: "Fièvre : surveillez l’évolution. Consultez si elle persiste, s’aggrave ou s’accompagne de signes inhabituels." },
-      { mots: ["mal gorge", "gorge", "avaler"], message: "Douleur de gorge : hydratation et repos. Consultez si difficulté à avaler, respiration gênée ou aggravation." },
-      { mots: ["toux", "tousse"], message: "Toux : surveillez. Consultez si elle persiste, s’aggrave ou s’accompagne d’essoufflement." },
-      { mots: ["ventre", "nausee", "diarrhee", "constipation"], message: "Troubles digestifs : hydratation et repos. Consultez si douleur intense, sang, déshydratation ou persistance." },
-      { mots: ["fatigue", "epuise", "faible"], message: "Fatigue : repos et hydratation. Consultez si elle persiste ou s’accompagne d’autres symptômes." },
-      { mots: ["mal tete", "migraine", "cephalee"], message: "Mal de tête : repos et hydratation. Consultez si brutal, inhabituel, très intense ou associé à d’autres signes." }
-    ];
 
     const PHRASES = {
       urgence: {
@@ -538,47 +629,397 @@
       }
     };
 
-    const REPONSES_MTC = {
-      fatigue: {
-        titre: "Fatigue et énergie",
-        contenu: "Dans les repères traditionnels chinois, la fatigue peut être reliée à des notions telles que le manque d’énergie ou le besoin de repos. Ce sont des cadres culturels, pas des diagnostics. Si la fatigue est intense, persistante ou nouvelle, parlez-en à un professionnel de santé."
+    const SIGNES_GRAVES = [
+      {
+        mots: ["douleur poitrine", "mal poitrine", "oppression", "poitrine serree"],
+        message: "Douleur ou oppression thoracique : appelez immédiatement les urgences."
       },
-      digestion: {
-        titre: "Digestion et ventre",
-        contenu: "Les traditions chinoises décrivent parfois les troubles digestifs à travers des notions d’équilibre et de circulation. Elles ne remplacent pas une évaluation médicale. Consultez en cas de douleur intense, sang, vomissements répétés, déshydratation ou symptômes qui persistent."
+      {
+        mots: ["difficulte respirer", "difficulte a respirer", "essouffle", "etouffe", "suffoque"],
+        message: "Difficulté à respirer : appelez immédiatement les urgences."
       },
-      stress: {
-        titre: "Stress et sommeil",
-        contenu: "Le stress, l’anxiété et les troubles du sommeil peuvent avoir de nombreuses causes. Des habitudes régulières, un environnement calme et le soutien d’un professionnel peuvent aider. En cas de détresse importante ou d’idées suicidaires, demandez une aide immédiate."
+      {
+        mots: ["perte connaissance", "evanoui", "inconscient", "syncope"],
+        message: "Perte de connaissance : appelez immédiatement les urgences."
       },
-      froid: {
-        titre: "Sensation de froid",
-        contenu: "La sensation de froid est parfois décrite dans les repères traditionnels chinois comme un déséquilibre. Ce n’est pas un diagnostic. Si vous avez froid de façon persistante, avec fatigue, essoufflement ou malaise, consultez un professionnel de santé."
+      {
+        mots: ["convulsion", "crise epilepsie"],
+        message: "Convulsions : appelez immédiatement les urgences."
       },
-      chaleur: {
-        titre: "Sensation de chaleur",
-        contenu: "La sensation de chaleur peut être décrite dans les repères traditionnels chinois comme un déséquilibre. Ce n’est pas un diagnostic. En cas de fièvre, de douleur thoracique, d’essoufflement ou de confusion, consultez rapidement."
+      {
+        mots: ["visage paralys", "bras faible", "parole trouble", "bouche torde", "paralysie"],
+        message: "Signes possibles d’accident vasculaire cérébral : appelez immédiatement les urgences."
+      },
+      {
+        mots: ["confus", "desorient", "delire"],
+        message: "Confusion soudaine : consultez en urgence."
+      },
+      {
+        mots: ["saigne beaucoup", "hemorragie", "sang abondant"],
+        message: "Saignement abondant : appelez immédiatement les urgences."
+      },
+      {
+        mots: ["vomit sang", "sang dans vomi", "selle noire", "sang dans selle"],
+        message: "Saignement digestif possible : consultez en urgence."
+      },
+      {
+        mots: ["fievre nuque raide", "nuque raide"],
+        message: "Fièvre avec raideur de la nuque : consultez en urgence."
+      },
+      {
+        mots: ["mal tete brutal", "pire mal tete", "mal tete intense soudain"],
+        message: "Mal de tête brutal et intense : consultez en urgence."
+      },
+      {
+        mots: ["enceinte saigne", "enceinte mal ventre", "perte eaux"],
+        message: "Saignement, douleur abdominale ou perte de liquide pendant la grossesse : consultez en urgence."
+      },
+      {
+        mots: ["bebe ne reagit pas", "bebe mou", "bebe inconscient"],
+        message: "Bébé qui ne réagit pas : appelez immédiatement les urgences."
+      },
+      {
+        mots: ["veux mourir", "suicide", "me tuer", "plus envie de vivre"],
+        message: "Détresse immédiate : appelez les urgences ou un numéro d’aide local. Ne restez pas seul·e si possible."
+      },
+      {
+        mots: ["overdose", "intoxication", "trop pris medicament"],
+        message: "Intoxication possible : appelez immédiatement les urgences ou un centre antipoison."
       }
-    };
+    ];
 
-    let modeActif = "triage";
-    let position = null;
+    const SIGNES_A_SURVEILLER = [
+      {
+        mots: ["fievre", "38", "39"],
+        message: "Fièvre : surveillez l’évolution. Consultez si elle persiste, s’aggrave ou s’accompagne de signes inhabituels."
+      },
+      {
+        mots: ["mal gorge", "gorge", "avaler"],
+        message: "Douleur de gorge : hydratation et repos. Consultez si difficulté à avaler, respiration gênée ou aggravation."
+      },
+      {
+        mots: ["toux", "tousse"],
+        message: "Toux : surveillez. Consultez si elle persiste, s’aggrave ou s’accompagne d’essoufflement."
+      },
+      {
+        mots: ["ventre", "nausee", "diarrhee", "constipation"],
+        message: "Troubles digestifs : hydratation et repos. Consultez si douleur intense, sang, déshydratation ou persistance."
+      },
+      {
+        mots: ["fatigue", "epuise", "faible"],
+        message: "Fatigue : repos et hydratation. Consultez si elle persiste ou s’accompagne d’autres symptômes."
+      },
+      {
+        mots: ["mal tete", "migraine", "cephalee"],
+        message: "Mal de tête : repos et hydratation. Consultez si brutal, inhabituel, très intense ou associé à d’autres signes."
+      }
+    ];
+
+    const QUESTIONS_MTC = [
+      {
+        id: "securite_poitrine",
+        texte: "Avez-vous actuellement une douleur ou une oppression dans la poitrine ?",
+        options: ["Non", "Oui", "Je ne sais pas"],
+        securite: true
+      },
+      {
+        id: "securite_respiration",
+        texte: "Avez-vous du mal à respirer ou une sensation d’étouffement ?",
+        options: ["Non", "Oui", "Je ne sais pas"],
+        securite: true
+      },
+      {
+        id: "securite_conscience",
+        texte: "Avez-vous perdu connaissance, êtes-vous confus·e ou avez-vous eu des convulsions récemment ?",
+        options: ["Non", "Oui", "Je ne sais pas"],
+        securite: true
+      },
+      {
+        id: "securite_saignement",
+        texte: "Avez-vous un saignement abondant ou du sang dans les vomissements, urines ou selles ?",
+        options: ["Non", "Oui", "Je ne sais pas"],
+        securite: true
+      },
+      {
+        id: "energie",
+        texte: "Comment décririez-vous votre énergie ces derniers jours ?",
+        options: [
+          "Plutôt bonne",
+          "Fatigué·e, manque d’énergie",
+          "Très fatigué·e, même après le repos",
+          "Agité·e, nerveux·se",
+          "Je ne sais pas"
+        ],
+        tendances: {
+          "Fatigué·e, manque d’énergie": ["fatigue", "vide"],
+          "Très fatigué·e, même après le repos": ["fatigue", "vide"],
+          "Agité·e, nerveux·se": ["tension", "chaleur"]
+        }
+      },
+      {
+        id: "temperature",
+        texte: "Avez-vous plutôt tendance à avoir froid ou chaud ?",
+        options: [
+          "J’ai souvent froid, surtout les mains et les pieds",
+          "J’ai souvent chaud",
+          "J’alterne entre chaud et froid",
+          "Ni l’un ni l’autre",
+          "Je ne sais pas"
+        ],
+        tendances: {
+          "J’ai souvent froid, surtout les mains et les pieds": ["froid"],
+          "J’ai souvent chaud": ["chaleur"],
+          "J’alterne entre chaud et froid": ["alternance"]
+        }
+      },
+      {
+        id: "chaleur_interne",
+        texte: "Avez-vous des bouffées de chaleur, des sueurs ou une sensation de chaleur interne ?",
+        options: ["Non", "Parfois", "Souvent", "Je ne sais pas"],
+        tendances: {
+          "Parfois": ["chaleur"],
+          "Souvent": ["chaleur"]
+        }
+      },
+      {
+        id: "soif",
+        texte: "Avez-vous soif davantage que d’habitude ou la bouche sèche ?",
+        options: ["Non", "Un peu", "Beaucoup", "Je ne sais pas"],
+        tendances: {
+          "Un peu": ["chaleur"],
+          "Beaucoup": ["chaleur"]
+        }
+      },
+      {
+        id: "sommeil",
+        texte: "Comment est votre sommeil actuellement ?",
+        options: [
+          "Bon",
+          "Difficulté à m’endormir",
+          "Réveils nocturnes",
+          "Sommeil trop long ou fatigue au réveil",
+          "Je ne sais pas"
+        ],
+        tendances: {
+          "Difficulté à m’endormir": ["tension", "chaleur"],
+          "Réveils nocturnes": ["tension"],
+          "Sommeil trop long ou fatigue au réveil": ["fatigue"]
+        }
+      },
+      {
+        id: "emotion",
+        texte: "Quelle émotion domine le plus ces derniers temps ?",
+        options: [
+          "Aucune en particulier",
+          "Stress ou inquiétude",
+          "Colère ou irritation",
+          "Tristesse",
+          "Peur ou anxiété",
+          "Je ne sais pas"
+        ],
+        tendances: {
+          "Stress ou inquiétude": ["tension"],
+          "Colère ou irritation": ["tension", "chaleur"],
+          "Tristesse": ["tristesse"],
+          "Peur ou anxiété": ["tension"]
+        }
+      },
+      {
+        id: "tension",
+        texte: "Vous sentez-vous souvent tendu·e, irritable ou sous pression ?",
+        options: ["Non", "Parfois", "Souvent", "Je ne sais pas"],
+        tendances: {
+          "Parfois": ["tension"],
+          "Souvent": ["tension"]
+        }
+      },
+      {
+        id: "digestion",
+        texte: "Comment est votre digestion ?",
+        options: [
+          "Normale",
+          "Ballonnements",
+          "Digestion lente",
+          "Nausées",
+          "Diarrhée",
+          "Constipation",
+          "Je ne sais pas"
+        ],
+        tendances: {
+          "Ballonnements": ["digestion", "humidite"],
+          "Digestion lente": ["digestion", "fatigue"],
+          "Nausées": ["digestion"],
+          "Diarrhée": ["digestion", "froid"],
+          "Constipation": ["digestion", "chaleur"]
+        }
+      },
+      {
+        id: "douleur_abdo",
+        texte: "Avez-vous une douleur ou une gêne abdominale ?",
+        options: ["Non", "Légère", "Modérée", "Intense", "Je ne sais pas"],
+        tendances: {
+          "Légère": ["digestion"],
+          "Modérée": ["digestion"],
+          "Intense": ["digestion"]
+        }
+      },
+      {
+        id: "preferences_alimentaires",
+        texte: "Préférez-vous habituellement les boissons ou aliments chauds ou froids ?",
+        options: [
+          "Chauds",
+          "Froids",
+          "Les deux, selon le moment",
+          "Je ne sais pas"
+        ],
+        tendances: {
+          "Chauds": ["froid"],
+          "Froids": ["chaleur"]
+        }
+      },
+      {
+        id: "lourdeur",
+        texte: "Avez-vous une sensation de lourdeur, de gonflement ou de corps « lourd » ?",
+        options: ["Non", "Parfois", "Souvent", "Je ne sais pas"],
+        tendances: {
+          "Parfois": ["humidite"],
+          "Souvent": ["humidite"]
+        }
+      },
+      {
+        id: "douleur",
+        texte: "Avez-vous une douleur actuellement ?",
+        options: ["Non", "Légère", "Modérée", "Intense", "Je ne sais pas"]
+      },
+      {
+        id: "type_douleur",
+        texte: "Si oui, la douleur est plutôt :",
+        options: [
+          "Diffuse",
+          "Fixe, toujours au même endroit",
+          "Qui bouge ou change de place",
+          "Picotements",
+          "Pression ou oppression",
+          "Je ne sais pas"
+        ],
+        tendances: {
+          "Fixe, toujours au même endroit": ["stagnation"],
+          "Qui bouge ou change de place": ["circulation"],
+          "Pression ou oppression": ["tension"]
+        }
+      },
+      {
+        id: "vertiges",
+        texte: "Avez-vous des engourdissements, fourmillements ou vertiges ?",
+        options: ["Non", "Parfois", "Souvent", "Je ne sais pas"],
+        tendances: {
+          "Parfois": ["circulation"],
+          "Souvent": ["circulation"]
+        }
+      },
+      {
+        id: "langue_couleur",
+        texte: "Avez-vous remarqué la couleur de votre langue ?",
+        options: [
+          "Rose pâle",
+          "Pâle ou blanchâtre",
+          "Rouge",
+          "Foncée ou violacée",
+          "Je ne sais pas"
+        ],
+        tendances: {
+          "Pâle ou blanchâtre": ["froid"],
+          "Rouge": ["chaleur"],
+          "Foncée ou violacée": ["stagnation"]
+        }
+      },
+      {
+        id: "langue_enduit",
+        texte: "Avez-vous un enduit sur la langue ?",
+        options: [
+          "Fin et clair",
+          "Épais et blanc",
+          "Épais et jaune",
+          "Très peu ou absent",
+          "Je ne sais pas"
+        ],
+        tendances: {
+          "Épais et blanc": ["humidite", "froid"],
+          "Épais et jaune": ["humidite", "chaleur"],
+          "Très peu ou absent": ["chaleur"]
+        }
+      },
+      {
+        id: "gout",
+        texte: "Avez-vous un goût particulier dans la bouche ?",
+        options: [
+          "Aucun",
+          "Amer",
+          "Acide",
+          "Sucré",
+          "Salé",
+          "Métallique ou goût de sang",
+          "Je ne sais pas"
+        ],
+        tendances: {
+          "Amer": ["chaleur"],
+          "Acide": ["tension"],
+          "Sucré": ["humidite"],
+          "Salé": ["fatigue"]
+        }
+      },
+      {
+        id: "elimination",
+        texte: "Comment décririez-vous vos urines et selles habituelles, sans détails personnels ?",
+        options: [
+          "Habituelles",
+          "Urines foncées ou peu fréquentes",
+          "Urines très claires ou fréquentes",
+          "Selles molles ou diarrhée",
+          "Selles dures ou constipation",
+          "Je ne sais pas"
+        ],
+        tendances: {
+          "Urines foncées ou peu fréquentes": ["chaleur"],
+          "Urines très claires ou fréquentes": ["froid"],
+          "Selles molles ou diarrhée": ["froid", "digestion"],
+          "Selles dures ou constipation": ["chaleur", "digestion"]
+        }
+      }
+    ];
+
+    const LIBELLES_TENDANCES = {
+      fatigue: "Fatigue et besoin de récupération",
+      vide: "Sensation de manque d’énergie",
+      froid: "Tendance à la sensation de froid",
+      chaleur: "Tendance à la sensation de chaleur",
+      tension: "Tension, stress ou agitation",
+      tristesse: "Tristesse ou besoin de soutien émotionnel",
+      digestion: "Digestion à surveiller",
+      humidite: "Sensation de lourdeur ou de gonflement",
+      stagnation: "Douleur ou gêne localisée",
+      circulation: "Circulation ou sensations inhabituelles",
+      alternance: "Alternance entre sensations de chaud et de froid"
+    };
 
     const elements = {
       accueil: document.getElementById("accueil"),
       resultat: document.getElementById("resultat"),
       contenu: document.getElementById("resultat-contenu"),
       saisie: document.getElementById("saisie"),
-      saisieMtc: document.getElementById("saisie-mtc"),
       langue: document.getElementById("langue"),
       pays: document.getElementById("pays"),
       zoneTriage: document.getElementById("zone-triage"),
       zoneMtc: document.getElementById("zone-mtc"),
+      questionsMtc: document.getElementById("questions-mtc"),
       geoCoords: document.getElementById("geo-coords"),
       geoErreur: document.getElementById("geo-erreur"),
       services: document.getElementById("services"),
       resultatsGeo: document.getElementById("resultats-geo")
     };
+
+    let modeActif = "triage";
+    let position = null;
 
     function normaliser(texte) {
       return texte
@@ -586,27 +1027,6 @@
         .normalize("NFD")
         .replace(/[\u0300-\u036f]/g, "")
         .replace(/[^a-z0-9\s]/g, " ");
-    }
-
-    function analyserTriage(texte) {
-      const texteNormalise = normaliser(texte);
-
-      for (const signe of SIGNES_GRAVES) {
-        if (signe.mots.some(mot => texteNormalise.includes(normaliser(mot)))) {
-          return { niveau: "rouge", message: signe.message };
-        }
-      }
-
-      for (const signe of SIGNES_A_SURVEILLER) {
-        if (signe.mots.some(mot => texteNormalise.includes(normaliser(mot)))) {
-          return { niveau: "orange", message: signe.message };
-        }
-      }
-
-      return {
-        niveau: "vert",
-        message: "Aucun signe d’alerte évident n’a été détecté dans votre description. Cela ne permet pas d’exclure un problème de santé."
-      };
     }
 
     function afficherNumeros(codePays) {
@@ -646,10 +1066,77 @@
       elements.resultat.classList.add("cache");
       elements.accueil.classList.remove("cache");
       elements.saisie.value = "";
-      elements.saisieMtc.value = "";
     }
 
-    async function localiser() {
+    function analyserTriage(texte) {
+      const texteNormalise = normaliser(texte);
+
+      for (const signe of SIGNES_GRAVES) {
+        if (signe.mots.some(mot => texteNormalise.includes(normaliser(mot)))) {
+          return {
+            niveau: "rouge",
+            message: signe.message
+          };
+        }
+      }
+
+      for (const signe of SIGNES_A_SURVEILLER) {
+        if (signe.mots.some(mot => texteNormalise.includes(normaliser(mot)))) {
+          return {
+            niveau: "orange",
+            message: signe.message
+          };
+        }
+      }
+
+      return {
+        niveau: "vert",
+        message: "Aucun signe d’alerte évident n’a été détecté dans votre description. Cela ne permet pas d’exclure un problème de santé."
+      };
+    }
+
+    function afficherResultatTriage() {
+      const texte = elements.saisie.value.trim();
+
+      if (!texte) {
+        alert("Merci de décrire votre situation.");
+        return;
+      }
+
+      const analyse = analyserTriage(texte);
+      const estRouge = analyse.niveau === "rouge";
+      const estOrange = analyse.niveau === "orange";
+
+      const titre = estRouge
+        ? "🔴 Consultation urgente conseillée"
+        : estOrange
+          ? "🟠 À surveiller"
+          : "🟢 Aucun signe d’alerte évident";
+
+      const action = estRouge
+        ? "Appelez immédiatement les urgences ou faites-vous accompagner. Ne conduisez pas vous-même si vous êtes malade."
+        : estOrange
+          ? "Surveillez l’évolution. Consultez un professionnel de santé si les symptômes persistent, s’aggravent ou vous inquiètent."
+          : "Si les symptômes persistent, s’aggravent ou vous inquiètent, consultez un professionnel de santé.";
+
+      const prompt = genererPrompt(texte, analyse, "");
+
+      afficherResultat(`
+        <div class="resultat ${estRouge ? "rouge" : estOrange ? "orange" : ""}">
+          <div class="resultat-titre">${titre}</div>
+          <div class="resultat-message">${analyse.message}</div>
+          <div class="resultat-action">${action}</div>
+          ${afficherNumeros(elements.pays.value)}
+          ${afficherPhrases(estRouge ? "urgence" : "douleur")}
+          <div class="phrase">
+            <div class="phrase-langue">Prompt préparé</div>
+            <div class="prompt-sortie">${prompt}</div>
+          </div>
+        </div>
+      `);
+    }
+
+    function localiser() {
       elements.geoErreur.textContent = "";
       elements.geoCoords.textContent = "Recherche de votre position…";
 
@@ -668,6 +1155,7 @@
 
           elements.geoCoords.textContent =
             `Position approximative : ${position.latitude.toFixed(4)}, ${position.longitude.toFixed(4)}`;
+
           elements.services.classList.remove("cache");
         },
         erreur => {
@@ -677,7 +1165,11 @@
               ? "Autorisation refusée. Vous pouvez l’activer dans les paramètres du navigateur."
               : "Impossible d’obtenir votre position.";
         },
-        { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
+        {
+          enableHighAccuracy: true,
+          timeout: 15000,
+          maximumAge: 0
+        }
       );
     }
 
@@ -687,13 +1179,25 @@
         return;
       }
 
-      elements.resultatsGeo.innerHTML = "<p class='geo-message'>Recherche des établissements proches…</p>";
+      elements.resultatsGeo.innerHTML =
+        "<p class='geo-message'>Recherche des établissements proches…</p>";
 
       const rayon = 5000;
+      const lat = position.latitude;
+      const lon = position.longitude;
+
       const filtres = {
-        pharmacie: `node["amenity"="pharmacy"](around:${rayon},${position.latitude},${position.longitude});way["amenity"="pharmacy"](around:${rayon},${position.latitude},${position.longitude});`,
-        medecin: `node["amenity"="doctors"](around:${rayon},${position.latitude},${position.longitude});way["amenity"="doctors"](around:${rayon},${position.latitude},${position.longitude});node["amenity"="clinic"](around:${rayon},${position.latitude},${position.longitude});way["amenity"="clinic"](around:${rayon},${position.latitude},${position.longitude});`,
-        hopital: `node["amenity"="hospital"](around:${rayon},${position.latitude},${position.longitude});way["amenity"="hospital"](around:${rayon},${position.latitude},${position.longitude});`
+        pharmacie: `
+          node["amenity"="pharmacy"](around:${rayon},${lat},${lon});
+          way["amenity"="pharmacy"](around:${rayon},${lat},${lon});`,
+        medecin: `
+          node["amenity"="doctors"](around:${rayon},${lat},${lon});
+          way["amenity"="doctors"](around:${rayon},${lat},${lon});
+          node["amenity"="clinic"](around:${rayon},${lat},${lon});
+          way["amenity"="clinic"](around:${rayon},${lat},${lon});`,
+        hopital: `
+          node["amenity"="hospital"](around:${rayon},${lat},${lon});
+          way["amenity"="hospital"](around:${rayon},${lat},${lon});`
       };
 
       const requete = `[out:json][25];(${filtres[type]});out center 20;`;
@@ -701,15 +1205,19 @@
       try {
         const reponse = await fetch("https://overpass-api.de/api/interpreter", {
           method: "POST",
-          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          headers: {
+            "Content-Type": "application/x-www-form-urlencoded"
+          },
           body: "data=" + encodeURIComponent(requete)
         });
 
         const donnees = await reponse.json();
+
         const lieux = donnees.elements
           .map(element => {
-            const lat = element.lat ?? element.center?.lat;
-            const lon = element.lon ?? element.center?.lon;
+            const elementLat = element.lat ?? element.center?.lat;
+            const elementLon = element.lon ?? element.center?.lon;
+
             return {
               nom: element.tags?.name || "Établissement non nommé",
               adresse: [
@@ -717,9 +1225,9 @@
                 element.tags?.["addr:street"],
                 element.tags?.["addr:city"]
               ].filter(Boolean).join(", "),
-              lat,
-              lon,
-              distance: distanceKm(position.latitude, position.longitude, lat, lon)
+              lat: elementLat,
+              lon: elementLon,
+              distance: distanceKm(lat, lon, elementLat, elementLon)
             };
           })
           .filter(lieu => lieu.lat && lieu.lon)
@@ -727,7 +1235,8 @@
           .slice(0, 5);
 
         if (!lieux.length) {
-          elements.resultatsGeo.innerHTML = "<p class='geo-message'>Aucun établissement trouvé dans un rayon de 5 km. En cas d’urgence, appelez directement les secours.</p>";
+          elements.resultatsGeo.innerHTML =
+            "<p class='geo-message'>Aucun établissement trouvé dans un rayon de 5 km. En cas d’urgence, appelez directement les secours.</p>";
           return;
         }
 
@@ -742,7 +1251,8 @@
           </article>
         `).join("");
       } catch {
-        elements.resultatsGeo.innerHTML = "<p class='geo-message geo-erreur'>La recherche a échoué. Vérifiez votre connexion Internet.</p>";
+        elements.resultatsGeo.innerHTML =
+          "<p class='geo-message geo-erreur'>La recherche a échoué. Vérifiez votre connexion Internet.</p>";
       }
     }
 
@@ -750,21 +1260,108 @@
       const rayonTerre = 6371;
       const dLat = (lat2 - lat1) * Math.PI / 180;
       const dLon = (lon2 - lon1) * Math.PI / 180;
+
       const a =
         Math.sin(dLat / 2) ** 2 +
         Math.cos(lat1 * Math.PI / 180) *
         Math.cos(lat2 * Math.PI / 180) *
         Math.sin(dLon / 2) ** 2;
+
       return 2 * rayonTerre * Math.asin(Math.sqrt(a));
     }
 
     function ouvrirItineraire(lat, lon) {
       if (!position) return;
+
       window.open(
         `https://www.openstreetmap.org/directions?from=${position.latitude},${position.longitude}&to=${lat},${lon}`,
         "_blank",
         "noopener"
       );
+    }
+
+    function afficherQuestionsMtc() {
+      elements.questionsMtc.innerHTML = QUESTIONS_MTC.map((question, index) => `
+        <div class="mtc-question">
+          <label for="mtc-${question.id}">
+            ${index + 1}. ${question.texte}
+          </label>
+          <select id="mtc-${question.id}">
+            <option value="">— Choisir —</option>
+            ${question.options.map(option => `<option value="${option}">${option}</option>`).join("")}
+          </select>
+        </div>
+      `).join("");
+    }
+
+    function analyserQuestionnaireMtc() {
+      const tendances = {};
+
+      for (const question of QUESTIONS_MTC) {
+        const element = document.getElementById(`mtc-${question.id}`);
+        const valeur = element?.value || "";
+
+        if (question.securite && valeur === "Oui") {
+          return {
+            urgence: true,
+            message: "Un signe nécessitant une orientation médicale a été signalé. Consultez sans attendre ou appelez les urgences."
+          };
+        }
+
+        if (question.tendances && question.tendances[valeur]) {
+          question.tendances[valeur].forEach(tendance => {
+            tendances[tendance] = (tendances[tendance] || 0) + 1;
+          });
+        }
+      }
+
+      const tendancesTriees = Object.entries(tendances)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 4)
+        .map(([cle]) => LIBELLES_TENDANCES[cle]);
+
+      return {
+        urgence: false,
+        tendances: tendancesTriees
+      };
+    }
+
+    function afficherResultatMtc() {
+      const resultat = analyserQuestionnaireMtc();
+
+      if (resultat.urgence) {
+        afficherResultat(`
+          <div class="resultat rouge">
+            <div class="resultat-titre">🔴 Orientation médicale nécessaire</div>
+            <div class="resultat-message">${resultat.message}</div>
+            <div class="resultat-action">
+              Appelez les urgences ou consultez un professionnel de santé sans attendre.
+            </div>
+            ${afficherNumeros(elements.pays.value)}
+          </div>
+        `);
+        return;
+      }
+
+      const liste = resultat.tendances.length
+        ? resultat.tendances.map(tendance => `<li>${tendance}</li>`).join("")
+        : "<li>Aucune tendance dominante clairement identifiée</li>";
+
+      afficherResultat(`
+        <div class="resultat">
+          <div class="resultat-titre">🌿 Repères exploratoires MTC</div>
+          <div class="resultat-message">
+            À partir de vos réponses, voici des thèmes à explorer. Il ne s’agit pas d’un diagnostic,
+            d’un traitement ou d’une recommandation médicale.
+          </div>
+          <div class="resultat-action">
+            <ul>${liste}</ul>
+          </div>
+          <div class="resultat-action">
+            Si un symptôme persiste, s’aggrave ou vous inquiète, consultez un professionnel de santé.
+          </div>
+        </div>
+      `);
     }
 
     function genererPrompt(texte, analyse, profilMtc) {
@@ -799,11 +1396,15 @@ Règles strictes :
 
     document.querySelectorAll(".mode").forEach(bouton => {
       bouton.addEventListener("click", () => {
-        document.querySelectorAll(".mode").forEach(element => element.classList.remove("actif"));
+        document.querySelectorAll(".mode").forEach(element => {
+          element.classList.remove("actif");
+        });
+
         bouton.classList.add("actif");
         modeActif = bouton.dataset.mode;
 
         const estMtc = modeActif === "mtc";
+
         elements.zoneTriage.classList.toggle("cache", estMtc);
         elements.zoneMtc.classList.toggle("cache", !estMtc);
       });
@@ -812,63 +1413,51 @@ Règles strictes :
     document.getElementById("btn-localiser").addEventListener("click", localiser);
 
     document.querySelectorAll(".service").forEach(bouton => {
-      bouton.addEventListener("click", () => chercherEtablissements(bouton.dataset.type));
+      bouton.addEventListener("click", () => {
+        chercherEtablissements(bouton.dataset.type);
+      });
     });
 
     document.getElementById("btn-analyser").addEventListener("click", () => {
       if (modeActif === "mtc") {
-        const texte = elements.saisieMtc.value.trim();
-        if (!texte) return;
+        const questionsNonRepondues = QUESTIONS_MTC.some(question => {
+          const element = document.getElementById(`mtc-${question.id}`);
+          return !element?.value;
+        });
 
-        const cle = Object.keys(REPONSES_MTC).find(cle => normaliser(texte).includes(cle)) || "fatigue";
-        const reponse = REPONSES_MTC[cle];
+        if (questionsNonRepondues) {
+          alert("Merci de répondre aux 22 questions ou de choisir « Je ne sais pas ».");
+          return;
+        }
 
-        afficherResultat(`
-          <div class="resultat">
-            <div class="resultat-titre">🌿 ${reponse.titre}</div>
-            <div class="resultat-message">${reponse.contenu}</div>
-            <div class="resultat-action">
-              Cette exploration ne constitue pas un diagnostic. Pour toute plante, complément,
-              pratique corporelle ou traitement, parlez-en à un professionnel de santé.
-            </div>
-          </div>
-        `);
+        afficherResultatMtc();
         return;
       }
 
-      const texte = elements.saisie.value.trim();
-      if (!texte) return;
-
-      const analyse = analyserTriage(texte);
-      const estRouge = analyse.niveau === "rouge";
-      const estOrange = analyse.niveau === "orange";
-
-      const titre = estRouge ? "🔴 Consultation urgente conseillée" : estOrange ? "🟠 À surveiller" : "🟢 Aucun signe d’alerte évident";
-      const action = estRouge
-        ? "Appelez immédiatement les urgences ou faites-vous accompagner. Ne conduisez pas vous-même si vous êtes malade."
-        : estOrange
-          ? "Surveillez l’évolution. Consultez un professionnel de santé si les symptômes persistent, s’aggravent ou vous inquiètent."
-          : "Si les symptômes persistent, s’aggravent ou vous inquiètent, consultez un professionnel de santé.";
-
-      const prompt = genererPrompt(texte, analyse, "");
-
-      afficherResultat(`
-        <div class="resultat ${estRouge ? "rouge" : estOrange ? "orange" : ""}">
-          <div class="resultat-titre">${titre}</div>
-          <div class="resultat-message">${analyse.message}</div>
-          <div class="resultat-action">${action}</div>
-          ${afficherNumeros(elements.pays.value)}
-          ${afficherPhrases(estRouge ? "urgence" : "douleur")}
-          <div class="phrase">
-            <div class="phrase-langue">Prompt préparé</div>
-            <div class="prompt-sortie">${prompt}</div>
-          </div>
-        </div>
-      `);
+      afficherResultatTriage();
     });
 
-    document.getElementById("btn-imprimer").addEventListener("click", () => window.print());
+    document.getElementById("btn-mtc").addEventListener("click", () => {
+      const questionsNonRepondues = QUESTIONS_MTC.some(question => {
+        const element = document.getElementById(`mtc-${question.id}`);
+        return !element?.value;
+      });
+
+      if (questionsNonRepondues) {
+        alert("Merci de répondre aux 22 questions ou de choisir « Je ne sais pas ».");
+        return;
+      }
+
+      afficherResultatMtc();
+    });
+
+    document.getElementById("btn-imprimer").addEventListener("click", () => {
+      window.print();
+    });
+
     document.getElementById("btn-nouveau").addEventListener("click", retourAccueil);
+
+    afficherQuestionsMtc();
   </script>
 </body>
 </html>
