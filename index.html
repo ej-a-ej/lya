@@ -1,589 +1,92 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lya — Le bon geste, au bon moment</title>
-
-<style>
-  body {
-    margin: 0;
-    background: #0b0b0b;
-    color: #f2f2f2;
-    font-family: Arial, sans-serif;
-  }
-
-  .container {
-    max-width: 480px;
-    margin: 0 auto;
-    padding: 20px;
-  }
-
-  h1 {
-    margin: 0;
-    font-size: 28px;
-  }
-
-  .subtitle {
-    color: #9a9a9a;
-    margin-top: 4px;
-  }
-
-  .intro {
-    margin-top: 16px;
-    line-height: 1.4;
-  }
-
-  .offline {
-    margin-top: 10px;
-    font-size: 13px;
-    color: #8fd18f;
-  }
-
-  .card {
-    background: #161616;
-    border: 1px solid #2a2a2a;
-    border-radius: 14px;
-    padding: 18px;
-    margin-top: 18px;
-  }
-
-  label {
-    display: block;
-    margin-top: 14px;
-    font-size: 14px;
-    color: #cfcfcf;
-  }
-
-  textarea,
-  select,
-  input {
-    width: 100%;
-    margin-top: 6px;
-    padding: 12px;
-    border-radius: 10px;
-    border: 1px solid #333;
-    background: #111;
-    color: #fff;
-    font-size: 15px;
-    box-sizing: border-box;
-  }
-
-  button {
-    width: 100%;
-    margin-top: 16px;
-    padding: 14px;
-    border: none;
-    border-radius: 10px;
-    font-size: 16px;
-    cursor: pointer;
-  }
-
-  .primary {
-    background: #2f7d32;
-    color: white;
-  }
-
-  .danger {
-    background: #b3261e;
-    color: white;
-  }
-
-  .result {
-    margin-top: 16px;
-    padding: 14px;
-    border-radius: 10px;
-    background: #1d1d1d;
-    border: 1px solid #333;
-    line-height: 1.45;
-    white-space: pre-line;
-  }
-
-  .hidden {
-    display: none;
-  }
-
-  .footer {
-    margin-top: 30px;
-    font-size: 12px;
-    color: #8a8a8a;
-    line-height: 1.4;
-  }
-</style>
-</head>
-
-<body>
-<div class="container">
-
-  <h1>Lya</h1>
-  <p class="subtitle">Le bon geste, au bon moment</p>
-
-  <p class="intro">
-    Quand les mots manquent, Lya est là.<br>
-    Des repères simples pour demander de l’aide,
-    expliquer ce que vous ressentez
-    et trouver le bon interlocuteur.
-  </p>
-
-  <p class="offline">Fonctionne hors ligne après installation</p>
-
-  <!-- URGENCE -->
-  <div class="card">
-    <p><strong>Vous pensez être en danger immédiat ?</strong><br>
-    N’attendez pas l’analyse de Lya.</p>
-
-    <button class="danger" onclick="appelerUrgence()">
-      Appeler les urgences
-    </button>
-  </div>
-
-  <!-- 01 -->
-  <div class="card">
-    <h2>01 — Expliquer</h2>
-    <p><strong>Que se passe-t-il ?</strong></p>
-
-    <p>
-      Décrivez ce que vous ressentez, dans votre langue.<br>
-      Lya repère certains signes d’alerte,
-      mais ne pose pas de diagnostic.
-    </p>
-
-    <label>Votre description</label>
-    <textarea id="description"
-      placeholder="Ex. : J’ai une douleur dans la poitrine depuis 10 minutes.">
-    </textarea>
-
-    <label>Pays où je me trouve</label>
-    <select id="pays">
-      <option value="france">France</option>
-      <option value="senegal">Sénégal</option>
-      <option value="maroc">Maroc</option>
-      <option value="autre">Autre pays</option>
-    </select>
-
-    <label>Langue à afficher</label>
-    <select id="langue">
-      <option value="fr">Français</option>
-      <option value="ar">العربية</option>
-      <option value="wol">Wolof</option>
-    </select>
-
-    <button class="primary" onclick="analyserDescription()">
-      Obtenir une orientation
-    </button>
-
-    <div id="resultat" class="result hidden"></div>
-  </div>
-
-  <!-- 02 -->
-  <div class="card">
-    <h2>02 — Communiquer</h2>
-    <p><strong>Une phrase à montrer</strong></p>
-
-    <p>
-      Choisissez une situation.
-      Lya affiche une phrase courte dans la langue sélectionnée.
-    </p>
-
-    <label>Situation</label>
-    <select id="situation" onchange="afficherPhrase()">
-      <option value="mal">J’ai mal</option>
-      <option value="fievre">J’ai de la fièvre</option>
-      <option value="ventre">J’ai mal au ventre</option>
-      <option value="tete">J’ai mal à la tête</option>
-      <option value="respiration">J’ai du mal à respirer</option>
-      <option value="allergie">J’ai une allergie</option>
-      <option value="medicaments">Je prends des médicaments</option>
-      <option value="enceinte">Je suis enceinte</option>
-      <option value="aide">J’ai besoin d’aide</option>
-      <option value="urgence">Urgence médicale</option>
-    </select>
-
-    <div id="phrase" class="result">
-      Sélectionnez une situation.
-    </div>
-
-    <button class="primary" onclick="copierPhrase()">
-      Copier la phrase
-    </button>
-
-    <p class="footer">
-      Les traductions sont des phrases d’appoint.<br>
-      En cas d’urgence, montrez aussi cette page
-      à un professionnel ou à un proche.
-    </p>
-  </div>
-
-  <!-- 03 -->
-  <div class="card">
-    <h2>03 — S’orienter</h2>
-    <p><strong>Où trouver de l’aide ?</strong></p>
-
-    <p>
-      La recherche nécessite une connexion Internet.<br>
-      Lya n’envoie pas votre position automatiquement.
-    </p>
-
-    <label>Quel service cherchez-vous ?</label>
-    <select id="service">
-      <option value="pharmacie">Pharmacie</option>
-      <option value="medecin">Médecin / centre de santé</option>
-      <option value="hopital">Hôpital / urgences</option>
-    </select>
-
-    <label>Ville ou adresse</label>
-    <input id="ville" placeholder="Ex. : Saint-Étienne">
-
-    <button class="primary" onclick="rechercherLieu()">
-      Rechercher
-    </button>
-
-    <p class="footer">
-      En cas de doute sur la gravité,
-      appelez le numéro d’urgence local.
-    </p>
-  </div>
-
-  <!-- 04 -->
-  <div class="card">
-    <h2>04 — Prendre soin de soi</h2>
-    <p><strong>Faire une pause</strong></p>
-
-    <p>
-      Une pause de respiration peut aider à retrouver son calme.<br>
-      Elle ne remplace pas une prise en charge médicale.
-    </p>
-
-    <button class="primary" onclick="demarrerRespiration()">
-      Commencer 1 minute
-    </button>
-  </div>
-
-  <!-- 05 MTC -->
-  <div class="card">
-    <h2>05 — Bien-être MTC</h2>
-    <p><strong>Des repères culturels, sans diagnostic</strong></p>
-
-    <p>
-      La médecine traditionnelle chinoise propose une lecture
-      de l’équilibre du corps à travers l’alimentation,
-      le repos, le rythme de vie et l’observation de certains signes.
-    </p>
-
-    <label>Que souhaitez-vous explorer ?</label>
-    <select id="mtc-sujet" onchange="afficherMtc()">
-      <option value="">Choisissez un sujet</option>
-      <option value="fatigue">Fatigue et énergie</option>
-      <option value="digestion">Digestion et ventre</option>
-      <option value="stress">Stress et sommeil</option>
-      <option value="froid">Sensation de froid</option>
-      <option value="chaleur">Sensation de chaleur</option>
-    </select>
-
-    <div id="mtc-resultat" class="result hidden"></div>
-  </div>
-
-  <div class="footer">
-    🔒 Vos informations restent sur votre appareil.<br>
-    Cette version ne crée pas de compte
-    et n’envoie pas votre description à un serveur.<br><br>
-
-    Les pistes MTC sont culturelles et indicatives.<br>
-    Elles ne constituent pas un diagnostic médical
-    et ne remplacent pas un professionnel de santé.<br><br>
-
-    Lya · Prototype d’orientation et de communication santé.<br>
-    Lya ne remplace pas un médecin.
-  </div>
-
-</div>
-
-<script>
-// ==========================================
-// ANALYSE LOCALE
-// ==========================================
-
-function afficherResultat(texte) {
-  const zone = document.getElementById("resultat");
-  zone.innerHTML = texte;
-  zone.classList.remove("hidden");
-}
-
-function analyserDescription() {
-  const texte = document
-    .getElementById("description")
-    .value
-    .trim()
-    .toLowerCase();
-
-  if (texte.length < 3) {
-    afficherResultat(
-      "🟡 Merci d’écrire quelques mots sur ce que vous ressentez.<br><br>" +
-      "Exemple : « J’ai mal au ventre depuis deux jours. »"
-    );
-    return;
-  }
-
-  if (
-    texte.includes("poitrine") ||
-    texte.includes("coeur") ||
-    texte.includes("cœur") ||
-    texte.includes("respir")
-  ) {
-    afficherResultat(
-      "🔴 Signe d’alerte possible.<br><br>" +
-      "Une douleur à la poitrine, un essoufflement ou un malaise\n" +
-      "peut nécessiter une prise en charge immédiate.<br><br>" +
-      "Appelez le 15 ou le 112 maintenant.<br>" +
-      "Ne restez pas seul.<br>" +
-      "Ne conduisez pas vous-même.<br><br>" +
-      "<strong>Phrase à montrer :</strong><br>" +
-      "« J’ai une douleur à la poitrine. »"
-    );
-    return;
-  }
-
-  if (
-    texte.includes("fievre") ||
-    texte.includes("fièvre")
-  ) {
-    afficherResultat(
-      "🟡 Surveillance conseillée.<br><br>" +
-      "Reposez-vous, buvez régulièrement\n" +
-      "et surveillez votre température.<br><br>" +
-      "Consultez rapidement si la fièvre est élevée, persistante,\n" +
-      "ou accompagnée de malaise, confusion,\n" +
-      "raideur de la nuque ou difficulté à respirer.<br><br>" +
-      "<strong>Phrase à montrer :</strong><br>" +
-      "« J’ai de la fièvre. »"
-    );
-    return;
-  }
-
-  if (
-    texte.includes("ventre") ||
-    texte.includes("estomac")
-  ) {
-    afficherResultat(
-      "🟡 Douleur au ventre.<br><br>" +
-      "Évitez temporairement les aliments gras, épicés ou très froids.<br>" +
-      "Buvez de petites quantités d’eau.<br><br>" +
-      "Consultez rapidement si la douleur augmente,\n" +
-      "si vous vomissez, avez de la fièvre,\n" +
-      "du sang dans les selles ou un ventre dur.<br><br>" +
-      "<strong>Phrase à montrer :</strong><br>" +
-      "« J’ai mal au ventre depuis ___ . »"
-    );
-    return;
-  }
-
-  afficherResultat(
-    "🟢 Je ne peux pas évaluer votre état de santé.<br><br>" +
-    "Reposez-vous, buvez de l’eau et observez l’évolution.<br><br>" +
-    "Consultez un professionnel si les symptômes persistent,\n" +
-    "s’aggravent ou vous inquiètent.<br><br>" +
-    "<strong>Phrase à montrer :</strong><br>" +
-    "« Je ne me sens pas bien. J’ai besoin d’aide. »"
-  );
-}
-
-// ==========================================
-// URGENCE
-// ==========================================
-
-function appelerUrgence() {
-  const pays = document.getElementById("pays").value;
-
-  const numeros = {
-    france: "112",
-    senegal: "15",
-    maroc: "15",
-    autre: "112"
-  };
-
-  window.location.href = "tel:" + numeros[pays];
-}
-
-// ==========================================
-// PHRASES — FR / AR / WOLOF
-// ==========================================
-
-const phrases = {
-  fr: {
-    mal: "J’ai mal.",
-    fievre: "J’ai de la fièvre.",
-    ventre: "J’ai mal au ventre.",
-    tete: "J’ai mal à la tête.",
-    respiration: "J’ai du mal à respirer.",
-    allergie: "J’ai une allergie.",
-    medicaments: "Je prends des médicaments.",
-    enceinte: "Je suis enceinte.",
-    aide: "J’ai besoin d’aide.",
-    urgence: "C’est une urgence médicale."
-  },
-
-  ar: {
-    mal: "أنا أشعر بألم.",
-    fievre: "لدي حمى.",
-    ventre: "لدي ألم في البطن.",
-    tete: "لدي صداع.",
-    respiration: "لدي صعوبة في التنفس.",
-    allergie: "لدي حساسية.",
-    medicaments: "أتناول أدوية.",
-    enceinte: "أنا حامل.",
-    aide: "أحتاج إلى مساعدة.",
-    urgence: "هذه حالة طارئة."
-  },
-
-  wol: {
-    mal: "Damaa bakha.",
-    fievre: "Am na yaram wu metti.",
-    ventre: "Damaa bakha ci biir.",
-    tete: "Damaa bakha ci bopp.",
-    respiration: "Man naa jël jëf.",
-    allergie: "Am naa allergie.",
-    medicaments: "Damaa jëfandikoo yaru.",
-    enceinte: "Ma ngi ndëkk.",
-    aide: "Maa ngi soxla ndimbal.",
-    urgence: "Li mooy lu metti."
-  }
-};
-
-function afficherPhrase() {
-  const situation = document.getElementById("situation").value;
-  const langue = document.getElementById("langue").value;
-
-  document.getElementById("phrase").textContent =
-    phrases[langue][situation];
-}
-
-function copierPhrase() {
-  const texte = document.getElementById("phrase").textContent;
-  navigator.clipboard.writeText(texte);
-}
-
-// ==========================================
-// RECHERCHE
-// ==========================================
-
-function rechercherLieu() {
-  const service = document.getElementById("service").value;
-  const ville = document.getElementById("ville").value.trim();
-
-  if (!ville) {
-    alert("Indiquez une ville ou une adresse.");
-    return;
-  }
-
-  const requete = encodeURIComponent(service + " " + ville);
-  window.open(
-    "https://www.openstreetmap.org/search?query=" + requete,
-    "_blank"
-  );
-}
-
-// ==========================================
-// RESPIRATION
-// ==========================================
-
-function demarrerRespiration() {
-  alert(
-    "Prenez une inspiration lente pendant 4 secondes,\n" +
-    "puis expirez doucement pendant 6 secondes.\n\n" +
-    "Répétez calmement pendant une minute."
-  );
-}
-
-// ==========================================
-// MTC — PISTES CULTURELLES
-// ==========================================
-
-const mtc = {
-  fatigue: {
-    titre: "Fatigue et énergie",
-    texte:
-      "Dans une lecture traditionnelle chinoise, une fatigue persistante " +
-      "peut être associée à un besoin de repos, de régularité et de soutien.<br><br>" +
-      "Pistes générales :<br>" +
-      "- Maintenir des horaires de sommeil réguliers.<br>" +
-      "- Prendre des repas simples et réguliers.<br>" +
-      "- Éviter de pousser le corps lorsqu’il est épuisé.<br>" +
-      "- Bouger doucement, sans effort intense.<br><br>" +
-      "Consultez un professionnel si la fatigue est importante, " +
-      "persistante ou accompagnée d’autres signes."
-  },
-
-  digestion: {
-    titre: "Digestion et ventre",
-    texte:
-      "Dans une lecture traditionnelle chinoise, une digestion lourde " +
-      "peut être associée à un rythme alimentaire ou à une sensation de froid.<br><br>" +
-      "Pistes générales :<br>" +
-      "- Privilégier des aliments cuits et simples.<br>" +
-      "- Manger lentement, sans être trop plein.<br>" +
-      "- Éviter temporairement les aliments très froids, gras ou épicés.<br>" +
-      "- Observer l’évolution après les repas.<br><br>" +
-      "Consultez rapidement en cas de douleur forte, vomissements, " +
-      "fièvre, sang dans les selles ou ventre dur."
-  },
-
-  stress: {
-    titre: "Stress et sommeil",
-    texte:
-      "Dans une lecture traditionnelle chinoise, le stress et le manque de sommeil " +
-      "peuvent entretenir une sensation de tension ou d’épuisement.<br><br>" +
-      "Pistes générales :<br>" +
-      "- Réduire les écrans avant le coucher.<br>" +
-      "- Prévoir une période calme avant de dormir.<br>" +
-      "- Marcher doucement ou respirer calmement.<br>" +
-      "- Simplifier la journée lorsque cela est possible.<br><br>" +
-      "Consultez un professionnel si l’anxiété, le stress ou l’insomnie persistent."
-  },
-
-  froid: {
-    titre: "Sensation de froid",
-    texte:
-      "Dans une lecture traditionnelle chinoise, une sensation de froid " +
-      "peut être associée à un besoin de chaleur, de repos et de repas simples.<br><br>" +
-      "Pistes générales :<br>" +
-      "- Privilégier des aliments cuits et chauds.<br>" +
-      "- Éviter temporairement les boissons et aliments très froids.<br>" +
-      "- Se couvrir suffisamment.<br>" +
-      "- Bouger doucement pour favoriser la circulation.<br><br>" +
-      "Consultez un professionnel si les symptômes persistent ou s’aggravent."
-  },
-
-  chaleur: {
-    titre: "Sensation de chaleur",
-    texte:
-      "Dans une lecture traditionnelle chinoise, une sensation de chaleur " +
-      "peut être associée à une période de tension, de fatigue ou d’irritation.<br><br>" +
-      "Pistes générales :<br>" +
-      "- Boire régulièrement de l’eau.<br>" +
-      "- Privilégier des repas légers.<br>" +
-      "- Éviter temporairement les aliments très épicés ou très gras.<br>" +
-      "- Prendre du repos.<br><br>" +
-      "Consultez rapidement en cas de fièvre élevée, confusion, " +
-      "raideur de la nuque ou difficulté à respirer."
-  }
-};
-
-function afficherMtc() {
-  const sujet = document.getElementById("mtc-sujet").value;
-  const zone = document.getElementById("mtc-resultat");
-
-  if (!sujet) {
-    zone.classList.add("hidden");
-    zone.innerHTML = "";
-    return;
-  }
-
-  zone.innerHTML =
-    "<strong>" + mtc[sujet].titre + "</strong><br><br>" +
-    mtc[sujet].texte;
-
-  zone.classList.remove("hidden");
-}
-</script>
-</body>
-</html>
+L
+LyaSanté & bien-être, dans votre langue
+Auto-detect
+Français
+العربية
+English
+Español
+Türkçe
+فارسی
+اردو
+Wolof
+AccueilAssistantComprendre ma santéBien-êtreTrouver de l'aide
+Un espace pour vous
+Bonjour. Comment pouvons-nous vous aider ?
+Posez vos questions dans votre langue. Lya vous aide à mieux comprendre les informations de santé et à prendre soin de votre bien-être, sans remplacer un professionnel.
+Besoin d'une aide urgente ?
+Priorité sécurité
+En cas de difficulté à respirer, douleur thoracique, perte de connaissance ou danger immédiat, contactez directement les urgences locales. N'attendez pas une réponse de l'assistant.
+🚨 Voir les consignes d'urgence
+Que souhaitez-vous faire ?
+💬Parler avec LyaÉcrire librement dans votre langue🩺Comprendre ma santéDes explications simples et prudentes🌿Prendre soin de moiSommeil, détente et habitudes📍Trouver un professionnelChercher un service près d'une adresse
+Lya informe et oriente. Elle ne pose pas de diagnostic, ne prescrit pas de traitement et ne remplace jamais les services d'urgence.
+Votre espace de dialogue
+Parler avec Lya
+Multilingue
+Écrivez naturellement. Lya essaiera de vous répondre dans la langue que vous utilisez. Vous pouvez aussi choisir une langue en haut de l'écran.
+Bonjour, je suis Lya. Que souhaitez-vous comprendre aujourd'hui ?
+Envoyer
+Évitez de partager votre nom complet, adresse, numéro de sécurité sociale ou documents médicaux identifiants. Le service IA n'est pas encore connecté tant que le serveur n'est pas configuré.
+Information santé
+Mieux comprendre, sans se diagnostiquer
+Lya peut expliquer des notions générales et vous aider à préparer vos questions pour un professionnel.
+Quelques sujets pour commencer
+🌡️FièvreRepères généraux et quand demander de l'aide🩹DouleurDécrire et suivre ses symptômes💊MédicamentsComprendre une notice avec un professionnel📝Préparer un rendez-vousOrganiser ses questions et informations
+Les informations générales ne remplacent pas une évaluation individuelle. Ne commencez, n'arrêtez ou ne modifiez jamais un traitement sur la seule base d'une réponse de Lya.
+Bien-être au quotidien
+Des habitudes simples, à votre rythme
+Cette partie est consacrée au confort, à la détente et aux habitudes de vie. Elle est distincte de l'information médicale.
+Pause respiration
+Une respiration lente et confortable peut aider certaines personnes à se détendre. Ne forcez pas et arrêtez si vous êtes gêné.
+Commencer une pause d'une minute
+Espace dédié — MTC
+Découvrir la médecine traditionnelle chinoise
+Un patrimoine de pensée et de pratiques qui observe la personne dans son ensemble : rythme de vie, environnement, sensations et équilibre. Lya présente ses concepts avec respect, sans les confondre avec un diagnostic médical moderne.
+☯️
+Yin et Yang
+Deux notions complémentaires et changeantes : repos et activité, fraîcheur et chaleur, intériorité et expression. Il ne s'agit pas de catégories médicales mesurables au sens moderne.
+🌬️
+Qi — le souffle vital
+Dans la pensée chinoise, le Qi décrit une dynamique de vitalité et de circulation. C'est un concept traditionnel, pas une substance ou une énergie scientifiquement mesurée.
+🧭
+Les méridiens
+Cartographie traditionnelle utilisée notamment en acupuncture et en acupression. Les méridiens ne correspondent pas directement aux nerfs, vaisseaux ou organes anatomiques.
+🌱
+Les cinq mouvements
+Bois, Feu, Terre, Métal et Eau : un modèle symbolique pour décrire des relations et des cycles dans la nature et dans la tradition médicale chinoise.
+Les cinq mouvements
+Modèle traditionnel
+🌳 BoisÉlan, croissance, printemps
+🔥 FeuChaleur, expression, été
+🌾 TerreTransformation, stabilité, intersaison
+⚪ MétalStructure, intériorité, automne
+💧 EauRéserve, repos, hiver
+Ces associations appartiennent au cadre culturel de la MTC. Elles ne permettent pas de déterminer à elles seules l'état de santé d'une personne.
+Les grandes familles de pratiques
+Taiji / Tai-chi
+Mouvements lents, coordination et attention au corps. À adapter à ses capacités et à ses éventuelles limitations.
+Qigong
+Exercices traditionnels associant mouvements doux, posture et respiration. Pratiquer sans forcer ni retenir sa respiration.
+Tuina
+Massage manuel traditionnel. Demander l'avis d'un professionnel de santé en cas de blessure, douleur inexpliquée, fragilité osseuse ou grossesse.
+Acupuncture
+Pratique avec aiguilles réalisée par un praticien qualifié. Les preuves d'efficacité varient selon les indications; les règles d'hygiène et les qualifications sont essentielles.
+Diététique chinoise
+Approche traditionnelle de l'alimentation par les saisons, les textures et les modes de préparation. Elle ne remplace pas un régime médical adapté.
+Pharmacopée chinoise
+Plantes et préparations traditionnelles. Elles peuvent provoquer des effets indésirables, interactions ou contaminations : jamais d'automédication ni de dosage proposé par Lya.
+Explorer la MTC avec Lya
+Choisissez un thème : Lya pourra vous expliquer son histoire, ses concepts, les pratiques associées et les limites des connaissances scientifiques, dans votre langue.
+Yin & YangQi & méridiensCinq mouvementsLes pratiquesDiététique chinoisePlantes & sécurité
+Une tradition à découvrir, pas un substitut aux soins
+La MTC est un ensemble historique de théories et de pratiques hétérogènes. Certains exercices doux peuvent contribuer au bien-être, mais l'efficacité dépend de la pratique et de l'indication. Les concepts traditionnels ne sont pas des diagnostics validés. Ne retardez jamais une consultation, un traitement prescrit ou un recours aux urgences. Signalez toujours à votre médecin ou pharmacien les pratiques, plantes et compléments utilisés.
+Accès aux soins
+Trouver le bon interlocuteur
+Indiquez une ville ou une adresse. Votre position n'est pas transmise automatiquement.
+Quel service recherchez-vous ?
+Pharmacie
+Médecin / centre de santé
+Hôpital / urgences
+Ville ou adresseRechercher sur la carte
+La recherche s'ouvre dans OpenStreetMap. En cas d'urgence, appelez directement les secours au lieu d'attendre une recherche.
+Prototype de démonstration. Les réponses IA nécessitent un serveur et une clé API configurés. Lya n'est pas un dispositif médical. Confidentialité, validation clinique et tests linguistiques sont indispensables avant toute mise en service.
