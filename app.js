@@ -101,5 +101,163 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;$("installBtn").classList.remove("hidden");});
   $("installBtn").addEventListener("click",async()=>{if(!deferredInstall)return;deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$("installBtn").classList.add("hidden");});
 });
+// ==========================================
+// ANALYSE LOCALE — ÉTAPE 1
+// ==========================================
+
+function afficherResultat(texte) {
+  document.getElementById("resultat").innerHTML = texte;
+}
+
+function analyserDescription() {
+  const texte = document
+    .getElementById("description")
+    .value
+    .trim()
+    .toLowerCase();
+
+  if (texte.length < 3) {
+    afficherResultat(`
+      🟡 Merci d’écrire quelques mots sur ce que vous ressentez.<br>
+      Exemple : « J’ai mal au ventre depuis deux jours. »
+    `);
+    return;
+  }
+
+  if (
+    texte.includes("poitrine") ||
+    texte.includes("coeur") ||
+    texte.includes("cœur") ||
+    texte.includes("respir")
+  ) {
+    afficherResultat(`
+      🔴 Signe d’alerte possible.<br><br>
+      Une douleur à la poitrine, un essoufflement
+      ou un malaise peut nécessiter une prise en charge immédiate.<br><br>
+      Appelez le 15 ou le 112 maintenant.<br>
+      Ne restez pas seul.<br>
+      Ne conduisez pas vous-même.<br><br>
+      <strong>Phrase à montrer :</strong><br>
+      « J’ai une douleur à la poitrine. »
+    `);
+    return;
+  }
+
+  if (
+    texte.includes("fievre") ||
+    texte.includes("fièvre")
+  ) {
+    afficherResultat(`
+      🟡 Surveillance conseillée.<br><br>
+      Reposez-vous, buvez régulièrement
+      et surveillez votre température.<br><br>
+      Consultez rapidement si la fièvre est élevée, persistante,
+      ou accompagnée de malaise, confusion,
+      raideur de la nuque ou difficulté à respirer.<br><br>
+      <strong>Phrase à montrer :</strong><br>
+      « J’ai de la fièvre. »
+    `);
+    return;
+  }
+
+  if (
+    texte.includes("ventre") ||
+    texte.includes("estomac")
+  ) {
+    afficherResultat(`
+      🟡 Douleur au ventre.<br><br>
+      Évitez temporairement les aliments gras, épicés ou très froids.<br>
+      Buvez de petites quantités d’eau.<br><br>
+      Consultez rapidement si la douleur augmente,
+      si vous vomissez, avez de la fièvre,
+      du sang dans les selles ou un ventre dur.<br><br>
+      <strong>Phrase à montrer :</strong><br>
+      « J’ai mal au ventre depuis ___ . »
+    `);
+    return;
+  }
+
+  afficherResultat(`
+    🟢 Je ne peux pas évaluer votre état de santé.<br><br>
+    Reposez-vous, buvez de l’eau
+    et observez l’évolution.<br><br>
+    Consultez un professionnel si les symptômes persistent,
+    s’aggravent ou vous inquiètent.<br><br>
+    <strong>Phrase à montrer :</strong><br>
+    « Je ne me sens pas bien. J’ai besoin d’aide. »
+  `);
+}
+
+// ==========================================
+// URGENCE
+// ==========================================
+
+function appelerUrgence() {
+  const pays = document.getElementById("pays").value;
+
+  const numeros = {
+    france: "112",
+    senegal: "15",
+    maroc: "15"
+  };
+
+  window.location.href = "tel:" + numeros[pays];
+}
+
+// ==========================================
+// PHRASES À MONTRER
+// ==========================================
+
+const phrases = {
+  fr: {
+    mal: "J’ai mal.",
+    fievre: "J’ai de la fièvre.",
+    ventre: "J’ai mal au ventre.",
+    tete: "J’ai mal à la tête.",
+    respiration: "J’ai du mal à respirer.",
+    aide: "J’ai besoin d’aide."
+  },
+  en: {
+    mal: "I am in pain.",
+    fievre: "I have a fever.",
+    ventre: "I have stomach pain.",
+    tete: "I have a headache.",
+    respiration: "I have difficulty breathing.",
+    aide: "I need help."
+  },
+  ar: {
+    mal: "أنا أشعر بألم.",
+    fievre: "لدي حمى.",
+    ventre: "لدي ألم في البطن.",
+    tete: "لدي صداع.",
+    respiration: "لدي صعوبة في التنفس.",
+    aide: "أحتاج إلى مساعدة."
+  },
+  wol: {
+    mal: "Damaa bakha.",
+    fievre: "Am na yaram wu metti.",
+    ventre: "Damaa bakha ci biir.",
+    tete: "Damaa bakha ci bopp.",
+    respiration: "Man naa jël jëf.",
+    aide: "Maa ngi soxla ndimbal."
+  }
+};
+
+function afficherPhrase() {
+  const situation = document.getElementById("situation").value;
+  const langue = document.getElementById("langue").value;
+
+  document.getElementById("phrase-affichee").textContent =
+    phrases[langue][situation];
+}
+
+function copierPhrase() {
+  const texte = document
+    .getElementById("phrase-affichee")
+    .textContent;
+
+  navigator.clipboard.writeText(texte);
+}
+
 
 if("serviceWorker" in navigator && location.protocol!=="file:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
