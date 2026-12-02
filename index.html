@@ -6,71 +6,18 @@
 <title>Lya Voyage v1.2 — Santé en déplacement</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    background: #0a0a0a;
-    color: #e8e8e8;
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-  }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #0a0a0a; color: #e8e8e8; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
   .container { max-width: 680px; width: 100%; }
-  .card {
-    background: #151515;
-    border: 1px solid #2a2a2a;
-    border-radius: 16px;
-    padding: 32px;
-    margin-bottom: 16px;
-  }
-  .badge {
-    display: inline-block;
-    background: #1a1a2e;
-    color: #4a9eff;
-    font-size: 0.75rem;
-    padding: 4px 10px;
-    border-radius: 20px;
-    margin-bottom: 12px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-  }
+  .card { background: #151515; border: 1px solid #2a2a2a; border-radius: 16px; padding: 32px; margin-bottom: 16px; }
+  .badge { display: inline-block; background: #1a1a2e; color: #4a9eff; font-size: 0.75rem; padding: 4px 10px; border-radius: 20px; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 1px; }
   .badge-voyage { background: #2a1a2e; color: #c77dff; }
   h1 { font-size: 1.6rem; font-weight: 700; margin-bottom: 8px; }
   .sous-titre { color: #888; font-size: 0.95rem; margin-bottom: 24px; line-height: 1.5; }
-  textarea, select {
-    width: 100%;
-    background: #0f0f0f;
-    border: 1px solid #2a2a2a;
-    border-radius: 10px;
-    color: #e8e8e8;
-    padding: 14px;
-    font-size: 1rem;
-    font-family: inherit;
-    margin-bottom: 12px;
-  }
+  textarea, select { width: 100%; background: #0f0f0f; border: 1px solid #2a2a2a; border-radius: 10px; color: #e8e8e8; padding: 14px; font-size: 1rem; font-family: inherit; margin-bottom: 12px; }
   textarea { resize: vertical; }
   textarea:focus, select:focus { outline: none; border-color: #4a9eff; }
-  label {
-    display: block;
-    font-size: 0.85rem;
-    color: #888;
-    margin-bottom: 6px;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-  }
-  button {
-    width: 100%;
-    background: #4a9eff;
-    color: #000;
-    border: none;
-    border-radius: 10px;
-    padding: 14px;
-    font-size: 1rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: opacity 0.2s;
-  }
+  label { display: block; font-size: 0.85rem; color: #888; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+  button { width: 100%; background: #4a9eff; color: #000; border: none; border-radius: 10px; padding: 14px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: opacity 0.2s; }
   button:hover { opacity: 0.9; }
   .resultat { margin-top: 24px; }
   .niveau-rouge { border-left: 4px solid #e63946; padding-left: 20px; }
@@ -78,170 +25,59 @@
   .niveau-vert  { border-left: 4px solid #2a9d8f; padding-left: 20px; }
   .niveau-titre { font-size: 1.4rem; font-weight: 700; margin-bottom: 12px; }
   .niveau-message { font-size: 1.05rem; line-height: 1.6; margin-bottom: 16px; }
-  .niveau-action {
-    background: #0f0f0f;
-    padding: 14px;
-    border-radius: 10px;
-    margin-bottom: 16px;
-    line-height: 1.5;
-  }
+  .niveau-action { background: #0f0f0f; padding: 14px; border-radius: 10px; margin-bottom: 16px; line-height: 1.5; }
   .numeros { font-size: 1.15rem; font-weight: 700; color: #4a9eff; margin: 12px 0; }
-  .phrase-bloc {
-    background: #0f0f0f;
-    border: 1px solid #2a2a2a;
-    border-radius: 10px;
-    padding: 14px;
-    margin: 12px 0;
-  }
+  .phrase-bloc { background: #0f0f0f; border: 1px solid #2a2a2a; border-radius: 10px; padding: 14px; margin: 12px 0; }
   .phrase-langue { color: #888; font-size: 0.8rem; text-transform: uppercase; margin-bottom: 6px; }
   .phrase-texte { font-size: 1.05rem; line-height: 1.4; }
   .phrase-texte-arabe { font-size: 1.3rem; direction: rtl; text-align: right; }
   .avertissement { font-size: 0.85rem; color: #888; margin-top: 24px; line-height: 1.5; }
-  .paywall {
-    background: #1a1a2e;
-    border: 1px solid #4a9eff;
-    border-radius: 10px;
-    padding: 20px;
-    margin-top: 16px;
-    text-align: center;
-  }
+  .paywall { background: #1a1a2e; border: 1px solid #4a9eff; border-radius: 10px; padding: 20px; margin-top: 16px; text-align: center; }
   .paywall-titre { font-weight: 700; margin-bottom: 8px; }
   .paywall-desc { color: #aaa; font-size: 0.9rem; margin-bottom: 16px; }
   .cache { display: none; }
-  .btn-secondaire {
-    background: #2a2a2a;
-    color: #e8e8e8;
-    margin-top: 16px;
-  }
-  .btn-pdf {
-    background: #2a9d8f;
-    color: #000;
-    margin-top: 12px;
-  }
+  .btn-secondaire { background: #2a2a2a; color: #e8e8e8; margin-top: 16px; }
+  .btn-pdf { background: #2a9d8f; color: #000; margin-top: 12px; }
   .grille-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .mode-selecteur {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-bottom: 24px;
-  }
-  .mode-btn {
-    background: #0f0f0f;
-    border: 1px solid #2a2a2a;
-    border-radius: 10px;
-    padding: 16px;
-    cursor: pointer;
-    text-align: center;
-    color: #e8e8e8;
-    font-size: 0.95rem;
-    transition: all 0.2s;
-  }
-  .mode-btn.actif {
-    background: #1a1a2e;
-    border-color: #4a9eff;
-    color: #4a9eff;
-  }
+  .mode-selecteur { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 24px; }
+  .mode-btn { background: #0f0f0f; border: 1px solid #2a2a2a; border-radius: 10px; padding: 16px; cursor: pointer; text-align: center; color: #e8e8e8; font-size: 0.95rem; transition: all 0.2s; }
+  .mode-btn.actif { background: #1a1a2e; border-color: #4a9eff; color: #4a9eff; }
   .mode-btn:hover { border-color: #4a9eff; }
-  .btn-gratuit {
-    background: transparent;
-    color: #888;
-    border: 1px solid #2a2a2a;
-    font-size: 0.85rem;
-    padding: 10px;
-    margin-top: 12px;
-    font-weight: 400;
-  }
+  .btn-gratuit { background: transparent; color: #888; border: 1px solid #2a2a2a; font-size: 0.85rem; padding: 10px; margin-top: 12px; font-weight: 400; }
   .btn-gratuit:hover { color: #e8e8e8; border-color: #4a9eff; }
-  .acces-gratuit {
-    background: #0f1a0f;
-    border: 1px solid #2a9d8f;
-    border-radius: 10px;
-    padding: 16px;
-    margin-top: 16px;
-    text-align: center;
-  }
+  .acces-gratuit { background: #0f1a0f; border: 1px solid #2a9d8f; border-radius: 10px; padding: 16px; margin-top: 16px; text-align: center; }
   .acces-gratuit-titre { color: #2a9d8f; font-weight: 700; margin-bottom: 8px; }
 
-  /* ============================================
-     CSS D'IMPRESSION — pour le PDF
-     ============================================ */
   @media print {
-    body {
-      background: #fff;
-      color: #000;
-      display: block;
-      padding: 0;
-    }
+    body { background: #fff; color: #000; display: block; padding: 0; }
     .container { max-width: 100%; }
-    .card {
-      background: #fff;
-      border: none;
-      border-radius: 0;
-      padding: 0;
-      margin: 0;
-      box-shadow: none;
-    }
-    .badge, .mode-selecteur, .sous-titre, .avertissement,
-    button, .paywall, .acces-gratuit, .btn-gratuit,
-    #btn-nouveau, #btn-pdf, #accueil, #btn-envoyer {
-      display: none !important;
-    }
+    .card { background: #fff; border: none; border-radius: 0; padding: 0; margin: 0; box-shadow: none; }
+    .badge, .mode-selecteur, .sous-titre, .avertissement, button, .paywall, .acces-gratuit, .btn-gratuit, #btn-nouveau, #btn-pdf, #accueil, #btn-envoyer { display: none !important; }
     .resultat { margin-top: 0; }
     .niveau-rouge { border-left: 6px solid #e63946; padding-left: 20px; }
     .niveau-jaune { border-left: 6px solid #f4a261; padding-left: 20px; }
     .niveau-vert  { border-left: 6px solid #2a9d8f; padding-left: 20px; }
     .niveau-titre { color: #000; font-size: 1.6rem; }
     .niveau-message, .niveau-action { color: #000; }
-    .niveau-action {
-      background: #f5f5f5;
-      border: 1px solid #ddd;
-    }
+    .niveau-action { background: #f5f5f5; border: 1px solid #ddd; }
     .numeros { color: #000; font-weight: 700; }
-    .phrase-bloc {
-      background: #f5f5f5;
-      border: 1px solid #ddd;
-      page-break-inside: avoid;
-    }
+    .phrase-bloc { background: #f5f5f5; border: 1px solid #ddd; page-break-inside: avoid; }
     .phrase-langue { color: #666; }
     .phrase-texte { color: #000; }
     .phrase-texte-arabe { color: #000; }
     h1 { color: #000; }
-    .print-header {
-      display: block !important;
-      text-align: center;
-      margin-bottom: 24px;
-      padding-bottom: 16px;
-      border-bottom: 2px solid #000;
-    }
+    .print-header { display: block !important; text-align: center; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 2px solid #000; }
     .print-header h2 { font-size: 1.8rem; margin-bottom: 4px; }
     .print-header p { font-size: 0.9rem; color: #666; }
-    .print-footer {
-      display: block !important;
-      margin-top: 32px;
-      padding-top: 16px;
-      border-top: 1px solid #ddd;
-      font-size: 0.8rem;
-      color: #666;
-      text-align: center;
-    }
-    .avertissement-print {
-      display: block !important;
-      font-size: 0.85rem;
-      color: #666;
-      margin-top: 20px;
-      padding: 12px;
-      background: #f9f9f9;
-      border-left: 3px solid #e63946;
-    }
+    .print-footer { display: block !important; margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd; font-size: 0.8rem; color: #666; text-align: center; }
+    .avertissement-print { display: block !important; font-size: 0.85rem; color: #666; margin-top: 20px; padding: 12px; background: #f9f9f9; border-left: 3px solid #e63946; }
   }
-
   .print-header, .print-footer, .avertissement-print { display: none; }
 </style>
 </head>
 <body>
 <div class="container">
 
-  <!-- ACCUEIL -->
   <div class="card" id="accueil">
     <span class="badge badge-voyage">Lya Voyage v1.2 — Démo</span>
     <h1>Lya — Mode Voyage</h1>
@@ -294,7 +130,6 @@
     </p>
   </div>
 
-  <!-- RÉSULTAT -->
   <div class="card cache" id="resultat">
     <div class="print-header">
       <h2>Lya — Dossier d'orientation santé</h2>
@@ -312,26 +147,45 @@
 </div>
 
 <script>
-/* ========================================================
-   LYA VOYAGE v1.2 — NOYAU + PDF LOCAL
-   Tout est local. Aucune connexion. Aucune collecte.
-   ======================================================== */
+// ============================================================
+// LYA VOYAGE v1.2 — NOYAU + VOYAGE + GRATUIT + PDF
+// ============================================================
 
-/* ---------- 1. RED FLAGS ---------- */
+// ----- 30 RED FLAGS -----
 const RED_FLAGS = [
   { id: "douleur_poitrine", mots: ["douleur poitrine", "mal poitrine", "oppression", "poitrine serrée", "irradie bras", "bras gauche"], message: "Douleur thoracique possiblement grave. Appelez immédiatement les urgences." },
-  { id: "difficulte_respirer", mots: ["difficile respirer", "difficulté respirer", "essoufflement", "étouffe", "respire mal"], message: "Difficulté à respirer. Appelez les urgences." },
-  { id: "perte_connaissance", mots: ["évanoui", "perdu connaissance", "inconscient", "syncope"], message: "Perte de connaissance. Urgence immédiate." },
-  { id: "saignement", mots: ["saigne beaucoup", "hémorragie", "sang abondant", "saignement important"], message: "Saignement important. Urgence immédiate." },
+  { id: "palpitations_malaise", mots: ["cœur qui bat vite", "palpitations", "cœur qui s'emballe", "malaise cardiaque"], message: "Palpitations avec malaise. Consultez en urgence." },
+  { id: "oedeme_poumon", mots: ["ne peut pas s'allonger", "étouffe allongé", "crache mousse", "lèvres bleues"], message: "Signes d'œdème aigu du poumon. Appelez les urgences immédiatement." },
   { id: "avc", mots: ["visage paralysé", "bras faible", "parole trouble", "bouche tordue", "paralysie"], message: "Signes possibles d'AVC. Appelez les urgences immédiatement." },
+  { id: "perte_connaissance", mots: ["évanoui", "perdu connaissance", "inconscient", "syncope"], message: "Perte de connaissance. Urgence immédiate." },
   { id: "confusion", mots: ["confus", "désorienté", "ne sais plus où", "délire"], message: "Confusion. Urgence médicale." },
-  { id: "fievre_haute", mots: ["fièvre 40", "fièvre 41", "39.5", "40°", "41°"], message: "Fièvre très élevée. Consultez en urgence." },
-  { id: "deshydratation", mots: ["ne bois plus", "ne urine plus", "déshydraté", "bouche très sèche"], message: "Déshydratation sévère. Urgence." },
+  { id: "convulsions", mots: ["convulsions", "crise d'épilepsie", "tremble tout", "spasmes"], message: "Convulsions. Appelez les urgences immédiatement." },
+  { id: "mal_tete_brutal", mots: ["mal tête brutal", "pire mal tête", "coup de tonnerre", "mal tête intense soudain"], message: "Mal de tête brutal et intense. Consultez en urgence." },
+  { id: "difficulte_respirer", mots: ["difficile respirer", "difficulté respirer", "essoufflement", "étouffe", "respire mal"], message: "Difficulté à respirer. Appelez les urgences." },
+  { id: "detresse_respiratoire", mots: ["ne peut plus respirer", "respire très mal", "lèvres bleues", "suffoque"], message: "Détresse respiratoire. Appelez les urgences immédiatement." },
+  { id: "asthme_grave", mots: ["crise asthme", "asthme grave", "inhalateur ne marche pas"], message: "Crise d'asthme grave. Appelez les urgences." },
+  { id: "toux_sang", mots: ["crache sang", "toux sang", "sang dans crachat"], message: "Toux avec sang. Consultez en urgence." },
   { id: "douleur_abdo_intense", mots: ["ventre très dur", "douleur ventre intense", "abdomen dur"], message: "Douleur abdominale intense. Consultez en urgence." },
-  { id: "grossesse_saignement", mots: ["enceinte saigne", "grossesse saignement", "perte sang grossesse"], message: "Saignement pendant la grossesse. Urgence." }
+  { id: "vomissement_sang", mots: ["vomit sang", "vomissement sang", "sang dans vomi"], message: "Vomissements de sang. Urgence immédiate." },
+  { id: "saignement_digestif", mots: ["selles noires", "sang dans selles", "diarrhée sang"], message: "Saignement digestif possible. Consultez en urgence." },
+  { id: "fievre_haute", mots: ["fièvre 40", "fièvre 41", "39.5", "40°", "41°"], message: "Fièvre très élevée. Consultez en urgence." },
+  { id: "fievre_nuque_raide", mots: ["fièvre nuque raide", "nuque raide", "méningite"], message: "Fièvre avec raideur de la nuque. Urgence immédiate." },
+  { id: "fievre_eruption", mots: ["fièvre boutons", "fièvre éruption", "rougeur fièvre"], message: "Fièvre avec éruption cutanée. Consultez en urgence." },
+  { id: "deshydratation", mots: ["ne bois plus", "ne urine plus", "déshydraté", "bouche très sèche"], message: "Déshydratation sévère. Urgence." },
+  { id: "saignement", mots: ["saigne beaucoup", "hémorragie", "sang abondant", "saignement important"], message: "Saignement important. Urgence immédiate." },
+  { id: "plaie_profonde", mots: ["plaie profonde", "plaie béante", "coupure profonde"], message: "Plaie profonde. Consultez en urgence." },
+  { id: "brulure_grave", mots: ["brûlure grave", "brûlure étendue", "brûlure visage", "brûlure main"], message: "Brûlure grave. Consultez en urgence." },
+  { id: "grossesse_saignement", mots: ["enceinte saigne", "grossesse saignement", "perte sang grossesse"], message: "Saignement pendant la grossesse. Urgence." },
+  { id: "grossesse_douleur", mots: ["enceinte mal ventre", "grossesse douleur ventre"], message: "Douleur abdominale pendant la grossesse. Consultez en urgence." },
+  { id: "perte_liquide_amniotique", mots: ["perte eaux", "liquide amniotique", "eau rompue"], message: "Perte de liquide amniotique. Consultez en urgence." },
+  { id: "bebe_ne_reactit_pas", mots: ["bébé mou", "bébé ne réagit pas", "bébé inconscient"], message: "Bébé ne réagit pas. Appelez les urgences immédiatement." },
+  { id: "fievre_nourrisson", mots: ["bébé fièvre", "nourrisson fièvre", "fièvre bébé 38"], message: "Fièvre chez un nourrisson. Consultez en urgence." },
+  { id: "deshydratation_nourrisson", mots: ["bébé ne boit plus", "bébé ne mouille plus", "bébé déshydraté"], message: "Déshydratation du nourrisson. Urgence." },
+  { id: "idees_suicidaires", mots: ["veux mourir", "suicide", "me tuer", "plus envie de vivre"], message: "Détresse psychologique grave. Appelez le 3114 ou les urgences." },
+  { id: "intoxication", mots: ["trop pris médicament", "overdose", "intoxication"], message: "Intoxication médicamenteuse. Appelez les urgences immédiatement." }
 ];
 
-/* ---------- 2. YELLOW FLAGS ---------- */
+// ----- 6 YELLOW FLAGS -----
 const YELLOW_FLAGS = [
   { id: "fievre_moderee", mots: ["fièvre", "fievre", "38", "38.5", "39"], message: "Fièvre modérée. Surveillez, consultez si elle persiste plus de 3 jours ou dépasse 39°C." },
   { id: "mal_gorge", mots: ["mal gorge", "gorge", "angine", "avaler"], message: "Douleur de gorge. Repos, hydratation. Consultez si fièvre > 39°C ou difficulté à avaler." },
@@ -341,7 +195,7 @@ const YELLOW_FLAGS = [
   { id: "mal_tete", mots: ["mal tête", "migraine", "céphalée"], message: "Mal de tête. Repos, hydratation. Consultez si brutal ou avec fièvre." }
 ];
 
-/* ---------- 3. NUMÉROS ---------- */
+// ----- NUMÉROS -----
 const NUMEROS = {
   FR: { samu: "15", pompiers: "18", europe: "112" },
   SN: { samu: "1515", pompiers: "18" },
@@ -349,108 +203,39 @@ const NUMEROS = {
   default: { europe: "112", international: "112" }
 };
 
-/* ---------- 4. PHRASES ---------- */
+// ----- PHRASES -----
 const PHRASES = {
-  douleur_poitrine: {
-    fr: "J'ai une douleur forte dans la poitrine. Appelez les urgences.",
-    en: "I have severe chest pain. Call emergency services.",
-    ar: "لدي ألم شديد في الصدر. اتصلوا بالطوارئ.",
-    wol: "Sama xol bi dafa metti lool. Waxal ndank."
-  },
-  difficulte_respirer: {
-    fr: "J'ai du mal à respirer. Appelez les urgences.",
-    en: "I have difficulty breathing. Call emergency services.",
-    ar: "أجد صعوبة في التنفس. اتصلوا بالطوارئ.",
-    wol: "Maa ngi bëgg di wommat, manuma. Waxal ndank."
-  },
-  mal_gorge: {
-    fr: "J'ai mal à la gorge et de la fièvre. Que me conseillez-vous ?",
-    en: "I have a sore throat and fever. What do you recommend?",
-    ar: "لدي ألم في الحلق وحمى. ماذا تنصحونني؟",
-    wol: "Sama gàddaay dafa metti, te mbaam xam naa. Lan nga ma digal ?"
-  },
-  fievre_moderee: {
-    fr: "J'ai de la fièvre depuis deux jours. Que puis-je faire ?",
-    en: "I have had a fever for two days. What can I do?",
-    ar: "لدي حمى منذ يومين. ماذا يمكنني أن أفعل؟",
-    wol: "Mbaam xam naa ñaari fan. Lan ma man naa def ?"
-  },
-  fatigue: {
-    fr: "Je me sens très fatigué depuis une semaine. Que me conseillez-vous ?",
-    en: "I have been feeling very tired for a week. What do you recommend?",
-    ar: "أشعر بتعب شديد منذ أسبوع. ماذا تنصحونني؟",
-    wol: "Sama yaram dafa sonn lool ñaari ayu-bés. Lan nga ma digal ?"
-  }
+  douleur_poitrine: { fr: "J'ai une douleur forte dans la poitrine. Appelez les urgences.", en: "I have severe chest pain. Call emergency services.", ar: "لدي ألم شديد في الصدر. اتصلوا بالطوارئ.", wol: "Sama xol bi dafa metti lool. Waxal ndank." },
+  difficulte_respirer: { fr: "J'ai du mal à respirer. Appelez les urgences.", en: "I have difficulty breathing. Call emergency services.", ar: "أجد صعوبة في التنفس. اتصلوا بالطوارئ.", wol: "Maa ngi bëgg di wommat, manuma. Waxal ndank." },
+  mal_gorge: { fr: "J'ai mal à la gorge et de la fièvre. Que me conseillez-vous ?", en: "I have a sore throat and fever. What do you recommend?", ar: "لدي ألم في الحلق وحمى. ماذا تنصحونني؟", wol: "Sama gàddaay dafa metti, te mbaam xam naa. Lan nga ma digal ?" },
+  fievre_moderee: { fr: "J'ai de la fièvre depuis deux jours. Que puis-je faire ?", en: "I have had a fever for two days. What can I do?", ar: "لدي حمى منذ يومين. ماذا يمكنني أن أفعل؟", wol: "Mbaam xam naa ñaari fan. Lan ma man naa def ?" },
+  fatigue: { fr: "Je me sens très fatigué depuis une semaine. Que me conseillez-vous ?", en: "I have been feeling very tired for a week. What do you recommend?", ar: "أشعر بتعب شديد منذ أسبوع. ماذا تنصحونني؟", wol: "Sama yaram dafa sonn lool ñaari ayu-bés. Lan nga ma digal ?" }
 };
 
-/* ---------- 5. TRIAGE ---------- */
-function normaliser(texte) {
-  return texte.toLowerCase()
-    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^a-z0-9\s]/g, ' ');
-}
+// ----- TRIAGE -----
+function normaliser(t) { return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9\s]/g, ' '); }
 
-function detecterNiveau(texteUtilisateur) {
-  const t = normaliser(texteUtilisateur);
-  for (const flag of RED_FLAGS) {
-    for (const mot of flag.mots) {
-      if (t.includes(normaliser(mot))) return { niveau: 'rouge', flag };
-    }
-  }
-  for (const flag of YELLOW_FLAGS) {
-    for (const mot of flag.mots) {
-      if (t.includes(normaliser(mot))) return { niveau: 'jaune', flag };
-    }
-  }
+function detecterNiveau(texte) {
+  const t = normaliser(texte);
+  for (const flag of RED_FLAGS) for (const mot of flag.mots) if (t.includes(normaliser(mot))) return { niveau: 'rouge', flag };
+  for (const flag of YELLOW_FLAGS) for (const mot of flag.mots) if (t.includes(normaliser(mot))) return { niveau: 'jaune', flag };
   return { niveau: 'vert', flag: null };
 }
 
 function construireReponse(texte, region) {
   const { niveau, flag } = detecterNiveau(texte);
   const numeros = NUMEROS[region] || NUMEROS['default'];
-
-  if (niveau === 'rouge') {
-    return {
-      niveau: 'rouge', titre: '🔴 URGENCE',
-      message: flag.message,
-      action: 'Appelez immédiatement les urgences. Ne conduisez pas. Asseyez-vous et déverrouillez votre porte.',
-      numeros, phrase: flag.id, gratuit: true
-    };
-  }
-  if (niveau === 'jaune') {
-    return {
-      niveau: 'jaune', titre: '🟡 SURVEILLANCE',
-      message: flag.message,
-      action: 'Repos, hydratation. Consultez si aggravation ou persistance.',
-      numeros, phrase: flag.id, gratuit: false
-    };
-  }
-  return {
-    niveau: 'vert', titre: "🟢 PAS D'URGENCE DÉTECTÉE",
-    message: "Aucun signe d'alerte détecté dans votre description. Prenez soin de vous : repos, hydratation, alimentation simple.",
-    action: "Si les symptômes persistent ou s'aggravent, consultez un professionnel de santé.",
-    numeros, phrase: null, gratuit: false
-  };
+  if (niveau === 'rouge') return { niveau: 'rouge', titre: '🔴 URGENCE', message: flag.message, action: 'Appelez immédiatement les urgences. Ne conduisez pas. Asseyez-vous et déverrouillez votre porte.', numeros, phrase: flag.id };
+  if (niveau === 'jaune') return { niveau: 'jaune', titre: '🟡 SURVEILLANCE', message: flag.message, action: 'Repos, hydratation. Consultez si aggravation ou persistance.', numeros, phrase: flag.id };
+  return { niveau: 'vert', titre: "🟢 PAS D'URGENCE DÉTECTÉE", message: "Aucun signe d'alerte détecté dans votre description. Prenez soin de vous : repos, hydratation, alimentation simple.", action: "Si les symptômes persistent ou s'aggravent, consultez un professionnel de santé.", numeros, phrase: null };
 }
 
-/* ---------- 6. AFFICHAGE ---------- */
+// ----- AFFICHAGE -----
 function afficherResultat(rep, accesGratuit) {
   const container = document.getElementById('resultat-contenu');
   const classes = { rouge: 'niveau-rouge', jaune: 'niveau-jaune', vert: 'niveau-vert' };
-
-  let html = `<div class="${classes[rep.niveau]}">
-    <div class="niveau-titre">${rep.titre}</div>
-    <div class="niveau-message">${rep.message}</div>
-    <div class="niveau-action">${rep.action}</div>`;
-
-  if (rep.numeros) {
-    html += `<div class="numeros">📞 `;
-    if (rep.numeros.samu) html += `SAMU : ${rep.numeros.samu} `;
-    if (rep.numeros.pompiers) html += `| Pompiers : ${rep.numeros.pompiers} `;
-    if (rep.numeros.europe) html += `| Europe : ${rep.numeros.europe}`;
-    html += `</div>`;
-  }
-
+  let html = `<div class="${classes[rep.niveau]}"><div class="niveau-titre">${rep.titre}</div><div class="niveau-message">${rep.message}</div><div class="niveau-action">${rep.action}</div>`;
+  if (rep.numeros) { html += `<div class="numeros">📞 `; if (rep.numeros.samu) html += `SAMU : ${rep.numeros.samu} `; if (rep.numeros.pompiers) html += `| Pompiers : ${rep.numeros.pompiers} `; if (rep.numeros.europe) html += `| Europe : ${rep.numeros.europe}`; html += `</div>`; }
   if (rep.phrase && PHRASES[rep.phrase]) {
     const p = PHRASES[rep.phrase];
     html += `<div class="phrase-bloc">`;
@@ -460,53 +245,27 @@ function afficherResultat(rep, accesGratuit) {
     if (p.wol) html += `<div class="phrase-langue" style="margin-top:10px">🇸🇳 Wolof</div><div class="phrase-texte">${p.wol}</div>`;
     html += `</div>`;
   }
-
   if (rep.niveau === 'rouge') {
-    html += `<p class="avertissement" style="color:#e63946; font-weight:600;">
-      Ne payez rien. Appelez les urgences maintenant.
-    </p>`;
+    html += `<p class="avertissement" style="color:#e63946; font-weight:600;">Ne payez rien. Appelez les urgences maintenant.</p>`;
   } else if (accesGratuit) {
-    html += `<div class="acces-gratuit">
-      <div class="acces-gratuit-titre">✅ Accès gratuit activé</div>
-      <div class="paywall-desc">Vous avez accès à la réponse complète. Aucune condition. Prenez soin de vous.</div>
-    </div>`;
-    html += `<div class="paywall" style="background:#0f1a0f; border-color:#2a9d8f;">
-      <div class="paywall-titre" style="color:#2a9d8f;">Réponse complète Lya</div>
-      <div class="paywall-desc">
-        Plan d'action détaillé, dossier PDF, suivi 48 h.<br>
-        <span style="color:#2a9d8f;">Accès gratuit — solidarité Lya.</span>
-      </div>
-    </div>`;
+    html += `<div class="acces-gratuit"><div class="acces-gratuit-titre">✅ Accès gratuit activé</div><div class="paywall-desc">Vous avez accès à la réponse complète. Aucune condition. Prenez soin de vous.</div></div>`;
+    html += `<div class="paywall" style="background:#0f1a0f; border-color:#2a9d8f;"><div class="paywall-titre" style="color:#2a9d8f;">Réponse complète Lya</div><div class="paywall-desc">Plan d'action détaillé, dossier PDF, suivi 48 h.<br><span style="color:#2a9d8f;">Accès gratuit — solidarité Lya.</span></div></div>`;
   } else {
-    html += `<div class="paywall">
-      <div class="paywall-titre">Réponse complète Lya — 5 $</div>
-      <div class="paywall-desc">Plan d'action détaillé, dossier PDF, suivi 48 h.</div>
-      <button disabled style="opacity:0.5">Bientôt disponible</button>
-      <button class="btn-gratuit" id="btn-gratuit">Je ne peux pas payer — accès gratuit</button>
-    </div>`;
+    html += `<div class="paywall"><div class="paywall-titre">Réponse complète Lya — 5 $</div><div class="paywall-desc">Plan d'action détaillé, dossier PDF, suivi 48 h.</div><button disabled style="opacity:0.5">Bientôt disponible</button><button class="btn-gratuit" id="btn-gratuit">Je ne peux pas payer — accès gratuit</button></div>`;
   }
-
   html += `<p class="avertissement-print">⚠️ Ce document est une orientation, pas un diagnostic médical. En cas d'aggravation, consultez un professionnel de santé ou appelez les urgences. Aucune donnée n'a été transmise — tout a été généré sur votre appareil.</p>`;
   html += `<p class="avertissement" style="display:none;"></p></div>`;
-
   container.innerHTML = html;
   document.getElementById('accueil').classList.add('cache');
   document.getElementById('resultat').classList.remove('cache');
-
   const btnGratuit = document.getElementById('btn-gratuit');
-  if (btnGratuit) {
-    btnGratuit.addEventListener('click', () => {
-      afficherResultat(rep, true);
-    });
-  }
+  if (btnGratuit) btnGratuit.addEventListener('click', () => afficherResultat(rep, true));
 }
 
-/* ---------- 7. GÉNÉRATION PDF ---------- */
-function genererPDF() {
-  window.print();
-}
+// ----- PDF -----
+function genererPDF() { window.print(); }
 
-/* ---------- 8. MODE ---------- */
+// ----- MODE -----
 let modeActif = 'triage';
 document.querySelectorAll('.mode-btn').forEach(btn => {
   btn.addEventListener('click', () => {
@@ -514,20 +273,17 @@ document.querySelectorAll('.mode-btn').forEach(btn => {
     btn.classList.add('actif');
     modeActif = btn.dataset.mode;
     const saisie = document.getElementById('saisie');
-    if (modeActif === 'phrase') {
-      saisie.placeholder = "Décrivez ce que vous voulez montrer (ex : j'ai mal au ventre, je suis allergique...)";
-    } else {
-      saisie.placeholder = "Ex : J'ai mal à la gorge et de la fièvre depuis 2 jours...";
-    }
+    saisie.placeholder = (modeActif === 'phrase')
+      ? "Décrivez ce que vous voulez montrer (ex : j'ai mal au ventre, je suis allergique...)"
+      : "Ex : J'ai mal à la gorge et de la fièvre depuis 2 jours...";
   });
 });
 
-/* ---------- 9. ÉVÉNEMENTS ---------- */
+// ----- ÉVÉNEMENTS -----
 document.getElementById('btn-envoyer').addEventListener('click', () => {
   const texte = document.getElementById('saisie').value.trim();
-  const region = document.getElementById('region').value;
   if (!texte) return;
-  afficherResultat(construireReponse(texte, region), false);
+  afficherResultat(construireReponse(texte, document.getElementById('region').value), false);
 });
 
 document.getElementById('btn-pdf').addEventListener('click', genererPDF);
@@ -540,4 +296,3 @@ document.getElementById('btn-nouveau').addEventListener('click', () => {
 </script>
 </body>
 </html>
-
