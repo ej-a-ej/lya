@@ -1,218 +1,447 @@
-<!-- ========================================== -->
-<!-- LYA — INTERFACE CORRIGÉE                    -->
-<!-- ========================================== -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lya — Le bon geste, au bon moment</title>
 
-<header class="lya-header">
-  <h1>Lya</h1>
-  <p class="lya-subtitle">Le bon geste, au bon moment</p>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0b0b0b;
+      color: #f2f2f2;
+    }
 
-  <p class="lya-intro">
-    Quand les mots manquent, Lya est là.<br>
-    Des repères simples pour demander de l’aide,
-    expliquer ce que vous ressentez
-    et trouver le bon interlocuteur.
-  </p>
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 20px;
+    }
 
-  <p class="lya-offline">
-    Fonctionne hors ligne après installation
-  </p>
-</header>
+    h1 {
+      margin: 0;
+      font-size: 28px;
+    }
 
-<nav class="lya-tabs">
-  <button class="tab active" data-tab="aide">✚ Besoin d’aide</button>
-  <button class="tab" data-tab="phrases">▤ Mes phrases</button>
-  <button class="tab" data-tab="ou-aller">⌖ Où aller ?</button>
-  <button class="tab" data-tab="bien-etre">☘ Bien-être</button>
-</nav>
+    .subtitle {
+      color: #9a9a9a;
+      margin-top: 4px;
+    }
 
-<!-- ========================================== -->
-<!-- 01 — EXPLIQUER                              -->
-<!-- ========================================== -->
+    .intro {
+      margin-top: 16px;
+      line-height: 1.4;
+    }
 
-<section id="aide" class="tab-panel active">
+    .offline {
+      margin-top: 10px;
+      font-size: 13px;
+      color: #8fd18f;
+    }
 
-  <h2>01 — Expliquer</h2>
-  <h3>Que se passe-t-il ?</h3>
-  <p class="step-count">01 / 04</p>
+    .card {
+      background: #161616;
+      border: 1px solid #2a2a2a;
+      border-radius: 14px;
+      padding: 18px;
+      margin-top: 18px;
+    }
 
-  <p>
-    Décrivez ce que vous ressentez, dans votre langue.<br>
-    Lya repère certains signes d’alerte,
-    mais ne pose pas de diagnostic.
-  </p>
+    label {
+      display: block;
+      margin-top: 14px;
+      font-size: 14px;
+      color: #cfcfcf;
+    }
 
-  <label for="description">Votre description</label>
-  <textarea
-    id="description"
-    rows="4"
-    placeholder="Ex. : J’ai une douleur dans la poitrine depuis 10 minutes.">
-  </textarea>
+    textarea,
+    select,
+    input {
+      width: 100%;
+      margin-top: 6px;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #333;
+      background: #111;
+      color: #fff;
+      font-size: 15px;
+      box-sizing: border-box;
+    }
 
-  <label for="pays">Pays où je me trouve</label>
-  <select id="pays">
-    <option value="france">France</option>
-    <option value="senegal">Sénégal</option>
-    <option value="maroc">Maroc</option>
-  </select>
+    button {
+      width: 100%;
+      margin-top: 16px;
+      padding: 14px;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+    }
 
-  <label for="langue">Langue à afficher</label>
-  <select id="langue">
-    <option value="fr">Français</option>
-    <option value="en">English</option>
-    <option value="ar">العربية</option>
-    <option value="wol">Wolof</option>
-  </select>
+    .primary {
+      background: #2f7d32;
+      color: white;
+    }
 
-  <button
-    class="primary-button"
-    onclick="analyserDescription()">
-    Obtenir une orientation
-  </button>
+    .danger {
+      background: #b3261e;
+      color: white;
+    }
 
-  <div id="resultat" class="result-box"></div>
+    .result {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 10px;
+      background: #1d1d1d;
+      border: 1px solid #333;
+      line-height: 1.45;
+      white-space: pre-line;
+    }
 
-  <div class="emergency-box">
-    <p>
-      Vous pensez être en danger immédiat ?<br>
-      N’attendez pas l’analyse de Lya.
+    .hidden {
+      display: none;
+    }
+
+    .footer {
+      margin-top: 30px;
+      font-size: 12px;
+      color: #8a8a8a;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <h1>Lya</h1>
+    <p class="subtitle">Le bon geste, au bon moment</p>
+
+    <p class="intro">
+      Quand les mots manquent, Lya est là.<br>
+      Des repères simples pour demander de l’aide,
+      expliquer ce que vous ressentez
+      et trouver le bon interlocuteur.
     </p>
 
-    <button
-      class="emergency-button"
-      onclick="appelerUrgence()">
-      Appeler les urgences
-    </button>
+    <p class="offline">Fonctionne hors ligne après installation</p>
+
+    <!-- URGENCE -->
+    <div class="card">
+      <p><strong>Vous pensez être en danger immédiat ?</strong><br>
+      N’attendez pas l’analyse de Lya.</p>
+
+      <button class="danger" onclick="appelerUrgence()">
+        Appeler les urgences
+      </button>
+    </div>
+
+    <!-- ÉTAPE 1 -->
+    <div class="card">
+      <h2>01 — Expliquer</h2>
+      <p><strong>Que se passe-t-il ?</strong></p>
+
+      <p>
+        Décrivez ce que vous ressentez, dans votre langue.<br>
+        Lya repère certains signes d’alerte,
+        mais ne pose pas de diagnostic.
+      </p>
+
+      <label for="description">Votre description</label>
+      <textarea id="description"
+        placeholder="Ex. : J’ai une douleur dans la poitrine depuis 10 minutes."></textarea>
+
+      <label for="pays">Pays où je me trouve</label>
+      <select id="pays">
+        <option value="france">France</option>
+        <option value="senegal">Sénégal</option>
+        <option value="maroc">Maroc</option>
+      </select>
+
+      <label for="langue">Langue à afficher</label>
+      <select id="langue">
+        <option value="fr">Français</option>
+        <option value="en">English</option>
+        <option value="ar">العربية</option>
+        <option value="wol">Wolof</option>
+      </select>
+
+      <button class="primary" onclick="analyserDescription()">
+        Obtenir une orientation
+      </button>
+
+      <div id="resultat" class="result hidden"></div>
+    </div>
+
+    <!-- ÉTAPE 2 -->
+    <div class="card">
+      <h2>02 — Communiquer</h2>
+      <p><strong>Une phrase à montrer</strong></p>
+
+      <label for="situation">Situation</label>
+      <select id="situation" onchange="afficherPhrase()">
+        <option value="mal">J’ai mal</option>
+        <option value="fievre">J’ai de la fièvre</option>
+        <option value="ventre">J’ai mal au ventre</option>
+        <option value="tete">J’ai mal à la tête</option>
+        <option value="respiration">J’ai du mal à respirer</option>
+        <option value="aide">J’ai besoin d’aide</option>
+      </select>
+
+      <div id="phrase" class="result">
+        Sélectionnez une situation.
+      </div>
+
+      <button class="primary" onclick="copierPhrase()">
+        Copier la phrase
+      </button>
+    </div>
+
+    <!-- ÉTAPE 3 -->
+    <div class="card">
+      <h2>03 — S’orienter</h2>
+      <p><strong>Où trouver de l’aide ?</strong></p>
+
+      <p>
+        La recherche nécessite une connexion Internet.<br>
+        Lya n’envoie pas votre position automatiquement.
+      </p>
+
+      <label for="service">Quel service cherchez-vous ?</label>
+      <select id="service">
+        <option value="pharmacie">Pharmacie</option>
+        <option value="medecin">Médecin</option>
+        <option value="hopital">Hôpital</option>
+      </select>
+
+      <label for="ville">Ville ou adresse</label>
+      <input id="ville" placeholder="Ex. : Saint-Étienne">
+
+      <button class="primary" onclick="rechercherLieu()">
+        Rechercher
+      </button>
+    </div>
+
+    <!-- ÉTAPE 4 -->
+    <div class="card">
+      <h2>04 — Prendre soin de soi</h2>
+      <p><strong>Faire une pause</strong></p>
+
+      <p>
+        Une pause de respiration peut aider à retrouver son calme.<br>
+        Elle ne remplace pas une prise en charge médicale.
+      </p>
+
+      <button class="primary" onclick="demarrerRespiration()">
+        Commencer 1 minute
+      </button>
+    </div>
+
+    <div class="footer">
+      🔒 Vos informations restent sur votre appareil.<br>
+      Cette version ne crée pas de compte
+      et n’envoie pas votre description à un serveur.<br><br>
+
+      À propos de la MTC : Lya peut présenter des notions culturelles
+      de bien-être, mais ce prototype ne déduit aucun profil,
+      ne pose aucun diagnostic et ne recommande ni plantes,
+      ni médicaments, ni points d’acupuncture.<br><br>
+
+      Lya · Prototype d’orientation et de communication santé.<br>
+      Lya ne remplace pas un médecin.
+    </div>
+
   </div>
 
-</section>
+  <script>
+    // ==========================================
+    // ANALYSE LOCALE
+    // ==========================================
 
-<!-- ========================================== -->
-<!-- 02 — COMMUNIQUER                            -->
-<!-- ========================================== -->
+    function afficherResultat(texte) {
+      const zone = document.getElementById("resultat");
+      zone.innerHTML = texte;
+      zone.classList.remove("hidden");
+    }
 
-<section id="phrases" class="tab-panel">
+    function analyserDescription() {
+      const texte = document
+        .getElementById("description")
+        .value
+        .trim()
+        .toLowerCase();
 
-  <h2>02 — Communiquer</h2>
-  <h3>Une phrase à montrer</h3>
-  <p class="step-count">02 / 04</p>
+      if (texte.length < 3) {
+        afficherResultat(
+          "🟡 Merci d’écrire quelques mots sur ce que vous ressentez.\n\n" +
+          "Exemple : « J’ai mal au ventre depuis deux jours. »"
+        );
+        return;
+      }
 
-  <p>
-    Choisissez une situation.
-    Lya affiche une phrase courte dans la langue sélectionnée.
-  </p>
+      if (
+        texte.includes("poitrine") ||
+        texte.includes("coeur") ||
+        texte.includes("cœur") ||
+        texte.includes("respir")
+      ) {
+        afficherResultat(
+          "🔴 Signe d’alerte possible.\n\n" +
+          "Une douleur à la poitrine, un essoufflement ou un malaise\n" +
+          "peut nécessiter une prise en charge immédiate.\n\n" +
+          "Appelez le 15 ou le 112 maintenant.\n" +
+          "Ne restez pas seul.\n" +
+          "Ne conduisez pas vous-même.\n\n" +
+          "Phrase à montrer :\n" +
+          "« J’ai une douleur à la poitrine. »"
+        );
+        return;
+      }
 
-  <label for="situation">Situation</label>
-  <select id="situation" onchange="afficherPhrase()">
-    <option value="mal">J’ai mal</option>
-    <option value="fievre">J’ai de la fièvre</option>
-    <option value="ventre">J’ai mal au ventre</option>
-    <option value="tete">J’ai mal à la tête</option>
-    <option value="respiration">J’ai du mal à respirer</option>
-    <option value="aide">J’ai besoin d’aide</option>
-  </select>
+      if (
+        texte.includes("fievre") ||
+        texte.includes("fièvre")
+      ) {
+        afficherResultat(
+          "🟡 Surveillance conseillée.\n\n" +
+          "Reposez-vous, buvez régulièrement\n" +
+          "et surveillez votre température.\n\n" +
+          "Consultez rapidement si la fièvre est élevée, persistante,\n" +
+          "ou accompagnée de malaise, confusion,\n" +
+          "raideur de la nuque ou difficulté à respirer.\n\n" +
+          "Phrase à montrer :\n" +
+          "« J’ai de la fièvre. »"
+        );
+        return;
+      }
 
-  <div class="phrase-box">
-    <p id="phrase-affichee">Sélectionnez une situation.</p>
+      if (
+        texte.includes("ventre") ||
+        texte.includes("estomac")
+      ) {
+        afficherResultat(
+          "🟡 Douleur au ventre.\n\n" +
+          "Évitez temporairement les aliments gras, épicés ou très froids.\n" +
+          "Buvez de petites quantités d’eau.\n\n" +
+          "Consultez rapidement si la douleur augmente,\n" +
+          "si vous vomissez, avez de la fièvre,\n" +
+          "du sang dans les selles ou un ventre dur.\n\n" +
+          "Phrase à montrer :\n" +
+          "« J’ai mal au ventre depuis ___ . »"
+        );
+        return;
+      }
 
-    <button onclick="copierPhrase()">
-      Copier la phrase
-    </button>
-  </div>
+      afficherResultat(
+        "🟢 Je ne peux pas évaluer votre état de santé.\n\n" +
+        "Reposez-vous, buvez de l’eau et observez l’évolution.\n\n" +
+        "Consultez un professionnel si les symptômes persistent,\n" +
+        "s’aggravent ou vous inquiètent.\n\n" +
+        "Phrase à montrer :\n" +
+        "« Je ne me sens pas bien. J’ai besoin d’aide. »"
+      );
+    }
 
-  <p class="small-note">
-    Les traductions sont des phrases d’appoint.<br>
-    En cas d’urgence, montrez aussi cette page
-    à un professionnel ou à un proche.
-  </p>
+    // ==========================================
+    // URGENCE
+    // ==========================================
 
-</section>
+    function appelerUrgence() {
+      const pays = document.getElementById("pays").value;
 
-<!-- ========================================== -->
-<!-- 03 — S’ORIENTER                             -->
-<!-- ========================================== -->
+      const numeros = {
+        france: "112",
+        senegal: "15",
+        maroc: "15"
+      };
 
-<section id="ou-aller" class="tab-panel">
+      window.location.href = "tel:" + numeros[pays];
+    }
 
-  <h2>03 — S’orienter</h2>
-  <h3>Où trouver de l’aide ?</h3>
-  <p class="step-count">03 / 04</p>
+    // ==========================================
+    // PHRASES
+    // ==========================================
 
-  <p>
-    La recherche nécessite une connexion Internet.<br>
-    Lya n’envoie pas votre position automatiquement.
-  </p>
+    const phrases = {
+      fr: {
+        mal: "J’ai mal.",
+        fievre: "J’ai de la fièvre.",
+        ventre: "J’ai mal au ventre.",
+        tete: "J’ai mal à la tête.",
+        respiration: "J’ai du mal à respirer.",
+        aide: "J’ai besoin d’aide."
+      },
+      en: {
+        mal: "I am in pain.",
+        fievre: "I have a fever.",
+        ventre: "I have stomach pain.",
+        tete: "I have a headache.",
+        respiration: "I have difficulty breathing.",
+        aide: "I need help."
+      },
+      ar: {
+        mal: "أنا أشعر بألم.",
+        fievre: "لدي حمى.",
+        ventre: "لدي ألم في البطن.",
+        tete: "لدي صداع.",
+        respiration: "لدي صعوبة في التنفس.",
+        aide: "أحتاج إلى مساعدة."
+      },
+      wol: {
+        mal: "Damaa bakha.",
+        fievre: "Am na yaram wu metti.",
+        ventre: "Damaa bakha ci biir.",
+        tete: "Damaa bakha ci bopp.",
+        respiration: "Man naa jël jëf.",
+        aide: "Maa ngi soxla ndimbal."
+      }
+    };
 
-  <label for="service">Quel service cherchez-vous ?</label>
-  <select id="service">
-    <option value="pharmacie">Pharmacie</option>
-    <option value="medecin">Médecin</option>
-    <option value="hopital">Hôpital</option>
-  </select>
+    function afficherPhrase() {
+      const situation = document.getElementById("situation").value;
+      const langue = document.getElementById("langue").value;
 
-  <label for="ville">Ville ou adresse</label>
-  <input
-    id="ville"
-    type="text"
-    placeholder="Ex. : Saint-Étienne">
+      document.getElementById("phrase").textContent =
+        phrases[langue][situation];
+    }
 
-  <button onclick="rechercherLieu()">
-    Rechercher
-  </button>
+    function copierPhrase() {
+      const texte = document.getElementById("phrase").textContent;
+      navigator.clipboard.writeText(texte);
+    }
 
-  <p class="small-note">
-    En cas de doute sur la gravité,
-    appelez le numéro d’urgence local.
-  </p>
+    // ==========================================
+    // RECHERCHE
+    // ==========================================
 
-</section>
+    function rechercherLieu() {
+      const service = document.getElementById("service").value;
+      const ville = document.getElementById("ville").value.trim();
 
-<!-- ========================================== -->
-<!-- 04 — PRENDRE SOIN DE SOI                    -->
-<!-- ========================================== -->
+      if (!ville) {
+        alert("Indiquez une ville ou une adresse.");
+        return;
+      }
 
-<section id="bien-etre" class="tab-panel">
+      const requete = encodeURIComponent(service + " " + ville);
+      window.open(
+        "https://www.openstreetmap.org/search?query=" + requete,
+        "_blank"
+      );
+    }
 
-  <h2>04 — Prendre soin de soi</h2>
-  <h3>Faire une pause</h3>
-  <p class="step-count">04 / 04</p>
+    // ==========================================
+    // RESPIRATION
+    // ==========================================
 
-  <p>
-    Une pause de respiration peut aider à retrouver son calme.<br>
-    Elle ne remplace pas une prise en charge médicale.
-  </p>
-
-  <p>Suivez un rythme confortable,
-  sans forcer ni retenir votre souffle.</p>
-
-  <button onclick="demarrerRespiration()">
-    Commencer 1 minute
-  </button>
-
-</section>
-
-<!-- ========================================== -->
-<!-- PIED DE PAGE                                 -->
-<!-- ========================================== -->
-
-<footer class="lya-footer">
-
-  <p class="privacy">
-    🔒 Vos informations restent sur votre appareil.<br>
-    Cette version ne crée pas de compte
-    et n’envoie pas votre description à un serveur.<br>
-    Évitez toutefois de saisir des informations identifiantes.
-  </p>
-
-  <p class="mtc-note">
-    À propos de la MTC : Lya peut présenter des notions culturelles
-    de bien-être, mais ce prototype ne déduit aucun profil,
-    ne pose aucun diagnostic et ne recommande ni plantes,
-    ni médicaments, ni points d’acupuncture.
-  </p>
-
-  <p class="disclaimer">
-    Lya · Prototype d’orientation et de communication santé.<br>
-    Lya ne remplace pas un médecin.
-  </p>
-
-</footer>
+    function demarrerRespiration() {
+      alert(
+        "Prenez une inspiration lente pendant 4 secondes,\n" +
+        "puis expirez doucement pendant 6 secondes.\n\n" +
+        "Répétez calmement pendant une minute."
+      );
+    }
+  </script>
+</body>
+</html>
