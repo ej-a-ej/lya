@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr" dir="ltr">
 <head>
+<link rel="manifest" href="manifest.json">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#10251d">
@@ -96,7 +97,15 @@ button.primary,.primary{background:#216846;color:white;border:0;border-radius:12
 }
 </style>
 </head>
-
+<script>
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker
+      .register("./sw.js")
+      .catch((erreur) => {
+        console.error("Service worker non enregistré :", erreur);
+      });
+  }
+</script>
 <body>
 <main class="shell">
 
@@ -371,23 +380,31 @@ Douleur thoracique, difficulté à respirer, perte de connaissance, convulsions,
 <div id="phraseResultat"></div>
 </div>
 
-<!-- BLOC VOIX (pour lya.js section 13) -->
+<!-- BLOC VOIX -->
 <div class="card">
-<h2>🔊 Lecture à voix haute</h2>
-<label>Texte à lire</label>
-<select id="langueSourceVoix">
-<option value="fr">Français</option>
-<option value="en">English</option>
-<option value="es">Español</option>
-<option value="ar">العربية</option>
-<option value="zh">中文</option>
-<option value="tr">Türkçe</option>
-<option value="sw">Kiswahili</option>
-</select>
-<textarea id="texteAVoice" placeholder="Texte à lire…"></textarea>
-<button class="primary full" id="btnLireTexte">▶️ Lire le texte</button>
-<p id="statutVoix" class="notice"></p>
+  <h2>🔊 Lecture à voix haute</h2>
 
+  <label>Texte à lire</label>
+
+  <select id="langueSourceVoix">
+    <option value="fr">Français</option>
+    <option value="en">English</option>
+    <option value="es">Español</option>
+    <option value="ar">العربية</option>
+    <option value="zh">中文</option>
+    <option value="tr">Türkçe</option>
+    <option value="sw">Kiswahili</option>
+  </select>
+
+  <textarea id="texteAVoice" placeholder="Texte à lire…"></textarea>
+
+  <button class="primary full" id="btnLireTexte">▶️ Lire le texte</button>
+
+  <p id="statutVoix" class="notice"></p>
+</div>
+
+
+  
 <label>Langue de la traduction</label>
 <select id="langueCibleVoix">
 <option value="fr">Français</option>
