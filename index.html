@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#10251d">
+<!-- Clavier virtuel : styles -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/simple-keyboard@3/build/css/index.css">
+
+<!-- Clavier virtuel : bibliothèque et dispositions multilingues -->
+<script src="https://cdn.jsdelivr.net/npm/simple-keyboard@3/build/index.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/simple-keyboard-layouts@3/build/index.js"></script>   
 <title>Lya — Santé & bien-être</title>
 <meta name="description" content="Outil éducatif d’orientation santé. Ne remplace pas un professionnel de santé ni les urgences.">
 
@@ -99,6 +105,22 @@ body{background:white!important;color:black!important}.shell>*:not(#sante){displ
 <!-- =====================================================
      2. STRUCTURE HTML — en-tête, navigation et modules
      ===================================================== -->
+<!-- =====================================================
+     CLAVIER VIRTUEL ADAPTÉ À LA LANGUE
+     ===================================================== -->
+<div class="card" id="clavierCard">
+  <div class="split">
+    <h2>⌨️ Clavier virtuel</h2>
+    <span class="tag" id="clavierLangue">Français</span>
+  </div>
+
+  <p class="notice">
+    Le clavier suit la langue choisie en haut de la page.
+    Clique dans un champ, puis tape avec le clavier virtuel.
+  </p>
+
+  <div id="clavierVirtuel"></div>
+</div>   
 <main class="shell">
 
 <header>
