@@ -2,7 +2,119 @@
 // LYA — Orientation santé
 // Prototype éducatif : ne remplace pas un professionnel de santé
 // ============================================================
+/* =========================================================
+   CLAVIER VIRTUEL ADAPTÉ À LA LANGUE
+   ========================================================= */
 
+/* Clavier actuellement affiché. */
+let clavier = null;
+
+/* Champ dans lequel le clavier écrit. */
+let champActif = null;
+
+/* Dispositions disponibles selon la langue de Lya. */
+const DISPOSITIONS = {
+  fr: "french",
+  en: "english",
+  es: "spanish",
+  ar: "arabic",
+  zh: "chinese",
+  tr: "turkish",
+  sw: "english"
+};
+
+/* Noms affichés dans le badge du clavier. */
+const NOMS_LANGUES = {
+  fr: "Français",
+  en: "English",
+  es: "Español",
+  ar: "العربية",
+  zh: "中文",
+  tr: "Türkçe",
+  sw: "Kiswahili"
+};
+
+/* Crée ou met à jour le clavier virtuel. */
+function initialiserClavier(langue) {
+  const disposition = DISPOSITIONS[langue] || "french";
+
+  /* Crée le clavier la première fois. */
+  if (!clavier) {
+    clavier = new SimpleKeyboard.default({
+      onChange: (texte) => insererTexteClavier(texte),
+      onKeyPress: (bouton) => gererBoutonClavier(bouton),
+      layoutName: "default",
+      layout: SimpleKeyboardLayouts[disposition],
+      physicalKeyboardHighlight: true,
+      mergeDisplay: true
+    });
+  } else {
+    /* Change simplement la disposition si la langue change. */
+    clavier.setOptions({
+      layout: SimpleKeyboardLayouts[disposition]
+    });
+  }
+
+  $("clavierLangue").textContent = NOMS_LANGUES[langue] || langue;
+}
+
+/* Insère le texte du clavier dans le champ sélectionné. */
+function insererTexteClavier(texte) {
+  if (!champActif) {
+    return;
+  }
+
+  champActif.value = texte;
+  champActif.dispatchEvent(new Event("input", { bubbles: true }));
+}
+
+/* Gère les touches spéciales du clavier. */
+function gererBoutonClavier(bouton) {
+  if (bouton === "{shift}" || bouton === "{lock}") {
+    const dispositionActuelle = clavier.options.layoutName;
+
+    clavier.setOptions({
+      layoutName: dispositionActuelle === "default" ? "shift" : "default"
+    });
+  }
+
+  if (bouton === "{enter}") {
+    champActif?.dispatchEvent(new Event("change", { bubbles: true }));
+  }
+}
+
+/* Active le clavier lorsque l’utilisateur clique dans un champ texte. */
+function activerClavierSurChamp(event) {
+  const champ = event.target;
+
+  const typesAutorises = ["text", "search", "url", "tel", "password"];
+
+  if (champ.tagName !== "TEXTAREA" && !typesAutorises.includes(champ.type)) {
+    return;
+  }
+
+  /* Retire la surbrillance de l’ancien champ. */
+  document.querySelectorAll(".champ-clavier").forEach((element) => {
+    element.classList.remove("champ-clavier");
+  });
+
+  champActif = champ;
+  champ.classList.add("champ-clavier");
+
+  /* Le clavier commence avec le contenu déjà présent. */
+  clavier.setInput(champ.value);
+}
+
+/* Détecte la langue préférée du navigateur au démarrage. */
+function detecterLangueNavigateur() {
+  const langueNavigateur = (navigator.language || "fr").slice(0, 2).toLowerCase();
+
+  const languesDisponibles = ["fr", "en", "es", "ar", "zh", "tr", "sw"];
+
+  return languesDisponibles.includes(langueNavigateur)
+    ? langueNavigateur
+    : "fr";
+}
 // ---------- Numéros d'urgence ----------
 const NUMEROS = {
   FR: { urgence: "15 ou 112", pompiers: "18", police: "17" },
@@ -13,6 +125,29 @@ const NUMEROS = {
   CM: { urgence: "112", pompiers: "17", police: "17" },
   international: { urgence: "112" }
 };
+document.addEventListener("DOMContentLoaded", () => {
+  /* Détecte la langue du navigateur, puis applique la langue de Lya. */
+  const langueDetectee = detecterLangueNavigateur();
+
+  appliquerLangue(langueDetectee);
+
+  /* Crée le clavier virtuel dans la langue détectée. */
+  initialiserClavier(langueDetectee);
+
+  /* Le clavier s’active quand l’utilisateur clique dans un champ. */
+  document.addEventListener("focusin", activerClavierSurChamp);
+
+  initTheme();
+  afficherQuestionsMtc();
+  afficherNumeros();
+
+  /* ... garde ici tout le reste de tes écouteurs existants ... */
+});
+currentLang = langue;
+/* Met à jour le clavier virtuel selon la langue choisie. */
+if (typeof initialiserClavier === "function") {
+  initialiserClavier(langue);
+}
 
 // ---------- Phrases multilingues ----------
 const PHRASES = {
