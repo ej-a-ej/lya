@@ -1,29 +1,11 @@
-// ============================================================
-// LYA — Orientation santé
-// Prototype éducatif : ne remplace pas un professionnel de santé
-// ============================================================
-/* =========================================================
-   CLAVIER VIRTUEL ADAPTÉ À LA LANGUE
-   ========================================================= */
 
-/* Clavier actuellement affiché. */
+// ============================================================
+// LYA — CLAVIER VIRTUEL MULTILINGUE
+// ============================================================
+
 let clavier = null;
-
-/* Champ dans lequel le clavier écrit. */
 let champActif = null;
 
-/* Dispositions disponibles selon la langue de Lya. */
-const DISPOSITIONS = {
-  fr: "french",
-  en: "english",
-  es: "spanish",
-  ar: "arabic",
-  zh: "chinese",
-  tr: "turkish",
-  sw: "english"
-};
-
-/* Noms affichés dans le badge du clavier. */
 const NOMS_LANGUES = {
   fr: "Français",
   en: "English",
@@ -34,87 +16,166 @@ const NOMS_LANGUES = {
   sw: "Kiswahili"
 };
 
-/* Crée ou met à jour le clavier virtuel. */
-function initialiserClavier(langue) {
-  const disposition = DISPOSITIONS[langue] || "french";
+// Dispositions de secours si la bibliothèque des layouts
+// n'est pas chargée.
+const DISPOSITIONS_SECOURS = {
+  fr: ["a z e r t y u i o p", "q s d f g h j k l m", "{shift} w x c v b n , . {bksp}", "{space} {enter}"],
+  en: ["q w e r t y u i o p", "a s d f g h j k l", "{shift} z x c v b n m {bksp}", "{space} {enter}"],
+  es: ["q w e r t y u i o p", "a s d f g h j k l ñ", "{shift} z x c v b n m {bksp}", "{space} {enter}"],
+  ar: ["ض ص ث ق ف غ ع ه خ ح ج", "ش س ي ب ل ا ت ن م ك", "{shift} ئ ء ؤ ر لا ى ة و {bksp}", "{space} {enter}"],
+  zh: ["q w e r t y u i o p", "a s d f g h j k l", "{shift} z x c v b n m {bksp}", "{space} {enter}"],
+  tr: ["q w e r t y u ı o p ğ ü", "a s d f g h j k l ş i", "{shift} z x c v b n m ö ç {bksp}", "{space} {enter}"],
+  sw: ["q w e r t y u i o p", "a s d f g h j k l", "{shift} z x c v b n m {bksp}", "{space} {enter}"]
+};
 
-  /* Crée le clavier la première fois. */
-  if (!clavier) {
-    clavier = new SimpleKeyboard.default({
-      onChange: (texte) => insererTexteClavier(texte),
-      onKeyPress: (bouton) => gererBoutonClavier(bouton),
-      layoutName: "default",
-      layout: SimpleKeyboardLayouts[disposition],
-      physicalKeyboardHighlight: true,
-      mergeDisplay: true
-    });
-  } else {
-    /* Change simplement la disposition si la langue change. */
-    clavier.setOptions({
-      layout: SimpleKeyboardLayouts[disposition]
-    });
-  }
-
-  $("clavierLangue").textContent = NOMS_LANGUES[langue] || langue;
+function obtenirElement(id) {
+  return document.getElementById(id);
 }
 
-/* Insère le texte du clavier dans le champ sélectionné. */
-function insererTexteClavier(texte) {
-  if (!champActif) {
+function obtenirLangueActuelle() {
+  return obtenirElement("langue")?.value ||
+         detecterLangueNavigateur();
+}
+
+function obtenirDisposition(langue) {
+  const layouts = window.SimpleKeyboardLayouts;
+  const noms = {
+    fr: "french",
+    en: "english",
+    es: "spanish",
+    ar: "arabic",
+    zh: "chinese",
+    tr: "turkish",
+    sw: "english"
+  };
+
+  if (layouts && layouts[noms[langue]]) {
+    return layouts[noms[langue]];
+  }
+
+  return {
+    default: DISPOSITIONS_SECOURS[langue] ||
+            DISPOSITIONS_SECOURS.fr
+  };
+}
+
+function initialiserClavier(langue = "fr") {
+  const constructeur =
+    window.SimpleKeyboard?.default ||
+    window.SimpleKeyboard;
+
+  const conteneur = document.querySelector(".simple-keyboard");
+
+  if (!conteneur) {
+    console.error("LYA : conteneur .simple-keyboard introuvable.");
     return;
   }
 
-  champActif.value = texte;
-  champActif.dispatchEvent(new Event("input", { bubbles: true }));
+  if (!constructeur) {
+    console.error("LYA : bibliothèque SimpleKeyboard non chargée.");
+    return;
+  }
+
+  const options = {
+    onChange: insererTexteClavier,
+    onKeyPress: gererBoutonClavier,
+    layoutName: "default",
+    layout: obtenirDisposition(langue),
+    display: {
+      "{bksp}": "⌫",
+      "{enter}": "Entrée",
+      "{shift}": "Maj",
+      "{space}": "Espace"
+    },
+    physicalKeyboardHighlight: true,
+    mergeDisplay: true
+  };
+
+  if (!clavier) {
+    clavier = new constructeur(options);
+  } else {
+    clavier.setOptions(options);
+  }
+
+  const badge = obtenirElement("clavierLangue");
+  if (badge) {
+    badge.textContent = NOMS_LANGUES[langue] || langue;
+  }
 }
 
-/* Gère les touches spéciales du clavier. */
+function insererTexteClavier(texte) {
+  if (!champActif) return;
+
+  champActif.value = texte;
+
+  champActif.dispatchEvent(
+    new Event("input", { bubbles: true })
+  );
+}
+
 function gererBoutonClavier(bouton) {
+  if (!clavier) return;
+
   if (bouton === "{shift}" || bouton === "{lock}") {
-    const dispositionActuelle = clavier.options.layoutName;
+    const actuel = clavier.options.layoutName;
 
     clavier.setOptions({
-      layoutName: dispositionActuelle === "default" ? "shift" : "default"
+      layoutName: actuel === "default" ? "shift" : "default"
     });
   }
 
-  if (bouton === "{enter}") {
-    champActif?.dispatchEvent(new Event("change", { bubbles: true }));
+  if (bouton === "{enter}" && champActif) {
+    champActif.dispatchEvent(
+      new Event("change", { bubbles: true })
+    );
   }
 }
 
-/* Active le clavier lorsque l’utilisateur clique dans un champ texte. */
 function activerClavierSurChamp(event) {
   const champ = event.target;
 
-  const typesAutorises = ["text", "search", "url", "tel", "password"];
-
-  if (champ.tagName !== "TEXTAREA" && !typesAutorises.includes(champ.type)) {
+  if (!(champ instanceof HTMLInputElement ||
+        champ instanceof HTMLTextAreaElement)) {
     return;
   }
 
-  /* Retire la surbrillance de l’ancien champ. */
-  document.querySelectorAll(".champ-clavier").forEach((element) => {
+  if (champ instanceof HTMLInputElement) {
+    const typesAutorises = [
+      "text", "search", "url", "tel", "password"
+    ];
+
+    if (!typesAutorises.includes(champ.type)) return;
+  }
+
+  if (!clavier) {
+    initialiserClavier(obtenirLangueActuelle());
+  }
+
+  if (!clavier) return;
+
+  document.querySelectorAll(".champ-clavier").forEach(element => {
     element.classList.remove("champ-clavier");
   });
 
   champActif = champ;
   champ.classList.add("champ-clavier");
 
-  /* Le clavier commence avec le contenu déjà présent. */
-  clavier.setInput(champ.value);
+  clavier.setInput(champ.value || "");
 }
 
-/* Détecte la langue préférée du navigateur au démarrage. */
 function detecterLangueNavigateur() {
-  const langueNavigateur = (navigator.language || "fr").slice(0, 2).toLowerCase();
+  const langue = (navigator.language || "fr")
+    .slice(0, 2)
+    .toLowerCase();
 
-  const languesDisponibles = ["fr", "en", "es", "ar", "zh", "tr", "sw"];
-
-  return languesDisponibles.includes(langueNavigateur)
-    ? langueNavigateur
-    : "fr";
+  return NOMS_LANGUES[langue] ? langue : "fr";
 }
+
+// À appeler après chaque changement de langue dans LYA.
+function synchroniserClavierAvecLangue(langue) {
+  initialiserClavier(langue);
+}
+
 // ---------- Numéros d'urgence ----------
 const NUMEROS = {
   FR: { urgence: "15 ou 112", pompiers: "18", police: "17" },
