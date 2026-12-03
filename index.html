@@ -8,6 +8,9 @@
 <meta name="description" content="Outil éducatif d’orientation santé. Ne remplace pas un professionnel de santé ni les urgences.">
 
 <style>
+/* =========================================================
+   1. STYLES — variables, composants, responsive et impression
+   ========================================================= */
 :root{
   --bg:#f4f7f4;--ink:#17251e;--muted:#66766d;--green:#246b49;--green2:#e7f2eb;--line:#dce6df;--white:#fff;--red:#a93232;--shadow:0 12px 35px #173a2410;
   --card-bg:#fff;--input-bg:#fff;--tile-bg:#fff;--bubble-user:#e4f1e8;--bubble-bot:#f0f4f1;--hero-bg:linear-gradient(130deg,#e7f2eb,#f8fbf8);--hero-border:#d6e8dc;--result-bg:#fbfdfb;--place-bg:#f7faf7;--prompt-bg:#f7faf7;--carnet-bg:#eef7f2;--danger-bg:#fff1f0;--danger-border:#f0c9c6;
@@ -93,6 +96,9 @@ body{background:white!important;color:black!important}.shell>*:not(#sante){displ
 </head>
 
 <body>
+<!-- =====================================================
+     2. STRUCTURE HTML — en-tête, navigation et modules
+     ===================================================== -->
 <main class="shell">
 
 <header>
@@ -206,15 +212,15 @@ Douleur thoracique, difficulté à respirer, perte de connaissance, convulsions,
 <label data-i18n="triageZoneLabel">Où avez-vous mal ou quel est votre symptôme principal ?</label>
 <select id="triageZone">
 <option value="" data-i18n="triageChoose">— Choisir —</option>
-<option data-i18n="zoneHead">Tête</option>
-<option data-i18n="zoneThroat">Gorge</option>
-<option data-i18n="zoneChest">Poitrine</option>
-<option data-i18n="zoneAbdomen">Ventre</option>
-<option data-i18n="zoneBack">Dos</option>
-<option data-i18n="zoneArm">Bras</option>
-<option data-i18n="zoneLeg">Jambe</option>
-<option data-i18n="zoneOther">Autre</option>
-<option data-i18n="zoneUnknown">Je ne sais pas</option>
+<option value="head" data-i18n="zoneHead">Tête</option>
+<option value="throat" data-i18n="zoneThroat">Gorge</option>
+<option value="chest" data-i18n="zoneChest">Poitrine</option>
+<option value="abdomen" data-i18n="zoneAbdomen">Ventre</option>
+<option value="back" data-i18n="zoneBack">Dos</option>
+<option value="arm" data-i18n="zoneArm">Bras</option>
+<option value="leg" data-i18n="zoneLeg">Jambe</option>
+<option value="other" data-i18n="zoneOther">Autre</option>
+<option value="unknown" data-i18n="zoneUnknown">Je ne sais pas</option>
 </select>
 
 <label data-i18n="triageDurationLabel">Depuis combien de temps ?</label>
@@ -595,7 +601,17 @@ Lya n’est pas un dispositif médical. Les contenus doivent être vérifiés et
 </main>
 
 <script>
+/* =========================================================
+   3. JAVASCRIPT — utilitaires, données, logique et démarrage
+   ========================================================= */
 const $ = id => document.getElementById(id);
+
+// Échappe les données avant leur insertion dans le document imprimable.
+function escapeHTML(value){
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+  })[char]);
+}
 
 /* ========== TRADUCTIONS ========== */
 const I18N = {
@@ -1286,11 +1302,7 @@ function applyLanguage(lang){
     }
   });
 
-  // Mettre à jour les selects de langue patient/médecin
-  ['phraseLanguePatient','phraseLangueMedecin','patientLanguage','doctorLanguage'].forEach(id=>{
-    const sel = $(id);
-    if(sel) sel.value = lang;
-  });
+  // Les langues patient/médecin restent indépendantes de la langue de l’interface.
   $('language').value = lang;
 
   // Reconstruire les questions MTC dans la langue
@@ -1369,7 +1381,7 @@ function afficherQuestionsMtc(){
     <label>${i+1}. ${texte}</label>
     <select id="mtc-${q.id}">
     <option value="">— ${t('triageChoose').replace(/—/g,'').trim() || 'Je ne sais pas'} —</option>
-    ${options.map(o=>`<option>${o}</option>`).join("")}
+    ${options.map((o,index)=>`<option value="${(q.optionsFr[index] || "").replace(/"/g,"&quot;")}">${o}</option>`).join("")}
     </select>
     </div>`;
   }).join("");
@@ -1451,7 +1463,7 @@ function analyserTriage(){
     return {niveau:"rouge",message: t('triageRedText') || "Votre description évoque un signe nécessitant une orientation médicale rapide."};
   }
 
-  if(zone === "Poitrine" || zone === "Chest" || intensite >= 8){
+  if(zone === "chest" || intensite >= 8){
     return {niveau:"orange",message: t('triageOrangeText') || "Douleur importante ou localisée à la poitrine. Consultez rapidement, surtout si cela est nouveau ou s’aggrave."};
   }
 
@@ -1515,7 +1527,11 @@ function creerPhrase(){
 
 function copierPhrase(){
   const texte = document.querySelector("#phraseResultat .result-box")?.textContent || "";
-  navigator.clipboard.writeText(texte);
+  if(navigator.clipboard?.writeText){
+    navigator.clipboard.writeText(texte).catch(()=>alert(t('copyFailed') || "Copie impossible. Sélectionnez le texte manuellement."));
+  }else{
+    alert(t('copyFailed') || "La copie automatique n’est pas disponible dans ce navigateur.");
+  }
 }
 
 /* ========== GÉOLOCALISATION ========== */
@@ -1645,17 +1661,17 @@ function creerDossier(){
   <p><strong>${t('pdfDate')||'Date'} :</strong> ${new Date().toLocaleDateString()}</p>
   <p><strong>${t('pdfPatientLang')||'Langue du patient'} :</strong> ${patient}<br><strong>${t('pdfDoctorLang')||'Langue du document'} :</strong> ${medecin}</p>
   <table>
-  <tr><th>${t('pdfMainPhrase')||'Phrase principale'}</th><td>${phrase}</td></tr>
-  <tr><th>${t('pdfPainZones')||'Zones douloureuses'}</th><td>${zones.join(", ")||(t('pdfNotFilled')||'Non renseignées')}</td></tr>
+  <tr><th>${t('pdfMainPhrase')||'Phrase principale'}</th><td>${escapeHTML(phrase)}</td></tr>
+  <tr><th>${t('pdfPainZones')||'Zones douloureuses'}</th><td>${escapeHTML(zones.join(", ")||(t('pdfNotFilled')||'Non renseignées'))}</td></tr>
   <tr><th>${t('pdfIntensity')||'Intensité'}</th><td>${$("painIntensity").value||(t('pdfNotFilled')||'Non renseignée')}/10</td></tr>
-  <tr><th>${t('pdfSinceWhen')||'Durée'}</th><td>${$("painDuration").value||(t('pdfNotFilled')||'Non renseignée')}</td></tr>
-  <tr><th>${t('pdfPainType')||'Type'}</th><td>${$("painType").value||(t('pdfNotFilled')||'Non renseigné')}</td></tr>
-  <tr><th>${t('pdfCourse')||'Évolution'}</th><td>${$("painCourse").value||(t('pdfNotFilled')||'Non renseignée')}</td></tr>
-  <tr><th>${t('pdfSymptomsTitle')||'Autres symptômes'}</th><td>${symptomes.join(", ")||(t('pdfNoneReported')||'Aucun signalé')}</td></tr>
+  <tr><th>${t('pdfSinceWhen')||'Durée'}</th><td>${escapeHTML($("painDuration").selectedOptions[0]?.textContent || t('pdfNotFilled') || 'Non renseignée')}</td></tr>
+  <tr><th>${t('pdfPainType')||'Type'}</th><td>${escapeHTML($("painType").selectedOptions[0]?.textContent || t('pdfNotFilled') || 'Non renseigné')}</td></tr>
+  <tr><th>${t('pdfCourse')||'Évolution'}</th><td>${escapeHTML($("painCourse").selectedOptions[0]?.textContent || t('pdfNotFilled') || 'Non renseignée')}</td></tr>
+  <tr><th>${t('pdfSymptomsTitle')||'Autres symptômes'}</th><td>${escapeHTML(symptomes.join(", ")||(t('pdfNoneReported')||'Aucun signalé'))}</td></tr>
   </table>
   <div class="box">
   <strong>${t('pdfWords')||'Mots du patient'} — ${patient}</strong>
-  <p>${mots||(t('pdfNotFilled')||'Non renseignés')}</p>
+  <p>${escapeHTML(mots||(t('pdfNotFilled')||'Non renseignés'))}</p>
   </div>
   <p><em>${t('pdfFooterNote')||'Informations déclarées par le patient. Ce document ne constitue pas un diagnostic médical.'}</em></p>
   <button onclick="window.print()">${t('pdfPrint')||'Imprimer / Enregistrer en PDF'}</button>
@@ -1789,8 +1805,13 @@ document.addEventListener('DOMContentLoaded', ()=>{
   $("makePrompt").addEventListener("click",creerPrompt);
 
   $("copyPrompt").addEventListener("click",()=>{
-    navigator.clipboard.writeText($("promptOutput").textContent);
-    $("copyPrompt").textContent = "✅ " + (t('pdfCopied') || "Prompt copié");
+    if(navigator.clipboard?.writeText){
+      navigator.clipboard.writeText($("promptOutput").textContent)
+        .then(()=>{$("copyPrompt").textContent = "✅ " + (t('pdfCopied') || "Prompt copié");})
+        .catch(()=>alert(t('copyFailed') || "Copie impossible. Sélectionnez le texte manuellement."));
+    }else{
+      alert(t('copyFailed') || "La copie automatique n’est pas disponible dans ce navigateur.");
+    }
   });
 
   $("themeToggle").addEventListener("click",toggleTheme);
