@@ -1,121 +1,161 @@
 <!DOCTYPE html>
 <html lang="fr" dir="ltr">
 <head>
-<link rel="manifest" href="manifest.json">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#10251d">
 <title>Lya — Santé & bien-être</title>
 <meta name="description" content="Outil éducatif d’orientation santé. Ne remplace pas un professionnel de santé ni les urgences.">
+
+<link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/simple-keyboard@3/build/css/index.css">
+
 <style>
 :root{
-  --bg:#f4f7f4;--ink:#17251e;--muted:#66766d;--green:#246b49;--green2:#e7f2eb;--line:#dce6df;--white:#fff;--red:#a93232;--shadow:0 12px 35px #173a2410;
-  --card-bg:#fff;--input-bg:#fff;--tile-bg:#fff;--bubble-user:#e4f1e8;--bubble-bot:#f0f4f1;--hero-bg:linear-gradient(130deg,#e7f2eb,#f8fbf8);--hero-border:#d6e8dc;--result-bg:#fbfdfb;--place-bg:#f7faf7;--prompt-bg:#f7faf7;--carnet-bg:#eef7f2;--danger-bg:#fff1f0;--danger-border:#f0c9c6;
+--bg:#f4f7f4;--ink:#17251e;--muted:#66766d;--green:#246b49;--green2:#e7f2eb;--line:#dce6df;--white:#fff;--red:#a93232;--shadow:0 12px 35px #173a2410;
+--card-bg:#fff;--input-bg:#fff;--tile-bg:#fff;--bubble-user:#e4f1e8;--bubble-bot:#f0f4f1;--hero-bg:linear-gradient(130deg,#e7f2eb,#f8fbf8);--hero-border:#d6e8dc;--result-bg:#fbfdfb;--place-bg:#f7faf7;--prompt-bg:#f7faf7;--carnet-bg:#eef7f2;--danger-bg:#fff1f0;--danger-border:#f0c9c6;
 }
+
 [data-theme="dark"]{
-  --bg:#0f1712;--ink:#e0e8e2;--muted:#8a9a90;--green:#4a9e6e;--green2:#1a2e22;--line:#2a3e30;--white:#1a241e;--red:#d45a5a;--shadow:0 12px 35px #00000040;
-  --card-bg:#1a241e;--input-bg:#1a241e;--tile-bg:#1a241e;--bubble-user:#1e3528;--bubble-bot:#1a241e;--hero-bg:linear-gradient(130deg,#1a2e22,#1a241e);--hero-border:#2a3e30;--result-bg:#1a241e;--place-bg:#1a241e;--prompt-bg:#1a241e;--carnet-bg:#1a2e22;--danger-bg:#2a1a1a;--danger-border:#5a2a2a;
+--bg:#0f1712;--ink:#e0e8e2;--muted:#8a9a90;--green:#4a9e6e;--green2:#1a2e22;--line:#2a3e30;--white:#1a241e;--red:#d45a5a;--shadow:0 12px 35px #00000040;
+--card-bg:#1a241e;--input-bg:#1a241e;--tile-bg:#1a241e;--bubble-user:#1e3528;--bubble-bot:#1a241e;--hero-bg:linear-gradient(130deg,#1a2e22,#1a241e);--hero-border:#2a3e30;--result-bg:#1a241e;--place-bg:#1a241e;--prompt-bg:#1a241e;--carnet-bg:#1a2e22;--danger-bg:#2a1a1a;--danger-border:#5a2a2a;
 }
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;transition:background .3s,color .3s}
-button,input,textarea,select{font:inherit;color:var(--ink)}button{cursor:pointer}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;transition:background .3s,color .3s}
+button,input,textarea,select{font:inherit;color:var(--ink)}
+button{cursor:pointer}
+
 .shell{max-width:960px;margin:auto;padding:20px 18px 100px}
 header{display:flex;align-items:center;gap:12px;padding:8px 0 22px;flex-wrap:wrap}
 .logo{width:48px;height:48px;border-radius:16px;background:#1f6545;color:white;display:grid;place-items:center;font-size:23px;font-weight:800}
-.brand{flex:1}.brand strong{display:block;font-size:21px}.brand small{color:var(--muted)}
+.brand{flex:1}
+.brand strong{display:block;font-size:21px}
+.brand small{color:var(--muted)}
+
 select.lang{max-width:170px;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--input-bg);color:var(--ink)}
 .theme-toggle{background:none;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:18px;background:var(--input-bg);color:var(--ink)}
+
 h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:0 0 10px}
-h2{font-size:21px;margin:0 0 8px}h3{font-size:16px;margin:0 0 5px}
-.muted{color:var(--muted)}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:1.1px;font-weight:750;color:var(--green)}
+h2{font-size:21px;margin:0 0 8px}
+h3{font-size:16px;margin:0 0 5px}
+.muted{color:var(--muted)}
+.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:1.1px;font-weight:750;color:var(--green)}
+
 .hero{padding:26px;border-radius:25px;background:var(--hero-bg);border:1px solid var(--hero-border);margin-bottom:18px}
 .hero p{max-width:660px;color:var(--muted);margin:0}
+
 .card{background:var(--card-bg);border:1px solid var(--line);border-radius:19px;padding:20px;box-shadow:var(--shadow);margin:14px 0}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+
 .tile{border:1px solid var(--line);border-radius:16px;padding:17px;background:var(--tile-bg);text-align:left;min-height:125px;color:var(--ink)}
 .tile:hover{border-color:var(--green);background:var(--bg)}
 .tile .ico{font-size:24px;display:block;margin-bottom:9px}
 .tile small{display:block;color:var(--muted);margin-top:5px}
+
 .tabs{display:flex;gap:7px;overflow:auto;padding:4px 0 14px;position:sticky;top:0;background:var(--bg);z-index:3}
 .tab{border:1px solid var(--line);background:var(--card-bg);color:var(--ink);border-radius:99px;padding:10px 15px;white-space:nowrap;font-size:14px}
 .tab[aria-selected=true]{background:#1f6545;color:white;border-color:#1f6545}
-.panel{display:none}.panel.active{display:block}
+
+.panel{display:none}
+.panel.active{display:block}
+
 label{display:block;font-size:13px;font-weight:700;margin:14px 0 6px}
 textarea,input,select{width:100%;border:1px solid var(--line);border-radius:12px;padding:13px;background:var(--input-bg);color:var(--ink)}
 textarea{min-height:100px;resize:vertical}
+
 button.primary,.primary{background:#216846;color:white;border:0;border-radius:12px;padding:13px 18px;font-weight:700}
 .secondary{background:var(--green2);color:var(--green);border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-weight:700}
 .full{width:100%;margin-top:12px}
+
 .danger{background:var(--danger-bg);color:var(--red);border:1px solid var(--danger-border);border-radius:14px;padding:15px;width:100%;text-align:left}
 .notice{font-size:13px;color:var(--muted);line-height:1.55}
+
 .chatlog{display:flex;flex-direction:column;gap:10px;margin:16px 0;max-height:430px;overflow:auto}
 .bubble{max-width:88%;padding:12px 14px;border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere}
 .bubble.user{align-self:flex-end;background:var(--bubble-user)}
 .bubble.bot{align-self:flex-start;background:var(--bubble-bot);border:1px solid var(--line)}
+
 .chatrow{display:flex;gap:8px;align-items:end}
 .chatrow textarea{min-height:52px;max-height:130px;flex:1}
 .chatrow button{height:50px}
+
 .emergency{border-left:4px solid var(--red)}
 .tag{display:inline-block;padding:4px 9px;border-radius:99px;background:var(--green2);color:var(--green);font-size:12px;font-weight:700}
 .split{display:flex;justify-content:space-between;gap:10px;align-items:center}
 .hidden{display:none!important}
 .footer{font-size:12px;color:var(--muted);line-height:1.6;padding:14px 4px}
+
 [dir=rtl] body{text-align:right}
 [dir=rtl] .tile{text-align:right}
 [dir=rtl] textarea,[dir=rtl] input,[dir=rtl] select{direction:rtl;text-align:right}
 [dir=rtl] .bubble.user{align-self:flex-start}
 [dir=rtl] .bubble.bot{align-self:flex-end}
 [dir=rtl] .emergency{border-left:0;border-right:4px solid var(--red)}
+
 .choice-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
 .choice{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:11px;padding:10px;background:var(--card-bg);font-size:14px}
 .choice input{width:auto;margin:0;accent-color:var(--green)}
+
 .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+
 .geo-result{margin-top:12px}
 .place{background:var(--place-bg);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px}
 .place strong{color:var(--green)}
+
 .mtc-question{margin-bottom:14px}
 .mtc-question label{font-weight:600;text-transform:none;letter-spacing:0}
 .mtc-result{background:var(--place-bg);border:1px solid var(--green);border-radius:14px;padding:16px;margin-top:14px}
 .mtc-title{color:var(--green);font-weight:800}
+
 .carnet{background:var(--carnet-bg);border:1px solid var(--line);border-radius:14px;padding:15px;margin-top:14px}
 .carnet-extrait{font-style:italic;background:var(--card-bg);border-radius:10px;padding:12px;margin:10px 0}
+
 .result-box{border:1px solid var(--line);border-radius:14px;padding:15px;margin-top:14px;background:var(--result-bg)}
 .result-rouge{border-color:var(--red);background:var(--danger-bg)}
 .result-orange{border-color:#c77b1f;background:var(--result-bg)}
 .result-vert{border-color:var(--green)}
+
 .prompt-box{background:var(--prompt-bg);border:1px solid var(--line);border-radius:12px;padding:13px;font-family:monospace;font-size:13px;white-space:pre-wrap;max-height:380px;overflow:auto}
+
 .phrase-texte{padding:10px;background:var(--result-bg);border-radius:10px;margin:10px 0;font-size:17px;font-weight:600}
+
 .bouton-appel{display:block;padding:12px 16px;margin:6px 0;background:var(--danger-bg);color:var(--red);border:1px solid var(--danger-border);border-radius:12px;font-weight:700;text-decoration:none;text-align:center}
 .bouton-appel:hover{background:var(--red);color:white}
+
 #keyboard{margin-top:12px}
-@media(max-width:650px){.shell{padding:12px 12px 90px}.hero{padding:20px}.grid{grid-template-columns:1fr}.card{padding:16px}.choice-grid,.fields{grid-template-columns:1fr}}
+.champ-clavier{outline:2px solid var(--green)}
+
+@media(max-width:650px){
+.shell{padding:12px 12px 90px}
+.hero{padding:20px}
+.grid{grid-template-columns:1fr}
+.card{padding:16px}
+.choice-grid,.fields{grid-template-columns:1fr}
+}
+
 @media print{
-  body{background:white!important;color:black!important}
-  .shell>*:not(#sante){display:none!important}
-  .tabs,.hero,.card:not(#pdfCard),#pdfActions{display:none!important}
-  #pdfCard{box-shadow:none;border:0}
+body{background:white!important;color:black!important}
+.shell>*:not(#sante){display:none!important}
+.tabs,.hero,.card:not(#pdfCard),#pdfActions{display:none!important}
+#pdfCard{box-shadow:none;border:0}
 }
 </style>
 </head>
-<script>
-  if ("serviceWorker" in navigator) {
-    navigator.serviceWorker
-      .register("./sw.js")
-      .catch((erreur) => {
-        console.error("Service worker non enregistré :", erreur);
-      });
-  }
-</script>
+
 <body>
 <main class="shell">
 
 <header>
 <div class="logo">L</div>
+
 <div class="brand">
 <strong data-i18n="brandName">Lya</strong>
 <small data-i18n="brandTagline">Santé & bien-être, dans votre langue</small>
 </div>
+
 <button class="theme-toggle" id="themeToggle" aria-label="Mode sombre">🌙</button>
+
 <select class="lang" id="language" aria-label="Langue">
 <option value="fr">Français</option>
 <option value="en">English</option>
@@ -137,8 +177,9 @@ button.primary,.primary{background:#216846;color:white;border:0;border-radius:12
 <button class="tab" data-tab="aide" aria-selected="false" data-i18n="tabHelp">📍 Trouver de l’aide</button>
 </nav>
 
-<!-- ============ ACCUEIL ============ -->
+<!-- ================= ACCUEIL ================= -->
 <section id="accueil" class="panel active">
+
 <div class="hero">
 <div class="eyebrow" data-i18n="homeEyebrow">Un espace pour vous</div>
 <h1 data-i18n="homeTitle">Bonjour. Comment pouvons-nous vous aider ?</h1>
@@ -150,64 +191,108 @@ button.primary,.primary{background:#216846;color:white;border:0;border-radius:12
 <h2 data-i18n="urgentTitle">Besoin d’une aide urgente ?</h2>
 <span class="tag" data-i18n="urgentTag">Priorité sécurité</span>
 </div>
+
 <p class="notice" data-i18n="urgentDesc">
 En cas de douleur thoracique, difficulté à respirer, perte de connaissance, convulsions, saignement abondant, confusion ou idées suicidaires, appelez immédiatement les urgences.
 </p>
+
 <button class="danger" id="urgentButton" data-i18n="urgentBtn">🚨 Voir les consignes d’urgence</button>
 
-<!-- BLOC URGENCES DÉTAILLÉ (pour lya.js section 11) -->
 <div id="urgenceDetails" class="hidden" style="margin-top:14px">
-  <label data-i18n="helpCountryLabel">Pays</label>
-  <select id="paysUrgence">
-    <option value="FR">🇫🇷 France</option>
-    <option value="BE">🇧🇪 Belgique</option>
-    <option value="CH">🇨🇭 Suisse</option>
-    <option value="CA">🇨🇦 Canada</option>
-    <option value="SN">🇸🇳 Sénégal</option>
-    <option value="MA">🇲🇦 Maroc</option>
-    <option value="ML">🇲🇱 Mali</option>
-    <option value="CI">🇨🇮 Côte d’Ivoire</option>
-    <option value="CM">🇨🇲 Cameroun</option>
-    <option value="TR">🇹🇷 Turquie</option>
-    <option value="KE">🇰🇪 Kenya</option>
-    <option value="TZ">🇹🇿 Tanzanie</option>
-    <option value="international">🌍 Autre / international</option>
-  </select>
-  <button class="secondary full" id="btnPositionUrgence">📍 Détecter ma position</button>
-  <p id="statutPositionUrgence" class="notice"></p>
-  <div id="numerosUrgenceRapides" class="notice"></div>
-  <div id="boutonsAppelUrgence"></div>
+<label data-i18n="helpCountryLabel">Pays</label>
+
+<select id="paysUrgence">
+<option value="FR">🇫🇷 France</option>
+<option value="BE">🇧🇪 Belgique</option>
+<option value="CH">🇨🇭 Suisse</option>
+<option value="CA">🇨🇦 Canada</option>
+<option value="SN">🇸🇳 Sénégal</option>
+<option value="MA">🇲🇦 Maroc</option>
+<option value="ML">🇲🇱 Mali</option>
+<option value="CI">🇨🇮 Côte d’Ivoire</option>
+<option value="CM">🇨🇲 Cameroun</option>
+<option value="TR">🇹🇷 Turquie</option>
+<option value="KE">🇰🇪 Kenya</option>
+<option value="TZ">🇹🇿 Tanzanie</option>
+<option value="international">🌍 Autre / international</option>
+</select>
+
+<button class="secondary full" id="btnPositionUrgence">📍 Détecter ma position</button>
+<p id="statutPositionUrgence" class="notice"></p>
+
+<div id="numerosUrgenceRapides" class="notice"></div>
+<div id="boutonsAppelUrgence"></div>
 </div>
 </div>
 
 <h2 data-i18n="whatDoTitle">Que souhaitez-vous faire ?</h2>
+
 <div class="grid">
-<button class="tile" data-go="triage"><span class="ico">🚨</span><strong data-i18n="tileTriage">Triage</strong><small data-i18n="tileTriageSub">Est-ce urgent ? Que faire maintenant ?</small></button>
-<button class="tile" data-go="phrase"><span class="ico">💬</span><strong data-i18n="tilePhrase">Phrase médecin</strong><small data-i18n="tilePhraseSub">Expliquer ma situation dans une autre langue</small></button>
-<button class="tile" data-go="mtc"><span class="ico">🌿</span><strong data-i18n="tileMtc">MTC interactive</strong><small data-i18n="tileMtcSub">22 questions facultatives</small></button>
-<button class="tile" data-go="sante"><span class="ico">📄</span><strong data-i18n="tilePdf">Dossier PDF</strong><small data-i18n="tilePdfSub">À montrer à un professionnel</small></button>
-<button class="tile" data-go="aide"><span class="ico">📍</span><strong data-i18n="tileHelp">Trouver de l’aide</strong><small data-i18n="tileHelpSub">Pharmacie, médecin ou hôpital proche</small></button>
+<button class="tile" data-go="triage">
+<span class="ico">🚨</span>
+<strong data-i18n="tileTriage">Triage</strong>
+<small data-i18n="tileTriageSub">Est-ce urgent ? Que faire maintenant ?</small>
+</button>
+
+<button class="tile" data-go="phrase">
+<span class="ico">💬</span>
+<strong data-i18n="tilePhrase">Phrase médecin</strong>
+<small data-i18n="tilePhraseSub">Expliquer ma situation dans une autre langue</small>
+</button>
+
+<button class="tile" data-go="mtc">
+<span class="ico">🌿</span>
+<strong data-i18n="tileMtc">MTC interactive</strong>
+<small data-i18n="tileMtcSub">22 questions facultatives</small>
+</button>
+
+<button class="tile" data-go="sante">
+<span class="ico">📄</span>
+<strong data-i18n="tilePdf">Dossier PDF</strong>
+<small data-i18n="tilePdfSub">À montrer à un professionnel</small>
+</button>
+
+<button class="tile" data-go="aide">
+<span class="ico">📍</span>
+<strong data-i18n="tileHelp">Trouver de l’aide</strong>
+<small data-i18n="tileHelpSub">Pharmacie, médecin ou hôpital proche</small>
+</button>
 </div>
 
-<button class="secondary full" id="btnPayerConsultation" data-i18n="payConsultation" style="margin-top:18px">💳 Consultation Lya — 4,99 USD</button>
-<button class="secondary full" id="btnInstaller" style="display:none" data-i18n="installApp">📲 Installer Lya</button>
+<button class="secondary full" id="btnPayerConsultation" data-i18n="payConsultation" style="margin-top:18px">
+💳 Consultation Lya — 4,99 USD
+</button>
+
+<button class="secondary full" id="btnInstaller" style="display:none" data-i18n="installApp">
+📲 Installer Lya
+</button>
 
 <p class="footer" data-i18n="footerHome">
 Lya informe et oriente. Elle ne pose pas de diagnostic, ne prescrit pas de traitement et ne remplace jamais les services d’urgence.
 </p>
 </section>
 
-<!-- ============ ASSISTANT ============ -->
+<!-- ================= ASSISTANT ================= -->
 <section id="assistant" class="panel">
+
 <div class="card">
 <div class="split">
-<div><div class="eyebrow" data-i18n="chatEyebrow">Votre espace de dialogue</div><h2 data-i18n="chatTitle">Parler avec Lya</h2></div>
+<div>
+<div class="eyebrow" data-i18n="chatEyebrow">Votre espace de dialogue</div>
+<h2 data-i18n="chatTitle">Parler avec Lya</h2>
+</div>
+
 <span class="tag" data-i18n="chatTag">Multilingue</span>
 </div>
-<p class="notice" data-i18n="chatNotice">Écrivez quelques mots. Lya vous aide à décrire votre situation et vous oriente vers les bons réflexes. Ce module n’utilise pas d’intelligence artificielle.</p>
+
+<p class="notice" data-i18n="chatNotice">
+Écrivez quelques mots. Lya vous aide à décrire votre situation et vous oriente vers les bons réflexes. Ce module n’utilise pas d’intelligence artificielle.
+</p>
 
 <div id="chatlog" class="chatlog">
-<div class="bubble bot" data-i18n="chatWelcome">Bonjour, je suis Lya. Que souhaitez-vous comprendre aujourd’hui ?</div>
+<div class="bubble bot" data-i18n="chatWelcome">
+Bonjour, je suis Lya. Que souhaitez-vous comprendre aujourd’hui ?
+</div>
 </div>
 
 <div class="chatrow">
@@ -217,12 +302,15 @@ Lya informe et oriente. Elle ne pose pas de diagnostic, ne prescrit pas de trait
 
 <div id="keyboard"></div>
 
-<p class="notice" data-i18n="chatPrivacy">Vos messages restent dans cette page. Évitez tout de même d’écrire des informations personnelles sensibles.</p>
+<p class="notice" data-i18n="chatPrivacy">
+Vos messages restent dans cette page. Évitez tout de même d’écrire des informations personnelles sensibles.
+</p>
 </div>
 </section>
 
-<!-- ============ TRIAGE ============ -->
+<!-- ================= TRIAGE ================= -->
 <section id="triage" class="panel">
+
 <div class="hero">
 <div class="eyebrow" data-i18n="triageEyebrow">Priorité sécurité</div>
 <h1 data-i18n="triageTitle">🚨 Triage</h1>
@@ -240,16 +328,41 @@ Douleur thoracique, difficulté à respirer, perte de connaissance, convulsions,
 <h2 data-i18n="triageSafetyTitle">Questions de sécurité</h2>
 
 <div class="choice-grid">
-<label class="choice"><input type="radio" name="t_chest" value="oui"> <span data-i18n="triageChest">Douleur ou oppression thoracique</span></label>
-<label class="choice"><input type="radio" name="t_breath" value="oui"> <span data-i18n="triageBreath">Difficulté à respirer</span></label>
-<label class="choice"><input type="radio" name="t_conscious" value="oui"> <span data-i18n="triageConscious">Perte de connaissance / confusion</span></label>
-<label class="choice"><input type="radio" name="t_seizure" value="oui"> <span data-i18n="triageSeizure">Convulsions</span></label>
-<label class="choice"><input type="radio" name="t_bleeding" value="oui"> <span data-i18n="triageBleeding">Saignement abondant</span></label>
-<label class="choice"><input type="radio" name="t_suicide" value="oui"> <span data-i18n="triageSuicide">Idées suicidaires</span></label>
+<label class="choice">
+<input type="radio" name="t_chest" value="oui">
+<span data-i18n="triageChest">Douleur ou oppression thoracique</span>
+</label>
+
+<label class="choice">
+<input type="radio" name="t_breath" value="oui">
+<span data-i18n="triageBreath">Difficulté à respirer</span>
+</label>
+
+<label class="choice">
+<input type="radio" name="t_conscious" value="oui">
+<span data-i18n="triageConscious">Perte de connaissance / confusion</span>
+</label>
+
+<label class="choice">
+<input type="radio" name="t_seizure" value="oui">
+<span data-i18n="triageSeizure">Convulsions</span>
+</label>
+
+<label class="choice">
+<input type="radio" name="t_bleeding" value="oui">
+<span data-i18n="triageBleeding">Saignement abondant</span>
+</label>
+
+<label class="choice">
+<input type="radio" name="t_suicide" value="oui">
+<span data-i18n="triageSuicide">Idées suicidaires</span>
+</label>
 </div>
 
 <h2 data-i18n="triageDescribeTitle">Décrivez la situation</h2>
+
 <label data-i18n="triageZoneLabel">Où avez-vous mal ou quel est votre symptôme principal ?</label>
+
 <select id="triageZone">
 <option value="" data-i18n="triageChoose">— Choisir —</option>
 <option value="head" data-i18n="zoneHead">Tête</option>
@@ -264,6 +377,7 @@ Douleur thoracique, difficulté à respirer, perte de connaissance, convulsions,
 </select>
 
 <label data-i18n="triageDurationLabel">Depuis combien de temps ?</label>
+
 <select id="triageDuree">
 <option value="" data-i18n="triageChoose">— Choisir —</option>
 <option value="minutes" data-i18n="durMinutes">Quelques minutes</option>
@@ -275,10 +389,20 @@ Douleur thoracique, difficulté à respirer, perte de connaissance, convulsions,
 </select>
 
 <label data-i18n="triageIntensityLabel">Intensité (0 à 10)</label>
+
 <select id="triageIntensite">
 <option value="">—</option>
-<option>0</option><option>1</option><option>2</option><option>3</option><option>4</option>
-<option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option>
+<option>0</option>
+<option>1</option>
+<option>2</option>
+<option>3</option>
+<option>4</option>
+<option>5</option>
+<option>6</option>
+<option>7</option>
+<option>8</option>
+<option>9</option>
+<option>10</option>
 </select>
 
 <label data-i18n="triageTextLabel">Décrivez avec vos mots</label>
@@ -290,8 +414,9 @@ Douleur thoracique, difficulté à respirer, perte de connaissance, convulsions,
 </div>
 </section>
 
-<!-- ============ PHRASE MÉDECIN ============ -->
+<!-- ================= PHRASE MÉDECIN ================= -->
 <section id="phrase" class="panel">
+
 <div class="hero">
 <div class="eyebrow" data-i18n="phraseEyebrow">Communication</div>
 <h1 data-i18n="phraseTitle">💬 Phrase pour le médecin</h1>
@@ -302,6 +427,7 @@ Douleur thoracique, difficulté à respirer, perte de connaissance, convulsions,
 <h2 data-i18n="phraseSituationTitle">Ma situation</h2>
 
 <label data-i18n="phraseProblemLabel">Problème principal</label>
+
 <select id="phraseSituation">
 <option value="" data-i18n="phraseChoose">— Choisir —</option>
 <option value="douleur" data-i18n="phrasePain">J’ai mal</option>
@@ -317,6 +443,7 @@ Douleur thoracique, difficulté à respirer, perte de connaissance, convulsions,
 </select>
 
 <label data-i18n="phraseZoneLabel">Où avez-vous mal ?</label>
+
 <select id="phraseZone">
 <option value="" data-i18n="phraseChoose">— Choisir —</option>
 <option value="head" data-i18n="zoneHead">Tête</option>
@@ -331,6 +458,7 @@ Douleur thoracique, difficulté à respirer, perte de connaissance, convulsions,
 </select>
 
 <label data-i18n="phraseDurationLabel">Depuis combien de temps ?</label>
+
 <select id="phraseDuree">
 <option value="" data-i18n="phraseChoose">—</option>
 <option value="minutes" data-i18n="durMinutes">Quelques minutes</option>
@@ -342,15 +470,26 @@ Douleur thoracique, difficulté à respirer, perte de connaissance, convulsions,
 </select>
 
 <label data-i18n="phraseIntensityLabel">Intensité (0 à 10)</label>
+
 <select id="phraseIntensite">
 <option value="">—</option>
-<option>0</option><option>1</option><option>2</option><option>3</option><option>4</option>
-<option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option>
+<option>0</option>
+<option>1</option>
+<option>2</option>
+<option>3</option>
+<option>4</option>
+<option>5</option>
+<option>6</option>
+<option>7</option>
+<option>8</option>
+<option>9</option>
+<option>10</option>
 </select>
 
 <div class="fields">
 <div>
 <label data-i18n="phrasePatientLang">Ma langue</label>
+
 <select id="phraseLanguePatient">
 <option value="fr">Français</option>
 <option value="en">English</option>
@@ -361,8 +500,10 @@ Douleur thoracique, difficulté à respirer, perte de connaissance, convulsions,
 <option value="sw">Kiswahili</option>
 </select>
 </div>
+
 <div>
 <label data-i18n="phraseDoctorLang">Langue du médecin</label>
+
 <select id="phraseLangueMedecin">
 <option value="fr">Français</option>
 <option value="en">English</option>
@@ -382,31 +523,11 @@ Douleur thoracique, difficulté à respirer, perte de connaissance, convulsions,
 
 <!-- BLOC VOIX -->
 <div class="card">
-  <h2>🔊 Lecture à voix haute</h2>
+<h2>🔊 Lecture à voix haute</h2>
 
-  <label>Texte à lire</label>
+<label>Texte à lire</label>
 
-  <select id="langueSourceVoix">
-    <option value="fr">Français</option>
-    <option value="en">English</option>
-    <option value="es">Español</option>
-    <option value="ar">العربية</option>
-    <option value="zh">中文</option>
-    <option value="tr">Türkçe</option>
-    <option value="sw">Kiswahili</option>
-  </select>
-
-  <textarea id="texteAVoice" placeholder="Texte à lire…"></textarea>
-
-  <button class="primary full" id="btnLireTexte">▶️ Lire le texte</button>
-
-  <p id="statutVoix" class="notice"></p>
-</div>
-
-
-  
-<label>Langue de la traduction</label>
-<select id="langueCibleVoix">
+<select id="langueSourceVoix">
 <option value="fr">Français</option>
 <option value="en">English</option>
 <option value="es">Español</option>
@@ -415,13 +536,18 @@ Douleur thoracique, difficulté à respirer, perte de connaissance, convulsions,
 <option value="tr">Türkçe</option>
 <option value="sw">Kiswahili</option>
 </select>
-<div id="texteTraduit"></div>
-<button class="secondary full" id="btnLireTraduction">▶️ Lire la traduction</button>
+
+<textarea id="texteAVoice" placeholder="Texte à lire…"></textarea>
+
+<button class="primary full" id="btnLireTexte">▶️ Lire le texte</button>
+
+<p id="statutVoix" class="notice"></p>
 </div>
 </section>
 
-<!-- ============ MTC ============ -->
+<!-- ================= MTC ================= -->
 <section id="mtc" class="panel">
+
 <div class="hero">
 <div class="eyebrow" data-i18n="mtcEyebrow">Espace MTC</div>
 <h1 data-i18n="mtcTitle">🌿 Exploration interactive de la MTC</h1>
@@ -445,36 +571,43 @@ En cas de douleur thoracique, difficulté à respirer, perte de connaissance, sa
 
 <div id="mtcResultat"></div>
 
-<!-- BLOC ANALYSE APPROFONDIE (pour lya.js section 10) -->
-<button class="secondary full" id="btnAnalyseInternationale">🌍 Analyse approfondie — plantes et acupuncture</button>
+<button class="secondary full" id="btnAnalyseInternationale">
+🌍 Analyse approfondie — plantes et acupuncture
+</button>
 
 <div id="analyseInternationaleResultat" class="hidden">
-  <label>Analyse exploratoire préparée</label>
-  <div class="prompt-box" id="analyseInternationaleTexte"></div>
-  <button class="secondary full" id="btnCopierAnalyseInternationale">📋 Copier l’analyse</button>
+<label>Analyse exploratoire préparée</label>
+<div class="prompt-box" id="analyseInternationaleTexte"></div>
+
+<button class="secondary full" id="btnCopierAnalyseInternationale">
+📋 Copier l’analyse
+</button>
 </div>
+
 <p class="notice">
-Cette analyse est documentaire et exploratoire.
-Elle ne constitue pas un diagnostic, une prescription
-ou une recommandation de traitement.
+Cette analyse est documentaire et exploratoire. Elle ne constitue pas un diagnostic, une prescription ou une recommandation de traitement.
 </p>
 </div>
 
 <div class="card">
 <h2 data-i18n="mtcConceptsTitle">Repères traditionnels</h2>
+
 <div class="grid">
 <div class="card" style="box-shadow:none">
 <h3 data-i18n="mtcYinYangTitle">☯️ Yin et Yang</h3>
 <p class="notice" data-i18n="mtcYinYangDesc">Deux notions complémentaires et changeantes : repos et activité, fraîcheur et chaleur, intériorité et expression.</p>
 </div>
+
 <div class="card" style="box-shadow:none">
 <h3 data-i18n="mtcQiTitle">🌬️ Qi</h3>
 <p class="notice" data-i18n="mtcQiDesc">Dans la pensée chinoise, le Qi décrit une dynamique de vitalité et de circulation. C’est un concept traditionnel, pas une mesure médicale moderne.</p>
 </div>
+
 <div class="card" style="box-shadow:none">
 <h3 data-i18n="mtcMeridianTitle">🧭 Méridiens</h3>
 <p class="notice" data-i18n="mtcMeridianDesc">Cartographie traditionnelle utilisée notamment en acupuncture. Les méridiens ne correspondent pas directement aux nerfs ou vaisseaux anatomiques.</p>
 </div>
+
 <div class="card" style="box-shadow:none">
 <h3 data-i18n="mtcFiveTitle">🌱 Cinq mouvements</h3>
 <p class="notice" data-i18n="mtcFiveDesc">Bois, Feu, Terre, Métal et Eau : un modèle symbolique de relations et de cycles.</p>
@@ -485,15 +618,14 @@ ou une recommandation de traitement.
 <div class="card emergency">
 <h2 data-i18n="mtcSubstituteTitle">Une tradition à découvrir, pas un substitut aux soins</h2>
 <p class="notice" data-i18n="mtcSubstituteDesc">
-Les concepts de la MTC sont culturels et descriptifs. Ils ne permettent pas de déterminer un état de santé.
-Ne retardez jamais une consultation, un traitement prescrit ou un recours aux urgences.
-Pour toute plante, complément ou pratique corporelle, parlez-en à un professionnel de santé.
+Les concepts de la MTC sont culturels et descriptifs. Ils ne permettent pas de déterminer un état de santé. Ne retardez jamais une consultation, un traitement prescrit ou un recours aux urgences. Pour toute plante, complément ou pratique corporelle, parlez-en à un professionnel de santé.
 </p>
 </div>
 </section>
 
-<!-- ============ DOSSIER PDF ============ -->
+<!-- ================= DOSSIER PDF ================= -->
 <section id="sante" class="panel">
+
 <div class="hero">
 <div class="eyebrow" data-i18n="pdfEyebrow">Information santé</div>
 <h1 data-i18n="pdfTitle">📄 Dossier de consultation</h1>
@@ -505,6 +637,7 @@ Pour toute plante, complément ou pratique corporelle, parlez-en à un professio
 <p class="notice" data-i18n="pdfDossierDesc">Tous les champs sont facultatifs. Vos informations restent dans cette page. Le dossier peut être imprimé ou enregistré en PDF.</p>
 
 <h3 data-i18n="pdfWhereTitle">1. Où avez-vous mal ?</h3>
+
 <div class="choice-grid" id="painRegions">
 <label class="choice"><input type="checkbox" value="head"> <span data-i18n="zoneHead">Tête</span></label>
 <label class="choice"><input type="checkbox" value="face"> <span data-i18n="pdfFace">Visage / mâchoire</span></label>
@@ -527,17 +660,30 @@ Pour toute plante, complément ou pratique corporelle, parlez-en à un professio
 </div>
 
 <h3 data-i18n="pdfPainTitle">2. Décrivez la douleur</h3>
+
 <div class="fields">
 <div>
 <label data-i18n="pdfIntensity">Intensité (0 à 10)</label>
+
 <select id="painIntensity">
 <option value="">—</option>
-<option>0</option><option>1</option><option>2</option><option>3</option><option>4</option>
-<option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option>
+<option>0</option>
+<option>1</option>
+<option>2</option>
+<option>3</option>
+<option>4</option>
+<option>5</option>
+<option>6</option>
+<option>7</option>
+<option>8</option>
+<option>9</option>
+<option>10</option>
 </select>
 </div>
+
 <div>
 <label data-i18n="pdfSinceWhen">Depuis quand ?</label>
+
 <select id="painDuration">
 <option value="" data-i18n="phraseChoose">—</option>
 <option value="minutes" data-i18n="durMinutes">Quelques minutes</option>
@@ -548,8 +694,10 @@ Pour toute plante, complément ou pratique corporelle, parlez-en à un professio
 <option value="months" data-i18n="durMonths">Plusieurs mois</option>
 </select>
 </div>
+
 <div>
 <label data-i18n="pdfPainType">Type de douleur</label>
+
 <select id="painType">
 <option value="" data-i18n="phraseChoose">—</option>
 <option data-i18n="pdfBurn">Brûlure</option>
@@ -561,8 +709,10 @@ Pour toute plante, complément ou pratique corporelle, parlez-en à un professio
 <option data-i18n="pdfOtherType">Autre / difficile à décrire</option>
 </select>
 </div>
+
 <div>
 <label data-i18n="pdfCourse">Évolution</label>
+
 <select id="painCourse">
 <option value="" data-i18n="phraseChoose">—</option>
 <option data-i18n="pdfPermanent">Permanente</option>
@@ -575,6 +725,7 @@ Pour toute plante, complément ou pratique corporelle, parlez-en à un professio
 </div>
 
 <h3 data-i18n="pdfSymptomsTitle">3. Autres symptômes</h3>
+
 <div class="choice-grid">
 <label class="choice"><input type="checkbox" id="symFever"> <span data-i18n="pdfFever">Fièvre</span></label>
 <label class="choice"><input type="checkbox" id="symBreath"> <span data-i18n="triageBreath">Difficulté à respirer</span></label>
@@ -590,6 +741,7 @@ Pour toute plante, complément ou pratique corporelle, parlez-en à un professio
 <div class="fields">
 <div>
 <label data-i18n="pdfPatientLang">Langue du patient</label>
+
 <select id="patientLanguage">
 <option value="fr">Français</option>
 <option value="en">English</option>
@@ -600,8 +752,10 @@ Pour toute plante, complément ou pratique corporelle, parlez-en à un professio
 <option value="sw">Kiswahili</option>
 </select>
 </div>
+
 <div>
 <label data-i18n="pdfDoctorLang">Langue du médecin / document</label>
+
 <select id="doctorLanguage">
 <option value="fr">Français</option>
 <option value="en">English</option>
@@ -615,15 +769,24 @@ Pour toute plante, complément ou pratique corporelle, parlez-en à un professio
 </div>
 
 <div id="pdfActions">
-<button class="primary full" id="makePainPdf" data-i18n="pdfBtn">📄 Créer le dossier bilingue / Imprimer en PDF</button>
-<button class="secondary full" id="makePrompt" data-i18n="pdfPromptBtn">🤖 Préparer un prompt pour une IA</button>
+<button class="primary full" id="makePainPdf" data-i18n="pdfBtn">
+📄 Créer le dossier bilingue / Imprimer en PDF
+</button>
+
+<button class="secondary full" id="makePrompt" data-i18n="pdfPromptBtn">
+🤖 Préparer un prompt pour une IA
+</button>
 </div>
 
 <div id="painPdfStatus" class="notice"></div>
+
 <div id="promptResult" class="hidden">
 <label data-i18n="pdfPromptLabel">Prompt préparé</label>
 <div class="prompt-box" id="promptOutput"></div>
-<button class="secondary full" id="copyPrompt" data-i18n="pdfCopyPrompt">📋 Copier le prompt</button>
+
+<button class="secondary full" id="copyPrompt" data-i18n="pdfCopyPrompt">
+📋 Copier le prompt
+</button>
 </div>
 </div>
 
@@ -632,8 +795,9 @@ Les informations générales ne remplacent pas une évaluation individuelle. Ne 
 </p>
 </section>
 
-<!-- ============ AIDE ============ -->
+<!-- ================= AIDE ================= -->
 <section id="aide" class="panel">
+
 <div class="hero">
 <div class="eyebrow" data-i18n="helpEyebrow">Accès aux soins</div>
 <h1 data-i18n="helpTitle">📍 Trouver le bon interlocuteur</h1>
@@ -642,6 +806,7 @@ Les informations générales ne remplacent pas une évaluation individuelle. Ne 
 
 <div class="card">
 <button class="primary full" id="btnLocate" data-i18n="helpLocate">📍 Me localiser</button>
+
 <div id="geoStatus" class="notice"></div>
 <div id="geoError" class="notice" style="color:var(--red)"></div>
 
@@ -656,19 +821,29 @@ Les informations générales ne remplacent pas une évaluation individuelle. Ne 
 
 <div class="card">
 <label data-i18n="helpSearchLabel">Recherche par ville ou adresse</label>
+
 <select id="service">
 <option value="pharmacy" data-i18n="helpPharmacyOption">Pharmacie</option>
 <option value="doctor" data-i18n="helpDoctorOption">Médecin / centre de santé</option>
 <option value="hospital" data-i18n="helpHospitalOption">Hôpital / urgences</option>
 </select>
+
 <input id="place" data-i18n-placeholder="helpPlacePlaceholder" placeholder="Ex. : Saint-Étienne">
-<button class="primary full" id="searchPlace" data-i18n="helpSearchBtn">Rechercher sur la carte</button>
-<p class="notice" data-i18n="helpSearchNotice">En cas d’urgence, appelez directement les secours au lieu d’attendre une recherche.</p>
+
+<button class="primary full" id="searchPlace" data-i18n="helpSearchBtn">
+Rechercher sur la carte
+</button>
+
+<p class="notice" data-i18n="helpSearchNotice">
+En cas d’urgence, appelez directement les secours au lieu d’attendre une recherche.
+</p>
 </div>
 
 <div class="card emergency">
 <h2 data-i18n="helpEmergencyTitle">Numéros d’urgence</h2>
+
 <label data-i18n="helpCountryLabel">Pays</label>
+
 <select id="country">
 <option value="FR">🇫🇷 France</option>
 <option value="SN">🇸🇳 Sénégal</option>
@@ -681,25 +856,37 @@ Les informations générales ne remplacent pas une évaluation individuelle. Ne 
 <option value="TZ">🇹🇿 Tanzanie</option>
 <option value="international">🌍 Autre / international</option>
 </select>
+
 <div id="emergencyNumbers" class="notice"></div>
 </div>
 </section>
 
 <footer class="footer" data-i18n="footerMain">
-Prototype local sans intelligence artificielle : les réponses sont limitées à des repères prédéfinis.
-Lya n’est pas un dispositif médical. Les contenus doivent être vérifiés et les traductions relues avant toute diffusion.
+Prototype local sans intelligence artificielle : les réponses sont limitées à des repères prédéfinis. Lya n’est pas un dispositif médical. Les contenus doivent être vérifiés et les traductions relues avant toute diffusion.
 </footer>
 
 </main>
 
-<!-- Clavier virtuel : bibliothèques -->
+<!-- Clavier virtuel -->
 <script src="https://cdn.jsdelivr.net/npm/simple-keyboard@3/build/index.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/simple-keyboard-layouts@3/build/index.js"></script>
 
 <!-- Données LYA -->
 <script src="js/data.js"></script>
+
 <!-- Logique LYA -->
 <script src="js/lya.js"></script>
+
+<!-- Service worker -->
+<script>
+if ("serviceWorker" in navigator) {
+navigator.serviceWorker
+.register("./sw.js")
+.catch((erreur) => {
+console.error("Service worker non enregistré :", erreur);
+});
+}
+</script>
 
 </body>
 </html>
