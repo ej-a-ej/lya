@@ -1441,394 +1441,980 @@ function afficherResultatMtc(){
   </div>`;
 }
 
-/* ========== TRIAGE ========== */
-function analyserTriage(){
+/* =========================================================
+   LOGIQUE DE L’APPLICATION
+   Ne modifie pas les données au-dessus :
+   I18N, PROFILS, LIBELLES, PHRASESLANG, ZONESLANG,
+   DUREESLANG, QUESTIONSMTCBASE, MTCTRAD et NUMEROS.
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   1. UTILITAIRES
+   --------------------------------------------------------- */
+
+/* Raccourci pour récupérer un élément par identifiant. */
+const $ = (id) => document.getElementById(id);
+
+/* Échappe les caractères spéciaux avant affichage dans le PDF. */
+function escapeHTML(valeur) {
+  return String(valeur ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+/* Traduit une clé selon la langue choisie. */
+function t(cle) {
+  return I18N[currentLang]?.[cle] ?? I18N.fr[cle] ?? cle;
+}
+
+/* État global : position et langue active. */
+let position = null;
+let currentLang = "fr";
+
+/* ---------------------------------------------------------
+   2. THÈME CLAIR / SOMBRE
+   --------------------------------------------------------- */
+
+/* Applique le thème enregistré ou celui du système. */
+function initTheme() {
+  const themeEnregistre = localStorage.getItem("lya-theme");
+  const themeSysteme = window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+  if (themeEnregistre === "dark" || (!themeEnregistre && themeSysteme)) {
+    document.documentElement.setAttribute("data-theme", "dark");
+    $("themeToggle").textContent = "☀️";
+  } else {
+    document.documentElement.setAttribute("data-theme", "light");
+    $("themeToggle").textContent = "🌙";
+  }
+}
+
+/* Bascule entre thème clair et sombre. */
+function toggleTheme() {
+  const html = document.documentElement;
+  const themeActuel = html.getAttribute("data-theme");
+  const nouveauTheme = themeActuel === "dark" ? "light" : "dark";
+
+  html.setAttribute("data-theme", nouveauTheme);
+  localStorage.setItem("lya-theme", nouveauTheme);
+
+  $("themeToggle").textContent = nouveauTheme === "dark" ? "☀️" : "🌙";
+}
+
+/* ---------------------------------------------------------
+   3. NAVIGATION ENTRE LES ONGLETS
+   --------------------------------------------------------- */
+
+/* Affiche uniquement l’onglet demandé. */
+function activerOnglet(nomOnglet) {
+  document.querySelectorAll(".panel").forEach((panneau) => {
+    panneau.classList.toggle("active", panneau.id === nomOnglet);
+  });
+
+  document.querySelectorAll(".tab").forEach((onglet) => {
+    const actif = onglet.dataset.tab === nomOnglet;
+
+    onglet.setAttribute("aria-selected", actif ? "true" : "false");
+  });
+}
+
+/* ---------------------------------------------------------
+   4. TRADUCTION DE L’INTERFACE
+   --------------------------------------------------------- */
+
+/* Change la langue de toute l’application. */
+function appliquerLangue(langue) {
+  currentLang = langue;
+
+  document.documentElement.lang = langue;
+  document.documentElement.dir = langue === "ar" ? "rtl" : "ltr";
+
+  /* Traduit les textes fixes. */
+  document.querySelectorAll("[data-i18n]").forEach((element) => {
+    const cle = element.dataset.i18n;
+    const traduction = I18N[langue]?.[cle];
+
+    if (traduction !== undefined) {
+      element.textContent = traduction;
+    }
+  });
+
+  /* Traduit les textes indicatifs dans les champs. */
+  document.querySelectorAll("[data-i18n-placeholder]").forEach((element) => {
+    const cle = element.dataset.i18nPlaceholder;
+    const traduction = I18N[langue]?.[cle];
+
+    if (traduction !== undefined) {
+      element.placeholder = traduction;
+    }
+  });
+
+  /* Met à jour les sélecteurs de langue. */
+  ["phraseLanguePatient", "phraseLangueMedecin", "patientLanguage", "doctorLanguage"]
+    .forEach((id) => {
+      const select = $(id);
+
+      if (select) {
+        select.value = langue;
+      }
+    });
+
+  $("language").value = langue;
+
+  /* Reconstruit les questions MTC. */
+  afficherQuestionsMtc();
+
+  /* Met à jour les résultats déjà affichés. */
+  if ($("triageResultat")?.innerHTML.trim()) {
+    afficherTriage();
+  }
+
+  if ($("phraseResultat")?.innerHTML.trim()) {
+    creerPhrase();
+  }
+
+  if ($("mtcResultat")?.innerHTML.trim()) {
+    afficherResultatMtc();
+  }
+
+  afficherNumeros();
+}
+
+/* ---------------------------------------------------------
+   5. ASSISTANT LOCAL
+   --------------------------------------------------------- */
+
+/* Ajoute un message dans la discussion. */
+function ajouterMessage(texte, auteur) {
+  const bulle = document.createElement("div");
+
+  bulle.className = "bubble " + auteur;
+  bulle.textContent = texte;
+
+  $("chatlog").appendChild(bulle);
+  $("chatlog").scrollTop = $("chatlog").scrollHeight;
+}
+
+/* Répond selon quelques mots-clés simples. */
+function envoyerMessage() {
+  const texte = $("message").value.trim();
+
+  if (!texte) {
+    return;
+  }
+
+  $("message").value = "";
+  ajouterMessage(texte, "user");
+
+  const texteMinuscule = texte.toLowerCase();
+
+  let reponse = t("chatDefaultReply");
+
+  const motsUrgence = /(poitrine|respir|touff|perte de connaissance|convulsion|saigne|suicide|chest|breath|choke|bleed|suicid|göğüs|nefes|kanam|intihar|kifua|kupumua|damu|kujiua)/i;
+
+  const motsDouleur = /(douleur|mal au ventre|j’ai mal|jai mal|pain|hurt|ağrı|maumivu)/i;
+
+  const motsFievre = /(fièvre|fievre|température|fever|ateş|homa)/i;
+
+  if (motsUrgence.test(texteMinuscule)) {
+    reponse = t("chatUrgentReply");
+  } else if (motsDouleur.test(texteMinuscule)) {
+    reponse = t("chatPainReply");
+  } else if (motsFievre.test(texteMinuscule)) {
+    reponse = t("chatFeverReply");
+  }
+
+  ajouterMessage(reponse, "bot");
+}
+
+/* ---------------------------------------------------------
+   6. TRIAGE
+   --------------------------------------------------------- */
+
+/* Analyse les cases de sécurité et le texte libre. */
+function analyserTriage() {
   const alertes = [];
-  if(document.querySelector("input[name=t_chest]:checked")) alertes.push(t('triageChest'));
-  if(document.querySelector("input[name=t_breath]:checked")) alertes.push(t('triageBreath'));
-  if(document.querySelector("input[name=t_conscious]:checked")) alertes.push(t('triageConscious'));
-  if(document.querySelector("input[name=t_seizure]:checked")) alertes.push(t('triageSeizure'));
-  if(document.querySelector("input[name=t_bleeding]:checked")) alertes.push(t('triageBleeding'));
-  if(document.querySelector("input[name=t_suicide]:checked")) alertes.push(t('triageSuicide'));
+
+  const signes = [
+    ["t_chest", "triageChest"],
+    ["t_breath", "triageBreath"],
+    ["t_conscious", "triageConscious"],
+    ["t_seizure", "triageSeizure"],
+    ["t_bleeding", "triageBleeding"],
+    ["t_suicide", "triageSuicide"]
+  ];
+
+  signes.forEach(([nom, cle]) => {
+    const caseCochee = document.querySelector('input[name="' + nom + '"]:checked');
+
+    if (caseCochee) {
+      alertes.push(t(cle));
+    }
+  });
+
+  if (alertes.length > 0) {
+    return {
+      niveau: "rouge",
+      message: t("triageAlertPrefix") + " " + alertes.join(", ") + "."
+    };
+  }
 
   const texte = $("triageTexte").value.toLowerCase();
   const zone = $("triageZone").value;
-  const intensite = parseInt($("triageIntensite").value || 0);
+  const intensite = parseInt($("triageIntensite").value || "0", 10);
 
-  if(alertes.length){
-    return {niveau:"rouge",message: t('triageAlertPrefix') || "Signes nécessitant une orientation médicale : " + alertes.join(", ") + "."};
+  const motsUrgence = /(poitrine|respir|touff|saigne|suicide|chest|breath|choke|bleed|suicid)/i;
+
+  if (motsUrgence.test(texte)) {
+    return {
+      niveau: "rouge",
+      message: t("triageRedText")
+    };
   }
 
-  if(/poitrine|respir|étouff|saigne|suicide|chest|breath|choke|bleed/i.test(texte)){
-    return {niveau:"rouge",message: t('triageRedText') || "Votre description évoque un signe nécessitant une orientation médicale rapide."};
+  const douleurPoitrineImportante =
+    zone === "chest" || texte.includes("poitrine");
+
+  if (douleurPoitrineImportante && intensite >= 8) {
+    return {
+      niveau: "orange",
+      message: t("triageOrangeText")
+    };
   }
 
-  if(zone === "chest" || intensite >= 8){
-    return {niveau:"orange",message: t('triageOrangeText') || "Douleur importante ou localisée à la poitrine. Consultez rapidement, surtout si cela est nouveau ou s’aggrave."};
+  const motsSurveillance = /(fièvre|fievre|ventre|toux|fever|belly|cough)/i;
+
+  if (motsSurveillance.test(texte)) {
+    return {
+      niveau: "orange",
+      message: t("triageOrangeText2")
+    };
   }
 
-  if(/fièvre|fievre|ventre|toux|fever|belly|cough/i.test(texte)){
-    return {niveau:"orange",message: t('triageOrangeText2') || "Symptômes à surveiller. Consultez si cela persiste, s’aggrave ou vous inquiète."};
-  }
-
-  return {niveau:"vert",message: t('triageGreenText') || "Aucun signe d’alerte évident n’a été détecté. Cela ne permet pas d’exclure un problème de santé."};
+  return {
+    niveau: "vert",
+    message: t("triageGreenText")
+  };
 }
 
-function afficherTriage(){
+/* Affiche le résultat du triage. */
+function afficherTriage() {
   const resultat = analyserTriage();
-  const classe = resultat.niveau==="rouge"?"result-rouge":resultat.niveau==="orange"?"result-orange":"result-vert";
-  const titre = resultat.niveau==="rouge"?"🔴 "+(t('triageRedTitle')||"Consultation urgente conseillée")
-    :resultat.niveau==="orange"?"🟠 "+(t('triageOrangeTitle')||"À surveiller")
-    :"🟢 "+(t('triageGreenTitle')||"Aucun signe d’alerte évident");
-  const action = resultat.niveau==="rouge"
-    ?(t('triageRedAction')||"Appelez les urgences ou consultez sans attendre. Ne conduisez pas vous-même si vous êtes malade.")
-    :resultat.niveau==="orange"
-    ?(t('triageOrangeAction')||"Surveillez l’évolution. Consultez si cela persiste, s’aggrave ou vous inquiète.")
-    :(t('triageGreenAction')||"Si les symptômes persistent, s’aggravent ou vous inquiètent, consultez un professionnel de santé.");
+
+  let classe = "result-vert";
+  let titre = t("triageGreenTitle");
+  let action = t("triageGreenAction");
+
+  if (resultat.niveau === "rouge") {
+    classe = "result-rouge";
+    titre = t("triageRedTitle");
+    action = t("triageRedAction");
+  }
+
+  if (resultat.niveau === "orange") {
+    classe = "result-orange";
+    titre = t("triageOrangeTitle");
+    action = t("triageOrangeAction");
+  }
 
   $("triageResultat").innerHTML = `
-  <div class="result-box ${classe}">
-  <div class="mtc-title">${titre}</div>
-  <p class="notice">${resultat.message}</p>
-  <div class="result-box">${action}</div>
-  <div class="notice"><strong>${afficherNumerosTexte()}</strong></div>
-  </div>`;
+    <div class="result-box ${classe}">
+      <div class="mtc-title">${titre}</div>
+      <p class="notice">${resultat.message}</p>
+
+      <div class="result-box">
+        ${action}
+      </div>
+
+      <div class="notice">
+        <strong>${afficherNumerosTexte()}</strong>
+      </div>
+    </div>
+  `;
 }
 
-/* ========== PHRASE MÉDECIN ========== */
-function creerPhrase(){
+/* ---------------------------------------------------------
+   7. PHRASE MÉDECIN
+   --------------------------------------------------------- */
+
+/* Crée une phrase claire pour le médecin. */
+function creerPhrase() {
   const langue = $("phraseLangueMedecin").value;
   const situation = $("phraseSituation").value;
   const zone = $("phraseZone").value;
   const duree = $("phraseDuree").value;
-  const intensite = $("phraseIntensite").value || "—";
+  const intensite = $("phraseIntensite").value;
 
-  const p = PHRASES_LANG[langue] || PHRASES_LANG.fr;
-  const z = ZONES_LANG[langue] || ZONES_LANG.fr;
-  const d = DUREES_LANG[langue] || DUREES_LANG.fr;
+  const phrases = PHRASESLANG[langue] || PHRASESLANG.fr;
+  const zones = ZONESLANG[langue] || ZONESLANG.fr;
+  const durees = DUREESLANG[langue] || DUREESLANG.fr;
 
-  let phrase = p.douleur
-  .replace("[ZONE]", z[zone] || z.none)
-  .replace("[DUREE]", d[duree] || d.unknown)
-  .replace("[INTENSITE]", intensite);
+  let phrase = "";
 
-  if(situation === "urgence") phrase = p.urgence;
-  if(situation === "fievre") phrase = p.douleur.replace("[ZONE]",z.none).replace("[DUREE]",d.unknown).replace("[INTENSITE]",intensite);
-  if(situation === "respiration") phrase = p.urgence;
+  if (situation === "urgence" || situation === "respiration") {
+    phrase = phrases.urgence;
+  } else {
+    phrase = phrases.douleur
+      .replace("ZONE", zones[zone] || zones.none)
+      .replace("DUREE", durees[duree] || durees.unknown)
+      .replace("INTENSITE", intensite || "—");
+  }
+
+  const direction = langue === "ar" ? "rtl" : "ltr";
 
   $("phraseResultat").innerHTML = `
-  <div class="result-box result-vert">
-  <div class="mtc-title">${t('phraseResultTitle') || '💬 Phrase à montrer'}</div>
-  <div class="result-box" dir="${langue==="ar"?"rtl":"ltr"}">${phrase}</div>
-  <button class="secondary full" onclick="copierPhrase()">${t('phraseCopy') || '📋 Copier la phrase'}</button>
-  <button class="secondary full" onclick="document.querySelector('[data-tab=sante]').click()">${t('phraseToPdf') || '📄 Créer un dossier PDF'}</button>
-  </div>`;
+    <div class="result-box result-vert" dir="${direction}">
+      <div class="mtc-title">${t("phraseResultTitle")}</div>
+
+      <div class="phrase-texte">${escapeHTML(phrase)}</div>
+
+      <button class="secondary full" onclick="copierPhrase()">
+        ${t("phraseCopy")}
+      </button>
+
+      <button class="secondary full" onclick="activerOnglet('sante')">
+        ${t("phraseToPdf")}
+      </button>
+    </div>
+  `;
 }
 
-function copierPhrase(){
-  const texte = document.querySelector("#phraseResultat .result-box")?.textContent || "";
-  if(navigator.clipboard?.writeText){
-    navigator.clipboard.writeText(texte).catch(()=>alert(t('copyFailed') || "Copie impossible. Sélectionnez le texte manuellement."));
-  }else{
-    alert(t('copyFailed') || "La copie automatique n’est pas disponible dans ce navigateur.");
-  }
-}
+/* Copie uniquement la phrase, sans les boutons. */
+function copierPhrase() {
+  const phrase = document.querySelector("#phraseResultat .phrase-texte");
 
-/* ========== GÉOLOCALISATION ========== */
-function localiser(){
-  $("geoError").textContent = "";
-  $("geoStatus").textContent = t('helpLocating') || "Recherche de votre position…";
-
-  if(!navigator.geolocation){
-    $("geoStatus").textContent = "";
-    $("geoError").textContent = t('helpGeoUnavailable') || "La géolocalisation n’est pas disponible.";
+  if (!phrase) {
     return;
   }
 
-  navigator.geolocation.getCurrentPosition(
-    pos=>{
-      position = {lat:pos.coords.latitude,lon:pos.coords.longitude};
-      $("geoStatus").textContent = (t('helpPositionFound') || "Position approximative") + ` : ${position.lat.toFixed(4)}, ${position.lon.toFixed(4)}`;
-    },
-    erreur=>{
-      $("geoStatus").textContent = "";
-      $("geoError").textContent = erreur.code === 1
-        ? (t('helpGeoDenied') || "Autorisation refusée.")
-        : (t('helpGeoError') || "Impossible d’obtenir votre position.");
-    },
-    {enableHighAccuracy:true,timeout:15000,maximumAge:0}
-  );
+  navigator.clipboard.writeText(phrase.textContent.trim());
 }
 
-async function chercherLieux(type){
-  if(!position){
-    $("geoError").textContent = t('helpGeoFirst') || "Activez d’abord la géolocalisation.";
+/* ---------------------------------------------------------
+   8. QUESTIONNAIRE MTC
+   --------------------------------------------------------- */
+
+/* Affiche les 22 questions dans la langue choisie. */
+function afficherQuestionsMtc() {
+  const conteneur = $("questionsMtc");
+
+  if (!conteneur) {
     return;
   }
 
-  $("geoResults").innerHTML = "<p class='notice'>" + (t('helpSearching') || "Recherche…") + "</p>";
+  conteneur.innerHTML = QUESTIONSMTCBASE
+    .map((question, index) => {
+      const traduction =
+        MTCTRAD[currentLang]?.[question.id] ||
+        MTCTRAD.fr?.[question.id];
 
-  const rayon = 5000;
-  const lat = position.lat;
-  const lon = position.lon;
+      const texte = traduction?.texte || question.texteFr;
+      const options = traduction?.options || question.optionsFr;
 
-  const filtres = {
-    pharmacy:`node["amenity"="pharmacy"](around:${rayon},${lat},${lon});way["amenity"="pharmacy"](around:${rayon},${lat},${lon});`,
-    doctor:`node["amenity"="doctors"](around:${rayon},${lat},${lon});way["amenity"="doctors"](around:${rayon},${lat},${lon});node["amenity"="clinic"](around:${rayon},${lat},${lon});way["amenity"="clinic"](around:${rayon},${lat},${lon});`,
-    hospital:`node["amenity"="hospital"](around:${rayon},${lat},${lon});way["amenity"="hospital"](around:${rayon},${lat},${lon});`
-  };
+      const listeOptions = options
+        .map((option) => {
+          return `<option value="${escapeHTML(option)}">${escapeHTML(option)}</option>`;
+        })
+        .join("");
 
-  const requete = `[out:json][25];(${filtres[type]});out center 15;`;
+      return `
+        <div class="mtc-question">
+          <label>${index + 1}. ${escapeHTML(texte)}</label>
 
-  try{
-    const reponse = await fetch("https://overpass-api.de/api/interpreter",{
-      method:"POST",
-      headers:{"Content-Type":"application/x-www-form-urlencoded"},
-      body:"data="+encodeURIComponent(requete)
-    });
-    const donnees = await reponse.json();
-
-    const lieux = donnees.elements
-    .map(e=>{
-      const eLat = e.lat ?? e.center?.lat;
-      const eLon = e.lon ?? e.center?.lon;
-      return{
-        nom:e.tags?.name || (t('helpUnnamed') || "Établissement non nommé"),
-        adresse:[e.tags?.["addr:housenumber"],e.tags?.["addr:street"],e.tags?.["addr:city"]].filter(Boolean).join(", "),
-        lat:eLat, lon:eLon,
-        distance:distanceKm(lat,lon,eLat,eLon)
-      };
+          <select id="mtc-${question.id}">
+            <option value="">${t("triageChoose")}</option>
+            ${listeOptions}
+          </select>
+        </div>
+      `;
     })
-    .filter(l=>l.lat && l.lon)
-    .sort((a,b)=>a.distance-b.distance)
-    .slice(0,5);
+    .join("");
+}
 
-    $("geoResults").innerHTML = lieux.length
-      ? lieux.map(l=>`
-      <div class="place">
-      <strong>${l.nom}</strong><br>
-      <span class="notice">${l.adresse || (t('helpNoAddress') || "Adresse non renseignée")}</span><br>
-      <span class="notice">${t('helpDistance') || "À environ"} ${l.distance.toFixed(1)} km</span><br>
-      <button class="secondary" onclick="itineraire(${l.lat},${l.lon})">${t('helpRoute') || "Itinéraire"}</button>
-      </div>`).join("")
-      : "<p class='notice'>" + (t('helpNoResult') || "Aucun établissement trouvé dans un rayon de 5 km.") + "</p>";
-  }catch{
-    $("geoResults").innerHTML = "<p class='notice' style='color:var(--red)'>" + (t('helpSearchFail') || "La recherche a échoué. Vérifiez votre connexion.") + "</p>";
+/* Compte les tendances MTC les plus fréquentes. */
+function analyserMtc() {
+  const tendances = {};
+
+  QUESTIONSMTCBASE.forEach((question) => {
+    const reponse = $("mtc-" + question.id)?.value;
+
+    if (!reponse) {
+      return;
+    }
+
+    if (!question.tendances || !question.tendances[reponse]) {
+      return;
+    }
+
+    question.tendances[reponse].forEach((tendance) => {
+      tendances[tendance] = (tendances[tendance] || 0) + 1;
+    });
+  });
+
+  return Object.entries(tendances)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 3)
+    .map(([cle]) => cle);
+}
+
+/* Affiche les repères exploratoires MTC. */
+function afficherResultatMtc() {
+  const cles = analyserMtc();
+  const libelles = LIBELLES[currentLang] || LIBELLES.fr;
+
+  if (cles.length === 0) {
+    $("mtcResultat").innerHTML = `
+      <div class="mtc-result">
+        <div class="mtc-title">${t("mtcNoResult")}</div>
+        <p class="notice">${t("mtcNoResultDesc")}</p>
+      </div>
+    `;
+
+    return;
   }
+
+  const principal = PROFILS[cles[0]];
+
+  const autres = cles
+    .slice(1)
+    .map((cle) => libelles[cle] || PROFILS[cle]?.nom || cle)
+    .join(", ");
+
+  $("mtcResultat").innerHTML = `
+    <div class="mtc-result">
+      <div class="mtc-title">${libelles[cles[0]] || principal.nom}</div>
+      <p class="notice">${principal.description}</p>
+
+      <div class="mtc-section">
+        <div class="mtc-title">${t("mtcWellnessHint")}</div>
+        <p class="notice">${principal.piste}</p>
+      </div>
+
+      ${
+        autres
+          ? `
+            <div class="mtc-section">
+              <div class="mtc-title">${t("mtcOtherHints")}</div>
+              <p class="notice">${autres}</p>
+            </div>
+          `
+          : ""
+      }
+
+      <div class="carnet">
+        <strong>${t("mtcNotebook")}</strong>
+        <div class="carnet-extrait">${principal.carnet}</div>
+      </div>
+
+      <p class="notice" style="color:var(--red)">
+        ${t("mtcDisclaimer")}
+      </p>
+    </div>
+  `;
 }
 
-function distanceKm(lat1,lon1,lat2,lon2){
-  const R=6371;
-  const dLat=(lat2-lat1)*Math.PI/180;
-  const dLon=(lon2-lon1)*Math.PI/180;
-  const a=Math.sin(dLat/2)**2+Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLon/2)**2;
-  return 2*R*Math.asin(Math.sqrt(a));
+/* ---------------------------------------------------------
+   9. DOSSIER PDF ET PROMPT IA
+   --------------------------------------------------------- */
+
+/* Récupère les zones douloureuses cochées. */
+function recupererZones(langue) {
+  const zones = [];
+
+  document.querySelectorAll("#painRegions input:checked").forEach((caseACocher) => {
+    const traduction = ZONESLANG[langue]?.[caseACocher.value];
+
+    zones.push(traduction || caseACocher.value);
+  });
+
+  return zones;
 }
 
-function itineraire(lat,lon){
-  if(!position) return;
-  window.open(`https://www.openstreetmap.org/directions?from=${position.lat},${position.lon}&to=${lat},${lon}`,"_blank","noopener");
+/* Récupère les symptômes cochés. */
+function recupererSymptomes() {
+  const symptomes = [];
+
+  if ($("symFever").checked) {
+    symptomes.push(t("pdfFever"));
+  }
+
+  if ($("symBreath").checked) {
+    symptomes.push(t("triageBreath"));
+  }
+
+  if ($("symVomit").checked) {
+    symptomes.push(t("pdfVomit"));
+  }
+
+  if ($("symDiarrhea").checked) {
+    symptomes.push(t("pdfDiarrhea"));
+  }
+
+  if ($("symBleeding").checked) {
+    symptomes.push(t("pdfBleeding"));
+  }
+
+  if ($("symPregnant").checked) {
+    symptomes.push(t("pdfPregnant"));
+  }
+
+  return symptomes;
 }
 
-/* ========== DOSSIER PDF ========== */
-function creerDossier(){
-  const patient = $("patientLanguage").value;
-  const medecin = $("doctorLanguage").value;
-  const zones = [...document.querySelectorAll("#painRegions input:checked")].map(x=>ZONES_LANG[medecin]?.[x.value]||x.value);
+/* Crée le dossier bilingue imprimable. */
+function creerDossier() {
+  const languePatient = $("patientLanguage").value;
+  const langueMedecin = $("doctorLanguage").value;
+
+  const zones = recupererZones(langueMedecin);
+  const symptomes = recupererSymptomes();
   const mots = $("painWords").value.trim();
 
-  const symptomes = [];
-  if($("symFever").checked) symptomes.push(t('pdfFever'));
-  if($("symBreath").checked) symptomes.push(t('triageBreath'));
-  if($("symVomit").checked) symptomes.push(t('pdfVomit'));
-  if($("symDiarrhea").checked) symptomes.push(t('pdfDiarrhea'));
-  if($("symBleeding").checked) symptomes.push(t('pdfBleeding'));
-  if($("symPregnant").checked) symptomes.push(t('pdfPregnant'));
+  const phraseBase =
+    PHRASESLANG[langueMedecin]?.douleur ||
+    PHRASESLANG.fr.douleur;
 
-  const phrase = (PHRASES_LANG[medecin]||PHRASES_LANG.fr).douleur
-    .replace("[ZONE]",zones.join(", ")||"—")
-    .replace("[DUREE]",$("painDuration").value||"—")
-    .replace("[INTENSITE]",$("painIntensity").value||"—");
+  const phrase = phraseBase
+    .replace("ZONE", zones.join(", ") || "—")
+    .replace("DUREE", $("painDuration").value || "—")
+    .replace("INTENSITE", $("painIntensity").value || "—");
 
   const html = `
-  <!doctype html>
-  <html lang="${medecin}" dir="${medecin==="ar"?"rtl":"ltr"}">
-  <head><meta charset="utf-8"><title>${t('pdfDossierTitle')||'Dossier Lya'}</title>
-  <style>body{font:15px/1.5 Arial;max-width:850px;margin:35px auto;padding:0 22px;color:#17251e}h1{color:#246b49}table{width:100%;border-collapse:collapse;margin:18px 0}td,th{border:1px solid #ccd8cf;padding:10px;text-align:start}th{background:#edf4ef}.box{border:1px solid #ccd8cf;border-radius:10px;padding:14px;margin:14px 0}</style>
-  </head>
-  <body>
-  <h1>${t('pdfTitle')||'Dossier de consultation Lya'}</h1>
-  <p><strong>${t('pdfDate')||'Date'} :</strong> ${new Date().toLocaleDateString()}</p>
-  <p><strong>${t('pdfPatientLang')||'Langue du patient'} :</strong> ${patient}<br><strong>${t('pdfDoctorLang')||'Langue du document'} :</strong> ${medecin}</p>
-  <table>
-  <tr><th>${t('pdfMainPhrase')||'Phrase principale'}</th><td>${escapeHTML(phrase)}</td></tr>
-  <tr><th>${t('pdfPainZones')||'Zones douloureuses'}</th><td>${escapeHTML(zones.join(", ")||(t('pdfNotFilled')||'Non renseignées'))}</td></tr>
-  <tr><th>${t('pdfIntensity')||'Intensité'}</th><td>${$("painIntensity").value||(t('pdfNotFilled')||'Non renseignée')}/10</td></tr>
-  <tr><th>${t('pdfSinceWhen')||'Durée'}</th><td>${escapeHTML($("painDuration").selectedOptions[0]?.textContent || t('pdfNotFilled') || 'Non renseignée')}</td></tr>
-  <tr><th>${t('pdfPainType')||'Type'}</th><td>${escapeHTML($("painType").selectedOptions[0]?.textContent || t('pdfNotFilled') || 'Non renseigné')}</td></tr>
-  <tr><th>${t('pdfCourse')||'Évolution'}</th><td>${escapeHTML($("painCourse").selectedOptions[0]?.textContent || t('pdfNotFilled') || 'Non renseignée')}</td></tr>
-  <tr><th>${t('pdfSymptomsTitle')||'Autres symptômes'}</th><td>${escapeHTML(symptomes.join(", ")||(t('pdfNoneReported')||'Aucun signalé'))}</td></tr>
-  </table>
-  <div class="box">
-  <strong>${t('pdfWords')||'Mots du patient'} — ${patient}</strong>
-  <p>${escapeHTML(mots||(t('pdfNotFilled')||'Non renseignés'))}</p>
-  </div>
-  <p><em>${t('pdfFooterNote')||'Informations déclarées par le patient. Ce document ne constitue pas un diagnostic médical.'}</em></p>
-  <button onclick="window.print()">${t('pdfPrint')||'Imprimer / Enregistrer en PDF'}</button>
-  </body></html>`;
+    <!doctype html>
+    <html lang="${langueMedecin}" dir="${langueMedecin === "ar" ? "rtl" : "ltr"}">
+      <head>
+        <meta charset="utf-8">
+        <title>${t("pdfDossierTitle")} — Lya</title>
 
-  const fenetre = window.open("","_blank");
-  if(!fenetre){
-    $("painPdfStatus").textContent = t('pdfPopupBlocked') || "Autorisez les fenêtres contextuelles pour créer le PDF.";
+        <style>
+          body {
+            font: 15px/1.5 Arial, sans-serif;
+            max-width: 850px;
+            margin: 35px auto;
+            padding: 0 22px;
+            color: #17251e;
+          }
+
+          h1 {
+            color: #246b49;
+          }
+
+          table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 18px 0;
+          }
+
+          td, th {
+            border: 1px solid #ccd8cf;
+            padding: 10px;
+            text-align: start;
+          }
+
+          th {
+            background: #edf4ef;
+          }
+
+          .box {
+            border: 1px solid #ccd8cf;
+            border-radius: 10px;
+            padding: 14px;
+            margin: 14px 0;
+          }
+        </style>
+      </head>
+
+      <body>
+        <h1>${t("pdfTitle")}</h1>
+
+        <p>
+          <strong>${t("pdfDate")} :</strong>
+          ${new Date().toLocaleDateString()}
+        </p>
+
+        <p>
+          <strong>${t("pdfPatientLang")} :</strong> ${languePatient}<br>
+          <strong>${t("pdfDoctorLang")} :</strong> ${langueMedecin}
+        </p>
+
+        <table>
+          <tr>
+            <th>${t("pdfMainPhrase")}</th>
+            <td>${escapeHTML(phrase)}</td>
+          </tr>
+
+          <tr>
+            <th>${t("pdfPainZones")}</th>
+            <td>${escapeHTML(zones.join(", ") || t("pdfNotFilled"))}</td>
+          </tr>
+
+          <tr>
+            <th>${t("pdfIntensity")}</th>
+            <td>${escapeHTML($("painIntensity").value || t("pdfNotFilled"))}</td>
+          </tr>
+
+          <tr>
+            <th>${t("pdfSinceWhen")}</th>
+            <td>${escapeHTML($("painDuration").value || t("pdfNotFilled"))}</td>
+          </tr>
+
+          <tr>
+            <th>${t("pdfPainType")}</th>
+            <td>${escapeHTML($("painType").value || t("pdfNotFilled"))}</td>
+          </tr>
+
+          <tr>
+            <th>${t("pdfCourse")}</th>
+            <td>${escapeHTML($("painCourse").value || t("pdfNotFilled"))}</td>
+          </tr>
+
+          <tr>
+            <th>${t("pdfSymptomsTitle")}</th>
+            <td>${escapeHTML(symptomes.join(", ") || t("pdfNoneReported"))}</td>
+          </tr>
+        </table>
+
+        <div class="box">
+          <strong>${t("pdfWords")}</strong>
+          <p>${escapeHTML(mots || t("pdfNotFilled"))}</p>
+        </div>
+
+        <p><em>${t("pdfFooterNote")}</em></p>
+      </body>
+    </html>
+  `;
+
+  ouvrirPdf(html);
+}
+
+/* Ouvre une fenêtre d’impression pour enregistrer en PDF. */
+function ouvrirPdf(html) {
+  const fenetre = window.open("", "_blank");
+
+  if (!fenetre) {
+    $("painPdfStatus").textContent = t("pdfPopupBlocked");
     return;
   }
+
   fenetre.document.open();
   fenetre.document.write(html);
   fenetre.document.close();
   fenetre.focus();
-  setTimeout(()=>fenetre.print(),400);
-  $("painPdfStatus").textContent = t('pdfReady') || "Dossier prêt. Choisissez « Enregistrer au format PDF » dans la fenêtre d’impression.";
+
+  setTimeout(() => {
+    fenetre.print();
+  }, 400);
+
+  $("painPdfStatus").textContent = t("pdfReady");
 }
 
-function creerPrompt(){
-  const zones = [...document.querySelectorAll("#painRegions input:checked")].map(x=>x.value);
-  const symptomes = [];
-  if($("symFever").checked) symptomes.push(t('pdfFever'));
-  if($("symBreath").checked) symptomes.push(t('triageBreath'));
-  if($("symVomit").checked) symptomes.push(t('pdfVomit'));
-  if($("symDiarrhea").checked) symptomes.push(t('pdfDiarrhea'));
-  if($("symBleeding").checked) symptomes.push(t('pdfBleeding'));
-  if($("symPregnant").checked) symptomes.push(t('pdfPregnant'));
+/* Prépare un prompt prudent pour une IA. */
+function creerPrompt() {
+  const langueMedecin = $("doctorLanguage").value;
+  const zones = recupererZones(langueMedecin);
+  const symptomes = recupererSymptomes();
 
-  const mtc = analyserMtc().map(c=>PROFILS[c].nom).join(", ")||(t('pdfNotFilled')||"non renseignée");
+  const tendancesMtc = analyserMtc()
+    .map((cle) => PROFILS[cle]?.nom || cle)
+    .join(", ");
 
-  const prompt = `${t('pdfPromptIntro')||'Tu es un assistant d’orientation santé, prudent et bienveillant.'}
+  const prompt = `
+${t("pdfPromptIntro")}
 
-${t('pdfPromptRules')||'Tu ne poses pas de diagnostic, ne prescris aucun traitement et ne remplaces pas un professionnel de santé.'}
+${t("pdfPromptRules")}
 
-${t('pdfPromptContext')||'Contexte'} :
-- ${t('pdfPainZones')||'Zones douloureuses'} : ${zones.join(", ")||(t('pdfNotFilled')||"non renseignées")}
-- ${t('pdfIntensity')||'Intensité'} : ${$("painIntensity").value||(t('pdfNotFilled')||"non renseignée")}/10
-- ${t('pdfSinceWhen')||'Durée'} : ${$("painDuration").value||(t('pdfNotFilled')||"non renseignée")}
-- ${t('pdfPainType')||'Type de douleur'} : ${$("painType").value||(t('pdfNotFilled')||"non renseigné")}
-- ${t('pdfCourse')||'Évolution'} : ${$("painCourse").value||(t('pdfNotFilled')||"non renseignée")}
-- ${t('pdfSymptomsTitle')||'Autres symptômes'} : ${symptomes.join(", ")||(t('pdfNoneReported')||"aucun signalé")}
-- ${t('pdfWords')||'Mots du patient'} : ${$("painWords").value.trim()||(t('pdfNotFilled')||"non renseignés")}
-- ${t('mtcConceptsTitle')||'Repères MTC'} : ${mtc}
-- ${t('pdfPatientLang')||'Langue souhaitée'} : ${$("patientLanguage").value}
-
-${t('pdfPromptRequest')||'Demande'} :
-1. ${t('pdfPromptAsk1')||'Explique simplement les causes fréquentes possibles, sans affirmer un diagnostic.'}
-2. ${t('pdfPromptAsk2')||'Indique les signes qui nécessitent une consultation urgente.'}
-3. ${t('pdfPromptAsk3')||'Propose uniquement des mesures de confort générales et sûres.'}
-4. ${t('pdfPromptAsk4')||'Prépare cinq questions à poser à un médecin ou pharmacien.'}
-5. ${t('pdfPromptAsk5')||'Indique les informations utiles à apporter lors de la consultation.'}
-
-${t('pdfPromptStrict')||'Règles strictes'} :
-- ${t('pdfPromptStrict1')||'Ne recommande aucun médicament, dose, plante ou remède.'}
-- ${t('pdfPromptStrict2')||'Ne propose pas d’acupuncture, de moxibustion ou d’automédication.'}
-- ${t('pdfPromptStrict3')||'Si un signe grave est possible, demande d’appeler immédiatement les urgences.'}
-- ${t('pdfPromptStrict4')||'Réponds dans la langue sélectionnée.'}`;
+- ${t("pdfPainZones")} : ${zones.join(", ") || t("pdfNotFilled")}
+- ${t("pdfIntensity")} : ${$("painIntensity").value || t("pdfNotFilled")}
+- ${t("pdfSinceWhen")} : ${$("painDuration").value || t("pdfNotFilled")}
+- ${t("pdfPainType")} : ${$("painType").value || t("pdfNotFilled")}
+- ${t("pdfCourse")} : ${$("painCourse").value || t("pdfNotFilled")}
+- ${t("pdfSymptomsTitle")} : ${symptomes.join(", ") || t("pdfNoneReported")}
+- ${t("pdfWords")} : ${$("painWords").value.trim() || t("pdfNotFilled")}
+- MTC : ${tendancesMtc || t("pdfNotFilled")}
+  `.trim();
 
   $("promptOutput").textContent = prompt;
   $("promptResult").classList.remove("hidden");
 }
 
-/* ========== CHATBOT ========== */
-function ajouterMessage(texte,qui){
-  const bulle = document.createElement("div");
-  bulle.className = "bubble "+qui;
-  bulle.textContent = texte;
-  $("chatlog").appendChild(bulle);
-  $("chatlog").scrollTop = $("chatlog").scrollHeight;
+/* Copie le prompt préparé. */
+function copierPrompt() {
+  navigator.clipboard.writeText($("promptOutput").textContent);
 }
 
-function envoyerMessage(){
-  const texte = $("message").value.trim();
-  if(!texte) return;
-  $("message").value = "";
-  ajouterMessage(texte,"user");
+/* ---------------------------------------------------------
+   10. GÉOLOCALISATION ET RECHERCHE
+   --------------------------------------------------------- */
 
-  const tLower = texte.toLowerCase();
-  let reponse = t('chatDefaultReply') || "Je peux donner seulement des repères généraux. Si un symptôme persiste, s’aggrave ou vous inquiète, consultez un professionnel de santé.";
+/* Demande la position de l’utilisateur. */
+function localiser() {
+  $("geoError").textContent = "";
+  $("geoStatus").textContent = t("helpLocating");
 
-  if(/poitrine|respir|étouff|perte de connaissance|évanoui|avc|saigne|suicide|chest|breath|choke|bleed|suicid|صدر|تنفس|نزيف|انتحار|胸|呼吸|出血|自杀|göğüs|nefes|kanama|intihar|kifua|pumua|damu|kujiua/i.test(tLower)){
-    reponse = t('chatUrgentReply') || "Cela peut nécessiter une aide urgente. Appelez immédiatement les urgences. N’attendez pas une réponse de Lya.";
-  }else if(/douleur|mal au ventre|j’ai mal|j'ai mal|pain|hurt|درد|ألم|疼痛|ağrı|maumivu/i.test(tLower)){
-    reponse = t('chatPainReply') || "Pour mieux décrire une douleur, utilisez « Phrase médecin » ou « Dossier PDF ». Indiquez où, depuis quand et l’intensité.";
-  }else if(/fièvre|fievre|température|fever|حمى|发烧|ateş|homa/i.test(tLower)){
-    reponse = t('chatFeverReply') || "En cas de fièvre, surveillez votre état général. Consultez si elle persiste, s’aggrave ou s’accompagne de signes inhabituels.";
+  if (!navigator.geolocation) {
+    $("geoStatus").textContent = "";
+    $("geoError").textContent = t("helpGeoUnavailable");
+    return;
   }
 
-  ajouterMessage(reponse,"bot");
+  navigator.geolocation.getCurrentPosition(
+    (positionRecue) => {
+      position = {
+        lat: positionRecue.coords.latitude,
+        lon: positionRecue.coords.longitude
+      };
+
+      $("geoStatus").textContent = t("helpPositionFound")
+        .replace("LAT", position.lat.toFixed(4))
+        .replace("LON", position.lon.toFixed(4));
+    },
+    (erreur) => {
+      $("geoStatus").textContent = "";
+
+      $("geoError").textContent =
+        erreur.code === 1
+          ? t("helpGeoDenied")
+          : t("helpGeoError");
+    },
+    {
+      enableHighAccuracy: true,
+      timeout: 15000,
+      maximumAge: 0
+    }
+  );
 }
 
-/* ========== INIT ========== */
-document.addEventListener('DOMContentLoaded', ()=>{
+/* Recherche des pharmacies, médecins ou hôpitaux proches. */
+async function chercherLieux(type) {
+  if (!position) {
+    $("geoError").textContent = t("helpGeoFirst");
+    return;
+  }
+
+  $("geoResults").innerHTML = `<p class="notice">${t("helpSearching")}</p>`;
+
+  const filtres = {
+    pharmacy: 'node["amenity"="pharmacy"];way["amenity"="pharmacy"];',
+    doctor: 'node["amenity"="doctors"];way["amenity"="doctors"];node["amenity"="clinic"];way["amenity"="clinic"];',
+    hospital: 'node["amenity"="hospital"];way["amenity"="hospital"];'
+  };
+
+  const requete = `
+    [out:json][25];
+    (
+      ${filtres[type]}
+    );
+    out center 25;
+  `;
+
+  try {
+    const reponse = await fetch("https://overpass-api.de/api/interpreter", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      body: "data=" + encodeURIComponent(requete)
+    });
+
+    if (!reponse.ok) {
+      throw new Error("Erreur Overpass");
+    }
+
+    const donnees = await reponse.json();
+    const lieux = donnees.elements || [];
+
+    if (lieux.length === 0) {
+      $("geoResults").innerHTML = `<p class="notice">${t("helpNoResult")}</p>`;
+      return;
+    }
+
+    $("geoResults").innerHTML = lieux
+      .map((lieu) => {
+        const nom = lieu.tags?.name || t("helpUnnamedPlace");
+        const lat = lieu.lat || lieu.center?.lat;
+        const lon = lieu.lon || lieu.center?.lon;
+
+        return `
+          <div class="place">
+            <strong>${escapeHTML(nom)}</strong><br>
+
+            <a
+              href="https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=17/${lat}/${lon}"
+              target="_blank"
+              rel="noopener"
+            >
+              ${t("helpOpenMap")}
+            </a>
+          </div>
+        `;
+      })
+      .join("");
+  } catch (erreur) {
+    $("geoResults").innerHTML = `<p class="notice">${t("helpSearchError")}</p>`;
+  }
+}
+
+/* Recherche une ville ou une adresse, puis les lieux proches. */
+async function chercherParAdresse() {
+  const adresse = $("place").value.trim();
+
+  if (!adresse) {
+    $("geoError").textContent = t("helpPlaceRequired");
+    return;
+  }
+
+  $("geoResults").innerHTML = `<p class="notice">${t("helpSearching")}</p>`;
+
+  try {
+    const url =
+      "https://nominatim.openstreetmap.org/search" +
+      "?format=json&limit=1&q=" +
+      encodeURIComponent(adresse);
+
+    const reponse = await fetch(url, {
+      headers: {
+        "Accept-Language": "fr"
+      }
+    });
+
+    const resultats = await reponse.json();
+
+    if (resultats.length === 0) {
+      $("geoResults").innerHTML = `<p class="notice">${t("helpNoResult")}</p>`;
+      return;
+    }
+
+    position = {
+      lat: parseFloat(resultats[0].lat),
+      lon: parseFloat(resultats[0].lon)
+    };
+
+    $("geoStatus").textContent = t("helpPositionFound")
+      .replace("LAT", position.lat.toFixed(4))
+      .replace("LON", position.lon.toFixed(4));
+
+    await chercherLieux($("service").value);
+  } catch (erreur) {
+    $("geoResults").innerHTML = `<p class="notice">${t("helpSearchError")}</p>`;
+  }
+}
+
+/* ---------------------------------------------------------
+   11. NUMÉROS D’URGENCE
+   --------------------------------------------------------- */
+
+/* Affiche les numéros selon le pays choisi. */
+function afficherNumeros() {
+  const pays = $("country").value;
+  const numeros = NUMEROS[pays] || NUMEROS.international;
+
+  let texte = t("helpEmergencyTitle") + " : " + numeros.urgence;
+
+  if (numeros.pompiers) {
+    texte += " — " + t("helpFirefighters") + " : " + numeros.pompiers;
+  }
+
+  if (numeros.police) {
+    texte += " — " + t("helpPolice") + " : " + numeros.police;
+  }
+
+  $("emergencyNumbers").textContent = texte;
+}
+
+/* Retourne les numéros sous forme de texte. */
+function afficherNumerosTexte() {
+  const pays = $("country").value;
+  const numeros = NUMEROS[pays] || NUMEROS.international;
+
+  let texte = t("helpEmergencyTitle") + " : " + numeros.urgence;
+
+  if (numeros.pompiers) {
+    texte += " — " + t("helpFirefighters") + " : " + numeros.pompiers;
+  }
+
+  if (numeros.police) {
+    texte += " — " + t("helpPolice") + " : " + numeros.police;
+  }
+
+  return texte;
+}
+
+/* ---------------------------------------------------------
+   12. DÉMARRAGE DE L’APPLICATION
+   --------------------------------------------------------- */
+
+document.addEventListener("DOMContentLoaded", () => {
   initTheme();
+  afficherQuestionsMtc();
+  afficherNumeros();
 
-  // Navigation tabs
-  document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>{
-    document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===b.dataset.tab));
-    document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected",String(x===b)));
-    window.scrollTo({top:0,behavior:"smooth"});
-  }));
+  /* Thème. */
+  $("themeToggle").addEventListener("click", toggleTheme);
 
-  document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>{
-    document.querySelector(`[data-tab="${b.dataset.go}"]`).click();
-  }));
-
-  $("urgentButton").addEventListener("click",()=>{
-    alert(t('urgentAlert') || "En cas de danger immédiat, appelez les urgences locales maintenant. En France : 15 ou 112.");
+  /* Langue. */
+  $("language").addEventListener("change", (event) => {
+    appliquerLangue(event.target.value);
   });
 
-  $("send").addEventListener("click",envoyerMessage);
-  $("message").addEventListener("keydown",e=>{
-    if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();envoyerMessage();}
+  /* Onglets du menu. */
+  document.querySelectorAll(".tab").forEach((onglet) => {
+    onglet.addEventListener("click", () => {
+      activerOnglet(onglet.dataset.tab);
+    });
   });
 
-  $("btnTriage").addEventListener("click",afficherTriage);
-  $("btnPhrase").addEventListener("click",creerPhrase);
-  $("btnMtc").addEventListener("click",afficherResultatMtc);
-  $("btnLocate").addEventListener("click",localiser);
-
-  document.querySelectorAll("#geoServices button").forEach(b=>b.addEventListener("click",()=>chercherLieux(b.dataset.type)));
-
-  $("searchPlace").addEventListener("click",()=>{
-    const lieu = $("place").value.trim();
-    if(!lieu){$("place").focus();return;}
-    window.open("https://www.openstreetmap.org/search?query="+encodeURIComponent($("service").value+" "+lieu),"_blank","noopener");
+  /* Boutons de l’accueil. */
+  document.querySelectorAll("[data-go]").forEach((bouton) => {
+    bouton.addEventListener("click", () => {
+      activerOnglet(bouton.dataset.go);
+    });
   });
 
-  $("country").addEventListener("change",afficherNumeros);
-  $("makePainPdf").addEventListener("click",creerDossier);
-  $("makePrompt").addEventListener("click",creerPrompt);
+  /* Assistant. */
+  $("send").addEventListener("click", envoyerMessage);
 
-  $("copyPrompt").addEventListener("click",()=>{
-    if(navigator.clipboard?.writeText){
-      navigator.clipboard.writeText($("promptOutput").textContent)
-        .then(()=>{$("copyPrompt").textContent = "✅ " + (t('pdfCopied') || "Prompt copié");})
-        .catch(()=>alert(t('copyFailed') || "Copie impossible. Sélectionnez le texte manuellement."));
-    }else{
-      alert(t('copyFailed') || "La copie automatique n’est pas disponible dans ce navigateur.");
+  $("message").addEventListener("keydown", (event) => {
+    if (event.key === "Enter" && !event.shiftKey) {
+      event.preventDefault();
+      envoyerMessage();
     }
   });
 
-  $("themeToggle").addEventListener("click",toggleTheme);
+  /* Triage. */
+  $("btnTriage").addEventListener("click", afficherTriage);
 
-  // Language selector
-  $("language").addEventListener("change", e=>{
-    applyLanguage(e.target.value);
+  /* Phrase médecin. */
+  $("btnPhrase").addEventListener("click", creerPhrase);
+
+  /* MTC. */
+  $("btnMtc").addEventListener("click", afficherResultatMtc);
+
+  /* Dossier PDF et prompt. */
+  $("makePainPdf").addEventListener("click", creerDossier);
+  $("makePrompt").addEventListener("click", creerPrompt);
+  $("copyPrompt").addEventListener("click", copierPrompt);
+
+  /* Géolocalisation. */
+  $("btnLocate").addEventListener("click", localiser);
+
+  document.querySelectorAll("#geoServices button").forEach((bouton) => {
+    bouton.addEventListener("click", () => {
+      chercherLieux(bouton.dataset.type);
+    });
   });
 
-  // Initialisation
-  applyLanguage('fr');
-  afficherNumeros();
-  afficherQuestionsMtc();
+  $("searchPlace").addEventListener("click", chercherParAdresse);
 
-  // Set default languages based on detected browser language
-  const browserLang = navigator.language.slice(0,2);
-  if(I18N[browserLang]) applyLanguage(browserLang);
+  /* Urgences. */
+  $("country").addEventListener("change", afficherNumeros);
+
+  /* Bouton d’urgence de l’accueil. */
+  $("urgentButton").addEventListener("click", () => {
+    activerOnglet("triage");
+  });
 });
 </script>
 </body>
