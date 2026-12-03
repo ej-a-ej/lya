@@ -94,7 +94,12 @@ button.primary,.primary{background:#216846;color:white;border:0;border-radius:12
 .prompt-box{background:var(--prompt-bg);border:1px solid var(--line);border-radius:12px;padding:13px;font-family:monospace;font-size:13px;white-space:pre-wrap;max-height:380px;overflow:auto}
 @media(max-width:650px){.shell{padding:12px 12px 90px}.hero{padding:20px}.grid{grid-template-columns:1fr}.card{padding:16px}.choice-grid,.fields{grid-template-columns:1fr}}
 @media print{
-body{background:white!important;color:black!important}.shell>*:not(#sante){display:none!important}
+<!-- Bibliothèque principale -->
+<script src="https://cdn.jsdelivr.net/npm/simple-keyboard@latest/build/index.js"></script>
+
+<!-- Ton JavaScript LYA -->
+<script src="js/lya.js"></script>
+   body{background:white!important;color:black!important}.shell>*:not(#sante){display:none!important}
 .tabs,.hero,.card:not(#pdfCard),#pdfActions{display:none!important}
 #pdfCard{box-shadow:none;border:0}
 }
