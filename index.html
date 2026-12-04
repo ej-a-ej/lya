@@ -3,159 +3,134 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#102a26">
+<meta name="theme-color" content="#10251d">
+<!-- Clavier virtuel : styles -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/simple-keyboard@3/build/css/index.css">
+
+<!-- Clavier virtuel : bibliothèque et dispositions multilingues -->
+<script src="https://cdn.jsdelivr.net/npm/simple-keyboard@3/build/index.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/simple-keyboard-layouts@3/build/index.js"></script>   
 <title>Lya — Santé & bien-être</title>
 <meta name="description" content="Outil éducatif d’orientation santé. Ne remplace pas un professionnel de santé ni les urgences.">
 
-<link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/simple-keyboard@3/build/css/index.css">
-
 <style>
+/* =========================================================
+   1. STYLES — variables, composants, responsive et impression
+   ========================================================= */
 :root{
---bg:#f4f7f4;--ink:#17251e;--muted:#66766d;--green:#246b49;--green2:#e7f2eb;--line:#dce6df;--white:#fff;--red:#a93232;--shadow:0 12px 35px #173a2410;
---card-bg:#fff;--input-bg:#fff;--tile-bg:#fff;--bubble-user:#e4f1e8;--bubble-bot:#f0f4f1;--hero-bg:linear-gradient(130deg,#e7f2eb,#f8fbf8);--hero-border:#d6e8dc;--result-bg:#fbfdfb;--place-bg:#f7faf7;--prompt-bg:#f7faf7;--carnet-bg:#eef7f2;--danger-bg:#fff1f0;--danger-border:#f0c9c6;
+  --bg:#f4f7f4;--ink:#17251e;--muted:#66766d;--green:#246b49;--green2:#e7f2eb;--line:#dce6df;--white:#fff;--red:#a93232;--shadow:0 12px 35px #173a2410;
+  --card-bg:#fff;--input-bg:#fff;--tile-bg:#fff;--bubble-user:#e4f1e8;--bubble-bot:#f0f4f1;--hero-bg:linear-gradient(130deg,#e7f2eb,#f8fbf8);--hero-border:#d6e8dc;--result-bg:#fbfdfb;--place-bg:#f7faf7;--prompt-bg:#f7faf7;--carnet-bg:#eef7f2;--danger-bg:#fff1f0;--danger-border:#f0c9c6;
 }
-
 [data-theme="dark"]{
---bg:#0f1712;--ink:#e0e8e2;--muted:#8a9a90;--green:#4a9e6e;--green2:#1a2e22;--line:#2a3e30;--white:#1a241e;--red:#d45a5a;--shadow:0 12px 35px #00000040;
---card-bg:#1a241e;--input-bg:#1a241e;--tile-bg:#1a241e;--bubble-user:#1e3528;--bubble-bot:#1a241e;--hero-bg:linear-gradient(130deg,#1a2e22,#1a241e);--hero-border:#2a3e30;--result-bg:#1a241e;--place-bg:#1a241e;--prompt-bg:#1a241e;--carnet-bg:#1a2e22;--danger-bg:#2a1a1a;--danger-border:#5a2a2a;
+  --bg:#0f1712;--ink:#e0e8e2;--muted:#8a9a90;--green:#4a9e6e;--green2:#1a2e22;--line:#2a3e30;--white:#1a241e;--red:#d45a5a;--shadow:0 12px 35px #00000040;
+  --card-bg:#1a241e;--input-bg:#1a241e;--tile-bg:#1a241e;--bubble-user:#1e3528;--bubble-bot:#1a241e;--hero-bg:linear-gradient(130deg,#1a2e22,#1a241e);--hero-border:#2a3e30;--result-bg:#1a241e;--place-bg:#1a241e;--prompt-bg:#1a241e;--carnet-bg:#1a2e22;--danger-bg:#2a1a1a;--danger-border:#5a2a2a;
 }
-
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;transition:background .3s,color .3s}
-button,input,textarea,select{font:inherit;color:var(--ink)}
-button{cursor:pointer}
-
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;transition:background .3s,color .3s}
+button,input,textarea,select{font:inherit;color:var(--ink)}button{cursor:pointer}
 .shell{max-width:960px;margin:auto;padding:20px 18px 100px}
 header{display:flex;align-items:center;gap:12px;padding:8px 0 22px;flex-wrap:wrap}
 .logo{width:48px;height:48px;border-radius:16px;background:#1f6545;color:white;display:grid;place-items:center;font-size:23px;font-weight:800}
-.brand{flex:1}
-.brand strong{display:block;font-size:21px}
-.brand small{color:var(--muted)}
-
+.brand{flex:1}.brand strong{display:block;font-size:21px}.brand small{color:var(--muted)}
 select.lang{max-width:170px;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--input-bg);color:var(--ink)}
 .theme-toggle{background:none;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:18px;background:var(--input-bg);color:var(--ink)}
-
 h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:0 0 10px}
-h2{font-size:21px;margin:0 0 8px}
-h3{font-size:16px;margin:0 0 5px}
-.muted{color:var(--muted)}
-.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:1.1px;font-weight:750;color:var(--green)}
-
+h2{font-size:21px;margin:0 0 8px}h3{font-size:16px;margin:0 0 5px}
+.muted{color:var(--muted)}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:1.1px;font-weight:750;color:var(--green)}
 .hero{padding:26px;border-radius:25px;background:var(--hero-bg);border:1px solid var(--hero-border);margin-bottom:18px}
 .hero p{max-width:660px;color:var(--muted);margin:0}
-
 .card{background:var(--card-bg);border:1px solid var(--line);border-radius:19px;padding:20px;box-shadow:var(--shadow);margin:14px 0}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-
 .tile{border:1px solid var(--line);border-radius:16px;padding:17px;background:var(--tile-bg);text-align:left;min-height:125px;color:var(--ink)}
 .tile:hover{border-color:var(--green);background:var(--bg)}
 .tile .ico{font-size:24px;display:block;margin-bottom:9px}
 .tile small{display:block;color:var(--muted);margin-top:5px}
-
 .tabs{display:flex;gap:7px;overflow:auto;padding:4px 0 14px;position:sticky;top:0;background:var(--bg);z-index:3}
 .tab{border:1px solid var(--line);background:var(--card-bg);color:var(--ink);border-radius:99px;padding:10px 15px;white-space:nowrap;font-size:14px}
 .tab[aria-selected=true]{background:#1f6545;color:white;border-color:#1f6545}
-
-.panel{display:none}
-.panel.active{display:block}
-
+.panel{display:none}.panel.active{display:block}
 label{display:block;font-size:13px;font-weight:700;margin:14px 0 6px}
 textarea,input,select{width:100%;border:1px solid var(--line);border-radius:12px;padding:13px;background:var(--input-bg);color:var(--ink)}
 textarea{min-height:100px;resize:vertical}
-
 button.primary,.primary{background:#216846;color:white;border:0;border-radius:12px;padding:13px 18px;font-weight:700}
 .secondary{background:var(--green2);color:var(--green);border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-weight:700}
 .full{width:100%;margin-top:12px}
-
 .danger{background:var(--danger-bg);color:var(--red);border:1px solid var(--danger-border);border-radius:14px;padding:15px;width:100%;text-align:left}
 .notice{font-size:13px;color:var(--muted);line-height:1.55}
-
 .chatlog{display:flex;flex-direction:column;gap:10px;margin:16px 0;max-height:430px;overflow:auto}
 .bubble{max-width:88%;padding:12px 14px;border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere}
 .bubble.user{align-self:flex-end;background:var(--bubble-user)}
 .bubble.bot{align-self:flex-start;background:var(--bubble-bot);border:1px solid var(--line)}
-
 .chatrow{display:flex;gap:8px;align-items:end}
 .chatrow textarea{min-height:52px;max-height:130px;flex:1}
 .chatrow button{height:50px}
-
 .emergency{border-left:4px solid var(--red)}
 .tag{display:inline-block;padding:4px 9px;border-radius:99px;background:var(--green2);color:var(--green);font-size:12px;font-weight:700}
 .split{display:flex;justify-content:space-between;gap:10px;align-items:center}
 .hidden{display:none!important}
 .footer{font-size:12px;color:var(--muted);line-height:1.6;padding:14px 4px}
-
 [dir=rtl] body{text-align:right}
 [dir=rtl] .tile{text-align:right}
 [dir=rtl] textarea,[dir=rtl] input,[dir=rtl] select{direction:rtl;text-align:right}
 [dir=rtl] .bubble.user{align-self:flex-start}
 [dir=rtl] .bubble.bot{align-self:flex-end}
 [dir=rtl] .emergency{border-left:0;border-right:4px solid var(--red)}
-
 .choice-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
 .choice{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:11px;padding:10px;background:var(--card-bg);font-size:14px}
 .choice input{width:auto;margin:0;accent-color:var(--green)}
-
 .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-
 .geo-result{margin-top:12px}
 .place{background:var(--place-bg);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px}
 .place strong{color:var(--green)}
-
 .mtc-question{margin-bottom:14px}
 .mtc-question label{font-weight:600;text-transform:none;letter-spacing:0}
 .mtc-result{background:var(--place-bg);border:1px solid var(--green);border-radius:14px;padding:16px;margin-top:14px}
 .mtc-title{color:var(--green);font-weight:800}
-
 .carnet{background:var(--carnet-bg);border:1px solid var(--line);border-radius:14px;padding:15px;margin-top:14px}
 .carnet-extrait{font-style:italic;background:var(--card-bg);border-radius:10px;padding:12px;margin:10px 0}
-
 .result-box{border:1px solid var(--line);border-radius:14px;padding:15px;margin-top:14px;background:var(--result-bg)}
 .result-rouge{border-color:var(--red);background:var(--danger-bg)}
 .result-orange{border-color:#c77b1f;background:var(--result-bg)}
 .result-vert{border-color:var(--green)}
-
 .prompt-box{background:var(--prompt-bg);border:1px solid var(--line);border-radius:12px;padding:13px;font-family:monospace;font-size:13px;white-space:pre-wrap;max-height:380px;overflow:auto}
-
-.phrase-texte{padding:10px;background:var(--result-bg);border-radius:10px;margin:10px 0;font-size:17px;font-weight:600}
-
-.bouton-appel{display:block;padding:12px 16px;margin:6px 0;background:var(--danger-bg);color:var(--red);border:1px solid var(--danger-border);border-radius:12px;font-weight:700;text-decoration:none;text-align:center}
-.bouton-appel:hover{background:var(--red);color:white}
-
-#keyboard{margin-top:12px}
-.champ-clavier{outline:2px solid var(--green)}
-
-@media(max-width:650px){
-.shell{padding:12px 12px 90px}
-.hero{padding:20px}
-.grid{grid-template-columns:1fr}
-.card{padding:16px}
-.choice-grid,.fields{grid-template-columns:1fr}
-}
-
+@media(max-width:650px){.shell{padding:12px 12px 90px}.hero{padding:20px}.grid{grid-template-columns:1fr}.card{padding:16px}.choice-grid,.fields{grid-template-columns:1fr}}
 @media print{
-body{background:white!important;color:black!important}
-.shell>*:not(#sante){display:none!important}
+<!-- Bibliothèque principale -->
+<script src="https://cdn.jsdelivr.net/npm/simple-keyboard@latest/build/index.js"></script>
+
+<!-- Ton JavaScript LYA -->
+<script src="js/lya.js"></script>
+   body{background:white!important;color:black!important}.shell>*:not(#sante){display:none!important}
 .tabs,.hero,.card:not(#pdfCard),#pdfActions{display:none!important}
 #pdfCard{box-shadow:none;border:0}
 }
 </style>
+   <!-- =================================
+     CLAVIER VIRTUEL LYA
+================================== -->
+
+
+
+</div>
 </head>
 
 <body>
+<!-- =====================================================
+     2. STRUCTURE HTML — en-tête, navigation et modules
+     ===================================================== -->
+<!-- =====================================================
+     CLAVIER VIRTUEL ADAPTÉ À LA LANGUE
+     ===================================================== -->
+
+</div>   
 <main class="shell">
 
 <header>
 <div class="logo">L</div>
-
 <div class="brand">
 <strong data-i18n="brandName">Lya</strong>
 <small data-i18n="brandTagline">Santé & bien-être, dans votre langue</small>
 </div>
-
 <button class="theme-toggle" id="themeToggle" aria-label="Mode sombre">🌙</button>
-
 <select class="lang" id="language" aria-label="Langue">
 <option value="fr">Français</option>
 <option value="en">English</option>
@@ -177,9 +152,7 @@ body{background:white!important;color:black!important}
 <button class="tab" data-tab="aide" aria-selected="false" data-i18n="tabHelp">📍 Trouver de l’aide</button>
 </nav>
 
-<!-- ================= ACCUEIL ================= -->
 <section id="accueil" class="panel active">
-
 <div class="hero">
 <div class="eyebrow" data-i18n="homeEyebrow">Un espace pour vous</div>
 <h1 data-i18n="homeTitle">Bonjour. Comment pouvons-nous vous aider ?</h1>
@@ -191,108 +164,36 @@ body{background:white!important;color:black!important}
 <h2 data-i18n="urgentTitle">Besoin d’une aide urgente ?</h2>
 <span class="tag" data-i18n="urgentTag">Priorité sécurité</span>
 </div>
-
 <p class="notice" data-i18n="urgentDesc">
 En cas de douleur thoracique, difficulté à respirer, perte de connaissance, convulsions, saignement abondant, confusion ou idées suicidaires, appelez immédiatement les urgences.
 </p>
-
 <button class="danger" id="urgentButton" data-i18n="urgentBtn">🚨 Voir les consignes d’urgence</button>
-
-<div id="urgenceDetails" class="hidden" style="margin-top:14px">
-<label data-i18n="helpCountryLabel">Pays</label>
-
-<select id="paysUrgence">
-<option value="FR">🇫🇷 France</option>
-<option value="BE">🇧🇪 Belgique</option>
-<option value="CH">🇨🇭 Suisse</option>
-<option value="CA">🇨🇦 Canada</option>
-<option value="SN">🇸🇳 Sénégal</option>
-<option value="MA">🇲🇦 Maroc</option>
-<option value="ML">🇲🇱 Mali</option>
-<option value="CI">🇨🇮 Côte d’Ivoire</option>
-<option value="CM">🇨🇲 Cameroun</option>
-<option value="TR">🇹🇷 Turquie</option>
-<option value="KE">🇰🇪 Kenya</option>
-<option value="TZ">🇹🇿 Tanzanie</option>
-<option value="international">🌍 Autre / international</option>
-</select>
-
-<button class="secondary full" id="btnPositionUrgence">📍 Détecter ma position</button>
-<p id="statutPositionUrgence" class="notice"></p>
-
-<div id="numerosUrgenceRapides" class="notice"></div>
-<div id="boutonsAppelUrgence"></div>
-</div>
 </div>
 
 <h2 data-i18n="whatDoTitle">Que souhaitez-vous faire ?</h2>
-
 <div class="grid">
-<button class="tile" data-go="triage">
-<span class="ico">🚨</span>
-<strong data-i18n="tileTriage">Triage</strong>
-<small data-i18n="tileTriageSub">Est-ce urgent ? Que faire maintenant ?</small>
-</button>
-
-<button class="tile" data-go="phrase">
-<span class="ico">💬</span>
-<strong data-i18n="tilePhrase">Phrase médecin</strong>
-<small data-i18n="tilePhraseSub">Expliquer ma situation dans une autre langue</small>
-</button>
-
-<button class="tile" data-go="mtc">
-<span class="ico">🌿</span>
-<strong data-i18n="tileMtc">MTC interactive</strong>
-<small data-i18n="tileMtcSub">22 questions facultatives</small>
-</button>
-
-<button class="tile" data-go="sante">
-<span class="ico">📄</span>
-<strong data-i18n="tilePdf">Dossier PDF</strong>
-<small data-i18n="tilePdfSub">À montrer à un professionnel</small>
-</button>
-
-<button class="tile" data-go="aide">
-<span class="ico">📍</span>
-<strong data-i18n="tileHelp">Trouver de l’aide</strong>
-<small data-i18n="tileHelpSub">Pharmacie, médecin ou hôpital proche</small>
-</button>
+<button class="tile" data-go="triage"><span class="ico">🚨</span><strong data-i18n="tileTriage">Triage</strong><small data-i18n="tileTriageSub">Est-ce urgent ? Que faire maintenant ?</small></button>
+<button class="tile" data-go="phrase"><span class="ico">💬</span><strong data-i18n="tilePhrase">Phrase médecin</strong><small data-i18n="tilePhraseSub">Expliquer ma situation dans une autre langue</small></button>
+<button class="tile" data-go="mtc"><span class="ico">🌿</span><strong data-i18n="tileMtc">MTC interactive</strong><small data-i18n="tileMtcSub">22 questions facultatives</small></button>
+<button class="tile" data-go="sante"><span class="ico">📄</span><strong data-i18n="tilePdf">Dossier PDF</strong><small data-i18n="tilePdfSub">À montrer à un professionnel</small></button>
+<button class="tile" data-go="aide"><span class="ico">📍</span><strong data-i18n="tileHelp">Trouver de l’aide</strong><small data-i18n="tileHelpSub">Pharmacie, médecin ou hôpital proche</small></button>
 </div>
-
-<button class="secondary full" id="btnPayerConsultation" data-i18n="payConsultation" style="margin-top:18px">
-💳 Consultation Lya — 4,99 USD
-</button>
-
-<button class="secondary full" id="btnInstaller" style="display:none" data-i18n="installApp">
-📲 Installer Lya
-</button>
 
 <p class="footer" data-i18n="footerHome">
 Lya informe et oriente. Elle ne pose pas de diagnostic, ne prescrit pas de traitement et ne remplace jamais les services d’urgence.
 </p>
 </section>
 
-<!-- ================= ASSISTANT ================= -->
 <section id="assistant" class="panel">
-
 <div class="card">
 <div class="split">
-<div>
-<div class="eyebrow" data-i18n="chatEyebrow">Votre espace de dialogue</div>
-<h2 data-i18n="chatTitle">Parler avec Lya</h2>
-</div>
-
+<div><div class="eyebrow" data-i18n="chatEyebrow">Votre espace de dialogue</div><h2 data-i18n="chatTitle">Parler avec Lya</h2></div>
 <span class="tag" data-i18n="chatTag">Multilingue</span>
 </div>
-
-<p class="notice" data-i18n="chatNotice">
-Écrivez quelques mots. Lya vous aide à décrire votre situation et vous oriente vers les bons réflexes. Ce module n’utilise pas d’intelligence artificielle.
-</p>
+<p class="notice" data-i18n="chatNotice">Écrivez quelques mots. Lya vous aide à décrire votre situation et vous oriente vers les bons réflexes. Ce module n’utilise pas d’intelligence artificielle.</p>
 
 <div id="chatlog" class="chatlog">
-<div class="bubble bot" data-i18n="chatWelcome">
-Bonjour, je suis Lya. Que souhaitez-vous comprendre aujourd’hui ?
-</div>
+<div class="bubble bot" data-i18n="chatWelcome">Bonjour, je suis Lya. Que souhaitez-vous comprendre aujourd’hui ?</div>
 </div>
 
 <div class="chatrow">
@@ -300,17 +201,11 @@ Bonjour, je suis Lya. Que souhaitez-vous comprendre aujourd’hui ?
 <button class="primary" id="send" data-i18n="chatSend">Envoyer</button>
 </div>
 
-<div id="keyboard"></div>
-
-<p class="notice" data-i18n="chatPrivacy">
-Vos messages restent dans cette page. Évitez tout de même d’écrire des informations personnelles sensibles.
-</p>
+<p class="notice" data-i18n="chatPrivacy">Vos messages restent dans cette page. Évitez tout de même d’écrire des informations personnelles sensibles.</p>
 </div>
 </section>
 
-<!-- ================= TRIAGE ================= -->
 <section id="triage" class="panel">
-
 <div class="hero">
 <div class="eyebrow" data-i18n="triageEyebrow">Priorité sécurité</div>
 <h1 data-i18n="triageTitle">🚨 Triage</h1>
@@ -328,41 +223,16 @@ Douleur thoracique, difficulté à respirer, perte de connaissance, convulsions,
 <h2 data-i18n="triageSafetyTitle">Questions de sécurité</h2>
 
 <div class="choice-grid">
-<label class="choice">
-<input type="radio" name="t_chest" value="oui">
-<span data-i18n="triageChest">Douleur ou oppression thoracique</span>
-</label>
-
-<label class="choice">
-<input type="radio" name="t_breath" value="oui">
-<span data-i18n="triageBreath">Difficulté à respirer</span>
-</label>
-
-<label class="choice">
-<input type="radio" name="t_conscious" value="oui">
-<span data-i18n="triageConscious">Perte de connaissance / confusion</span>
-</label>
-
-<label class="choice">
-<input type="radio" name="t_seizure" value="oui">
-<span data-i18n="triageSeizure">Convulsions</span>
-</label>
-
-<label class="choice">
-<input type="radio" name="t_bleeding" value="oui">
-<span data-i18n="triageBleeding">Saignement abondant</span>
-</label>
-
-<label class="choice">
-<input type="radio" name="t_suicide" value="oui">
-<span data-i18n="triageSuicide">Idées suicidaires</span>
-</label>
+<label class="choice"><input type="radio" name="t_chest" value="oui"> <span data-i18n="triageChest">Douleur ou oppression thoracique</span></label>
+<label class="choice"><input type="radio" name="t_breath" value="oui"> <span data-i18n="triageBreath">Difficulté à respirer</span></label>
+<label class="choice"><input type="radio" name="t_conscious" value="oui"> <span data-i18n="triageConscious">Perte de connaissance / confusion</span></label>
+<label class="choice"><input type="radio" name="t_seizure" value="oui"> <span data-i18n="triageSeizure">Convulsions</span></label>
+<label class="choice"><input type="radio" name="t_bleeding" value="oui"> <span data-i18n="triageBleeding">Saignement abondant</span></label>
+<label class="choice"><input type="radio" name="t_suicide" value="oui"> <span data-i18n="triageSuicide">Idées suicidaires</span></label>
 </div>
 
 <h2 data-i18n="triageDescribeTitle">Décrivez la situation</h2>
-
 <label data-i18n="triageZoneLabel">Où avez-vous mal ou quel est votre symptôme principal ?</label>
-
 <select id="triageZone">
 <option value="" data-i18n="triageChoose">— Choisir —</option>
 <option value="head" data-i18n="zoneHead">Tête</option>
@@ -377,32 +247,21 @@ Douleur thoracique, difficulté à respirer, perte de connaissance, convulsions,
 </select>
 
 <label data-i18n="triageDurationLabel">Depuis combien de temps ?</label>
-
 <select id="triageDuree">
 <option value="" data-i18n="triageChoose">— Choisir —</option>
-<option value="minutes" data-i18n="durMinutes">Quelques minutes</option>
-<option value="hours" data-i18n="durHours">Quelques heures</option>
-<option value="yesterday" data-i18n="durYesterday">Depuis hier</option>
-<option value="days" data-i18n="durDays">Quelques jours</option>
-<option value="weeks" data-i18n="durWeeks">Plusieurs semaines</option>
-<option value="unknown" data-i18n="durUnknown">Je ne sais pas</option>
+<option data-i18n="durMinutes">Quelques minutes</option>
+<option data-i18n="durHours">Quelques heures</option>
+<option data-i18n="durYesterday">Depuis hier</option>
+<option data-i18n="durDays">Quelques jours</option>
+<option data-i18n="durWeeks">Plusieurs semaines</option>
+<option data-i18n="durUnknown">Je ne sais pas</option>
 </select>
 
 <label data-i18n="triageIntensityLabel">Intensité (0 à 10)</label>
-
 <select id="triageIntensite">
 <option value="">—</option>
-<option>0</option>
-<option>1</option>
-<option>2</option>
-<option>3</option>
-<option>4</option>
-<option>5</option>
-<option>6</option>
-<option>7</option>
-<option>8</option>
-<option>9</option>
-<option>10</option>
+<option>0</option><option>1</option><option>2</option><option>3</option><option>4</option>
+<option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option>
 </select>
 
 <label data-i18n="triageTextLabel">Décrivez avec vos mots</label>
@@ -414,9 +273,7 @@ Douleur thoracique, difficulté à respirer, perte de connaissance, convulsions,
 </div>
 </section>
 
-<!-- ================= PHRASE MÉDECIN ================= -->
 <section id="phrase" class="panel">
-
 <div class="hero">
 <div class="eyebrow" data-i18n="phraseEyebrow">Communication</div>
 <h1 data-i18n="phraseTitle">💬 Phrase pour le médecin</h1>
@@ -427,7 +284,6 @@ Douleur thoracique, difficulté à respirer, perte de connaissance, convulsions,
 <h2 data-i18n="phraseSituationTitle">Ma situation</h2>
 
 <label data-i18n="phraseProblemLabel">Problème principal</label>
-
 <select id="phraseSituation">
 <option value="" data-i18n="phraseChoose">— Choisir —</option>
 <option value="douleur" data-i18n="phrasePain">J’ai mal</option>
@@ -443,7 +299,6 @@ Douleur thoracique, difficulté à respirer, perte de connaissance, convulsions,
 </select>
 
 <label data-i18n="phraseZoneLabel">Où avez-vous mal ?</label>
-
 <select id="phraseZone">
 <option value="" data-i18n="phraseChoose">— Choisir —</option>
 <option value="head" data-i18n="zoneHead">Tête</option>
@@ -458,7 +313,6 @@ Douleur thoracique, difficulté à respirer, perte de connaissance, convulsions,
 </select>
 
 <label data-i18n="phraseDurationLabel">Depuis combien de temps ?</label>
-
 <select id="phraseDuree">
 <option value="" data-i18n="phraseChoose">—</option>
 <option value="minutes" data-i18n="durMinutes">Quelques minutes</option>
@@ -470,26 +324,15 @@ Douleur thoracique, difficulté à respirer, perte de connaissance, convulsions,
 </select>
 
 <label data-i18n="phraseIntensityLabel">Intensité (0 à 10)</label>
-
 <select id="phraseIntensite">
 <option value="">—</option>
-<option>0</option>
-<option>1</option>
-<option>2</option>
-<option>3</option>
-<option>4</option>
-<option>5</option>
-<option>6</option>
-<option>7</option>
-<option>8</option>
-<option>9</option>
-<option>10</option>
+<option>0</option><option>1</option><option>2</option><option>3</option><option>4</option>
+<option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option>
 </select>
 
 <div class="fields">
 <div>
 <label data-i18n="phrasePatientLang">Ma langue</label>
-
 <select id="phraseLanguePatient">
 <option value="fr">Français</option>
 <option value="en">English</option>
@@ -503,7 +346,6 @@ Douleur thoracique, difficulté à respirer, perte de connaissance, convulsions,
 
 <div>
 <label data-i18n="phraseDoctorLang">Langue du médecin</label>
-
 <select id="phraseLangueMedecin">
 <option value="fr">Français</option>
 <option value="en">English</option>
@@ -520,34 +362,9 @@ Douleur thoracique, difficulté à respirer, perte de connaissance, convulsions,
 
 <div id="phraseResultat"></div>
 </div>
-
-<!-- BLOC VOIX -->
-<div class="card">
-<h2>🔊 Lecture à voix haute</h2>
-
-<label>Texte à lire</label>
-
-<select id="langueSourceVoix">
-<option value="fr">Français</option>
-<option value="en">English</option>
-<option value="es">Español</option>
-<option value="ar">العربية</option>
-<option value="zh">中文</option>
-<option value="tr">Türkçe</option>
-<option value="sw">Kiswahili</option>
-</select>
-
-<textarea id="texteAVoice" placeholder="Texte à lire…"></textarea>
-
-<button class="primary full" id="btnLireTexte">▶️ Lire le texte</button>
-
-<p id="statutVoix" class="notice"></p>
-</div>
 </section>
 
-<!-- ================= MTC ================= -->
 <section id="mtc" class="panel">
-
 <div class="hero">
 <div class="eyebrow" data-i18n="mtcEyebrow">Espace MTC</div>
 <h1 data-i18n="mtcTitle">🌿 Exploration interactive de la MTC</h1>
@@ -570,44 +387,23 @@ En cas de douleur thoracique, difficulté à respirer, perte de connaissance, sa
 <button class="primary full" id="btnMtc" data-i18n="mtcBtn">🌿 Voir mes repères exploratoires</button>
 
 <div id="mtcResultat"></div>
-
-<button class="secondary full" id="btnAnalyseInternationale">
-🌍 Analyse approfondie — plantes et acupuncture
-</button>
-
-<div id="analyseInternationaleResultat" class="hidden">
-<label>Analyse exploratoire préparée</label>
-<div class="prompt-box" id="analyseInternationaleTexte"></div>
-
-<button class="secondary full" id="btnCopierAnalyseInternationale">
-📋 Copier l’analyse
-</button>
-</div>
-
-<p class="notice">
-Cette analyse est documentaire et exploratoire. Elle ne constitue pas un diagnostic, une prescription ou une recommandation de traitement.
-</p>
 </div>
 
 <div class="card">
 <h2 data-i18n="mtcConceptsTitle">Repères traditionnels</h2>
-
 <div class="grid">
 <div class="card" style="box-shadow:none">
 <h3 data-i18n="mtcYinYangTitle">☯️ Yin et Yang</h3>
 <p class="notice" data-i18n="mtcYinYangDesc">Deux notions complémentaires et changeantes : repos et activité, fraîcheur et chaleur, intériorité et expression.</p>
 </div>
-
 <div class="card" style="box-shadow:none">
 <h3 data-i18n="mtcQiTitle">🌬️ Qi</h3>
 <p class="notice" data-i18n="mtcQiDesc">Dans la pensée chinoise, le Qi décrit une dynamique de vitalité et de circulation. C’est un concept traditionnel, pas une mesure médicale moderne.</p>
 </div>
-
 <div class="card" style="box-shadow:none">
 <h3 data-i18n="mtcMeridianTitle">🧭 Méridiens</h3>
 <p class="notice" data-i18n="mtcMeridianDesc">Cartographie traditionnelle utilisée notamment en acupuncture. Les méridiens ne correspondent pas directement aux nerfs ou vaisseaux anatomiques.</p>
 </div>
-
 <div class="card" style="box-shadow:none">
 <h3 data-i18n="mtcFiveTitle">🌱 Cinq mouvements</h3>
 <p class="notice" data-i18n="mtcFiveDesc">Bois, Feu, Terre, Métal et Eau : un modèle symbolique de relations et de cycles.</p>
@@ -618,14 +414,14 @@ Cette analyse est documentaire et exploratoire. Elle ne constitue pas un diagnos
 <div class="card emergency">
 <h2 data-i18n="mtcSubstituteTitle">Une tradition à découvrir, pas un substitut aux soins</h2>
 <p class="notice" data-i18n="mtcSubstituteDesc">
-Les concepts de la MTC sont culturels et descriptifs. Ils ne permettent pas de déterminer un état de santé. Ne retardez jamais une consultation, un traitement prescrit ou un recours aux urgences. Pour toute plante, complément ou pratique corporelle, parlez-en à un professionnel de santé.
+Les concepts de la MTC sont culturels et descriptifs. Ils ne permettent pas de déterminer un état de santé.
+Ne retardez jamais une consultation, un traitement prescrit ou un recours aux urgences.
+Pour toute plante, complément ou pratique corporelle, parlez-en à un professionnel de santé.
 </p>
 </div>
 </section>
 
-<!-- ================= DOSSIER PDF ================= -->
 <section id="sante" class="panel">
-
 <div class="hero">
 <div class="eyebrow" data-i18n="pdfEyebrow">Information santé</div>
 <h1 data-i18n="pdfTitle">📄 Dossier de consultation</h1>
@@ -637,7 +433,6 @@ Les concepts de la MTC sont culturels et descriptifs. Ils ne permettent pas de d
 <p class="notice" data-i18n="pdfDossierDesc">Tous les champs sont facultatifs. Vos informations restent dans cette page. Le dossier peut être imprimé ou enregistré en PDF.</p>
 
 <h3 data-i18n="pdfWhereTitle">1. Où avez-vous mal ?</h3>
-
 <div class="choice-grid" id="painRegions">
 <label class="choice"><input type="checkbox" value="head"> <span data-i18n="zoneHead">Tête</span></label>
 <label class="choice"><input type="checkbox" value="face"> <span data-i18n="pdfFace">Visage / mâchoire</span></label>
@@ -660,44 +455,31 @@ Les concepts de la MTC sont culturels et descriptifs. Ils ne permettent pas de d
 </div>
 
 <h3 data-i18n="pdfPainTitle">2. Décrivez la douleur</h3>
-
 <div class="fields">
 <div>
 <label data-i18n="pdfIntensity">Intensité (0 à 10)</label>
-
 <select id="painIntensity">
 <option value="">—</option>
-<option>0</option>
-<option>1</option>
-<option>2</option>
-<option>3</option>
-<option>4</option>
-<option>5</option>
-<option>6</option>
-<option>7</option>
-<option>8</option>
-<option>9</option>
-<option>10</option>
+<option>0</option><option>1</option><option>2</option><option>3</option><option>4</option>
+<option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option>
 </select>
 </div>
 
 <div>
 <label data-i18n="pdfSinceWhen">Depuis quand ?</label>
-
 <select id="painDuration">
 <option value="" data-i18n="phraseChoose">—</option>
-<option value="minutes" data-i18n="durMinutes">Quelques minutes</option>
-<option value="hours" data-i18n="durHours">Quelques heures</option>
-<option value="yesterday" data-i18n="durYesterday">Depuis hier</option>
-<option value="days" data-i18n="durDays">Quelques jours</option>
-<option value="weeks" data-i18n="durWeeks">Plusieurs semaines</option>
-<option value="months" data-i18n="durMonths">Plusieurs mois</option>
+<option data-i18n="durMinutes">Quelques minutes</option>
+<option data-i18n="durHours">Quelques heures</option>
+<option data-i18n="durYesterday">Depuis hier</option>
+<option data-i18n="durDays">Quelques jours</option>
+<option data-i18n="durWeeks">Plusieurs semaines</option>
+<option data-i18n="durMonths">Plusieurs mois</option>
 </select>
 </div>
 
 <div>
 <label data-i18n="pdfPainType">Type de douleur</label>
-
 <select id="painType">
 <option value="" data-i18n="phraseChoose">—</option>
 <option data-i18n="pdfBurn">Brûlure</option>
@@ -712,7 +494,6 @@ Les concepts de la MTC sont culturels et descriptifs. Ils ne permettent pas de d
 
 <div>
 <label data-i18n="pdfCourse">Évolution</label>
-
 <select id="painCourse">
 <option value="" data-i18n="phraseChoose">—</option>
 <option data-i18n="pdfPermanent">Permanente</option>
@@ -725,7 +506,6 @@ Les concepts de la MTC sont culturels et descriptifs. Ils ne permettent pas de d
 </div>
 
 <h3 data-i18n="pdfSymptomsTitle">3. Autres symptômes</h3>
-
 <div class="choice-grid">
 <label class="choice"><input type="checkbox" id="symFever"> <span data-i18n="pdfFever">Fièvre</span></label>
 <label class="choice"><input type="checkbox" id="symBreath"> <span data-i18n="triageBreath">Difficulté à respirer</span></label>
@@ -741,7 +521,6 @@ Les concepts de la MTC sont culturels et descriptifs. Ils ne permettent pas de d
 <div class="fields">
 <div>
 <label data-i18n="pdfPatientLang">Langue du patient</label>
-
 <select id="patientLanguage">
 <option value="fr">Français</option>
 <option value="en">English</option>
@@ -755,7 +534,6 @@ Les concepts de la MTC sont culturels et descriptifs. Ils ne permettent pas de d
 
 <div>
 <label data-i18n="pdfDoctorLang">Langue du médecin / document</label>
-
 <select id="doctorLanguage">
 <option value="fr">Français</option>
 <option value="en">English</option>
@@ -769,24 +547,15 @@ Les concepts de la MTC sont culturels et descriptifs. Ils ne permettent pas de d
 </div>
 
 <div id="pdfActions">
-<button class="primary full" id="makePainPdf" data-i18n="pdfBtn">
-📄 Créer le dossier bilingue / Imprimer en PDF
-</button>
-
-<button class="secondary full" id="makePrompt" data-i18n="pdfPromptBtn">
-🤖 Préparer un prompt pour une IA
-</button>
+<button class="primary full" id="makePainPdf" data-i18n="pdfBtn">📄 Créer le dossier bilingue / Imprimer en PDF</button>
+<button class="secondary full" id="makePrompt" data-i18n="pdfPromptBtn">🤖 Préparer un prompt pour une IA</button>
 </div>
 
 <div id="painPdfStatus" class="notice"></div>
-
 <div id="promptResult" class="hidden">
 <label data-i18n="pdfPromptLabel">Prompt préparé</label>
 <div class="prompt-box" id="promptOutput"></div>
-
-<button class="secondary full" id="copyPrompt" data-i18n="pdfCopyPrompt">
-📋 Copier le prompt
-</button>
+<button class="secondary full" id="copyPrompt" data-i18n="pdfCopyPrompt">📋 Copier le prompt</button>
 </div>
 </div>
 
@@ -795,9 +564,7 @@ Les informations générales ne remplacent pas une évaluation individuelle. Ne 
 </p>
 </section>
 
-<!-- ================= AIDE ================= -->
 <section id="aide" class="panel">
-
 <div class="hero">
 <div class="eyebrow" data-i18n="helpEyebrow">Accès aux soins</div>
 <h1 data-i18n="helpTitle">📍 Trouver le bon interlocuteur</h1>
@@ -806,7 +573,6 @@ Les informations générales ne remplacent pas une évaluation individuelle. Ne 
 
 <div class="card">
 <button class="primary full" id="btnLocate" data-i18n="helpLocate">📍 Me localiser</button>
-
 <div id="geoStatus" class="notice"></div>
 <div id="geoError" class="notice" style="color:var(--red)"></div>
 
@@ -821,29 +587,19 @@ Les informations générales ne remplacent pas une évaluation individuelle. Ne 
 
 <div class="card">
 <label data-i18n="helpSearchLabel">Recherche par ville ou adresse</label>
-
 <select id="service">
 <option value="pharmacy" data-i18n="helpPharmacyOption">Pharmacie</option>
 <option value="doctor" data-i18n="helpDoctorOption">Médecin / centre de santé</option>
 <option value="hospital" data-i18n="helpHospitalOption">Hôpital / urgences</option>
 </select>
-
 <input id="place" data-i18n-placeholder="helpPlacePlaceholder" placeholder="Ex. : Saint-Étienne">
-
-<button class="primary full" id="searchPlace" data-i18n="helpSearchBtn">
-Rechercher sur la carte
-</button>
-
-<p class="notice" data-i18n="helpSearchNotice">
-En cas d’urgence, appelez directement les secours au lieu d’attendre une recherche.
-</p>
+<button class="primary full" id="searchPlace" data-i18n="helpSearchBtn">Rechercher sur la carte</button>
+<p class="notice" data-i18n="helpSearchNotice">En cas d’urgence, appelez directement les secours au lieu d’attendre une recherche.</p>
 </div>
 
 <div class="card emergency">
 <h2 data-i18n="helpEmergencyTitle">Numéros d’urgence</h2>
-
 <label data-i18n="helpCountryLabel">Pays</label>
-
 <select id="country">
 <option value="FR">🇫🇷 France</option>
 <option value="SN">🇸🇳 Sénégal</option>
@@ -856,2191 +612,1247 @@ En cas d’urgence, appelez directement les secours au lieu d’attendre une rec
 <option value="TZ">🇹🇿 Tanzanie</option>
 <option value="international">🌍 Autre / international</option>
 </select>
-
 <div id="emergencyNumbers" class="notice"></div>
 </div>
 </section>
 
 <footer class="footer" data-i18n="footerMain">
-Prototype local sans intelligence artificielle : les réponses sont limitées à des repères prédéfinis. Lya n’est pas un dispositif médical. Les contenus doivent être vérifiés et les traductions relues avant toute diffusion.
+Prototype local sans intelligence artificielle : les réponses sont limitées à des repères prédéfinis.
+Lya n’est pas un dispositif médical. Les contenus doivent être vérifiés et les traductions relues avant toute diffusion.
 </footer>
 
 </main>
 
-<!-- Clavier virtuel -->
-<script src="https://cdn.jsdelivr.net/npm/simple-keyboard@3/build/index.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/simple-keyboard-layouts@3/build/index.js"></script>
-
-<!-- Données LYA -->
-<script src="js/data.js"></script>
-
-<!-- Logique LYA -->
-<script src="js/lya.js"></script>
-
-<!-- Service worker -->
 <script>
-if ("serviceWorker" in navigator) {
-navigator.serviceWorker
-.register("./sw.js")
-.catch((erreur) => {
-console.error("Service worker non enregistré :", erreur);
-});
-}
-</script>
-
-
 /* =========================================================
-   LYA — LOGIQUE PRINCIPALE
+   3. JAVASCRIPT — utilitaires, données, logique et démarrage
    ========================================================= */
+const $ = id => document.getElementById(id);
 
-const $ = (id) => document.getElementById(id);
-
-function escapeHTML(valeur) {
-  return String(valeur ?? "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
+// Échappe les données avant leur insertion dans le document imprimable.
+function escapeHTML(value){
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+  })[char]);
 }
 
-function t(cle) {
-  return I18N[currentLang]?.[cle] ?? I18N.fr[cle] ?? cle;
+/* ========== TRADUCTIONS ========== */
+const I18N = {
+fr:{
+brandName:"Lya",brandTagline:"Santé & bien-être, dans votre langue",
+tabHome:"Accueil",tabAssistant:"Assistant",tabTriage:"🚨 Triage",tabPhrase:"💬 Phrase médecin",tabMtc:"🌿 MTC",tabPdf:"📄 Dossier PDF",tabHelp:"📍 Trouver de l’aide",
+homeEyebrow:"Un espace pour vous",homeTitle:"Bonjour. Comment pouvons-nous vous aider ?",
+homeDesc:"Lya vous aide à trier une situation, à vous faire comprendre par un professionnel, à trouver de l’aide et à explorer des repères traditionnels. Elle ne pose pas de diagnostic et ne remplace pas un professionnel.",
+urgentTitle:"Besoin d’une aide urgente ?",urgentTag:"Priorité sécurité",
+urgentDesc:"En cas de douleur thoracique, difficulté à respirer, perte de connaissance, convulsions, saignement abondant, confusion ou idées suicidaires, appelez immédiatement les urgences.",
+urgentBtn:"🚨 Voir les consignes d’urgence",
+whatDoTitle:"Que souhaitez-vous faire ?",
+tileTriage:"Triage",tileTriageSub:"Est-ce urgent ? Que faire maintenant ?",
+tilePhrase:"Phrase médecin",tilePhraseSub:"Expliquer ma situation dans une autre langue",
+tileMtc:"MTC interactive",tileMtcSub:"22 questions facultatives",
+tilePdf:"Dossier PDF",tilePdfSub:"À montrer à un professionnel",
+tileHelp:"Trouver de l’aide",tileHelpSub:"Pharmacie, médecin ou hôpital proche",
+footerHome:"Lya informe et oriente. Elle ne pose pas de diagnostic, ne prescrit pas de traitement et ne remplace jamais les services d’urgence.",
+chatEyebrow:"Votre espace de dialogue",chatTitle:"Parler avec Lya",chatTag:"Multilingue",
+chatNotice:"Écrivez quelques mots. Lya vous aide à décrire votre situation et vous oriente vers les bons réflexes. Ce module n’utilise pas d’intelligence artificielle.",
+chatWelcome:"Bonjour, je suis Lya. Que souhaitez-vous comprendre aujourd’hui ?",
+chatPlaceholder:"Écrivez votre message…",chatSend:"Envoyer",
+chatPrivacy:"Vos messages restent dans cette page. Évitez tout de même d’écrire des informations personnelles sensibles.",
+triageEyebrow:"Priorité sécurité",triageTitle:"🚨 Triage",triageDesc:"Ce module aide à repérer des signes nécessitant une consultation rapide. Il ne pose pas de diagnostic.",
+triageDangerTitle:"Si vous êtes en danger immédiat",
+triageDangerDesc:"Douleur thoracique, difficulté à respirer, perte de connaissance, convulsions, saignement abondant, confusion ou idées suicidaires : appelez immédiatement les urgences.",
+triageSafetyTitle:"Questions de sécurité",
+triageChest:"Douleur ou oppression thoracique",triageBreath:"Difficulté à respirer",triageConscious:"Perte de connaissance / confusion",triageSeizure:"Convulsions",triageBleeding:"Saignement abondant",triageSuicide:"Idées suicidaires",
+triageDescribeTitle:"Décrivez la situation",triageZoneLabel:"Où avez-vous mal ou quel est votre symptôme principal ?",
+triageChoose:"— Choisir —",zoneHead:"Tête",zoneThroat:"Gorge",zoneChest:"Poitrine",zoneAbdomen:"Ventre",zoneBack:"Dos",zoneArm:"Bras",zoneLeg:"Jambe",zoneOther:"Autre",zoneUnknown:"Je ne sais pas",
+triageDurationLabel:"Depuis combien de temps ?",durMinutes:"Quelques minutes",durHours:"Quelques heures",durYesterday:"Depuis hier",durDays:"Quelques jours",durWeeks:"Plusieurs semaines",durMonths:"Plusieurs mois",durUnknown:"Je ne sais pas",
+triageIntensityLabel:"Intensité (0 à 10)",triageTextLabel:"Décrivez avec vos mots",triageTextPlaceholder:"Exemple : j’ai mal au ventre depuis deux jours et j’ai de la fièvre.",
+triageBtn:"🚨 Obtenir une orientation",
+phraseEyebrow:"Communication",phraseTitle:"💬 Phrase pour le médecin",phraseDesc:"Créez une phrase claire à montrer ou copier pour un professionnel qui ne parle pas votre langue.",
+phraseSituationTitle:"Ma situation",phraseProblemLabel:"Problème principal",phraseChoose:"— Choisir —",
+phrasePain:"J’ai mal",phraseFever:"J’ai de la fièvre",phraseBelly:"J’ai mal au ventre",phraseHead:"J’ai mal à la tête",phraseBreath:"J’ai du mal à respirer",phraseAllergy:"J’ai une allergie",phraseMeds:"Je prends des médicaments",phrasePregnant:"Je suis enceinte",phraseHelp:"J’ai besoin d’aide",phraseEmergency:"Urgence médicale",
+phraseZoneLabel:"Où avez-vous mal ?",phraseDurationLabel:"Depuis combien de temps ?",phraseIntensityLabel:"Intensité (0 à 10)",
+phrasePatientLang:"Ma langue",phraseDoctorLang:"Langue du médecin",phraseBtn:"💬 Créer ma phrase",
+mtcEyebrow:"Espace MTC",mtcTitle:"🌿 Exploration interactive de la MTC",mtcDesc:"Ce questionnaire explore des repères traditionnels et culturels. Il ne constitue pas un diagnostic, un traitement ou une recommandation médicale. Vous pouvez répondre à quelques questions seulement.",
+mtcWarningTitle:"⚠️ Avant de continuer",mtcWarningDesc:"En cas de douleur thoracique, difficulté à respirer, perte de connaissance, saignement, confusion, pouls irrégulier ou idées suicidaires, consultez sans attendre ou appelez les urgences.",
+mtcQuizTitle:"Questionnaire MTC — 22 questions facultatives",mtcQuizDesc:"Répondez uniquement aux questions qui vous concernent. Laissez les autres sur « Je ne sais pas ».",
+mtcBtn:"🌿 Voir mes repères exploratoires",mtcConceptsTitle:"Repères traditionnels",
+mtcYinYangTitle:"☯️ Yin et Yang",mtcYinYangDesc:"Deux notions complémentaires et changeantes : repos et activité, fraîcheur et chaleur, intériorité et expression.",
+mtcQiTitle:"🌬️ Qi",mtcQiDesc:"Dans la pensée chinoise, le Qi décrit une dynamique de vitalité et de circulation. C’est un concept traditionnel, pas une mesure médicale moderne.",
+mtcMeridianTitle:"🧭 Méridiens",mtcMeridianDesc:"Cartographie traditionnelle utilisée notamment en acupuncture. Les méridiens ne correspondent pas directement aux nerfs ou vaisseaux anatomiques.",
+mtcFiveTitle:"🌱 Cinq mouvements",mtcFiveDesc:"Bois, Feu, Terre, Métal et Eau : un modèle symbolique de relations et de cycles.",
+mtcSubstituteTitle:"Une tradition à découvrir, pas un substitut aux soins",mtcSubstituteDesc:"Les concepts de la MTC sont culturels et descriptifs. Ils ne permettent pas de déterminer un état de santé. Ne retardez jamais une consultation, un traitement prescrit ou un recours aux urgences. Pour toute plante, complément ou pratique corporelle, parlez-en à un professionnel de santé.",
+pdfEyebrow:"Information santé",pdfTitle:"📄 Dossier de consultation",pdfDesc:"Décrivez vos symptômes, localisez une douleur et créez un dossier bilingue pour un professionnel de santé.",
+pdfDossierTitle:"Dossier bilingue",pdfDossierDesc:"Tous les champs sont facultatifs. Vos informations restent dans cette page. Le dossier peut être imprimé ou enregistré en PDF.",
+pdfWhereTitle:"1. Où avez-vous mal ?",pdfFace:"Visage / mâchoire",pdfNeck:"Cou / nuque",pdfShoulderR:"Épaule droite",pdfShoulderL:"Épaule gauche",pdfUpperBack:"Haut du dos",pdfLowerBack:"Bas du dos",pdfUpperAbdomen:"Haut du ventre",pdfLowerAbdomen:"Bas du ventre",pdfPelvis:"Bassin / aine",pdfArmHand:"Bras / main",pdfHip:"Hanche / fesse",pdfThigh:"Cuisse",pdfKnee:"Genou",pdfLeg:"Jambe / mollet",pdfFoot:"Cheville / pied",pdfOther:"Autre / plusieurs endroits",
+pdfPainTitle:"2. Décrivez la douleur",pdfIntensity:"Intensité (0 à 10)",pdfSinceWhen:"Depuis quand ?",
+pdfPainType:"Type de douleur",pdfBurn:"Brûlure",pdfSting:"Piqûre / douleur aiguë",pdfThrob:"Élancement / pulsation",pdfPressure:"Pression / serrement",pdfPull:"Tiraillement",pdfNumb:"Engourdissement / fourmillements",pdfOtherType:"Autre / difficile à décrire",
+pdfCourse:"Évolution",pdfPermanent:"Permanente",pdfEpisodes:"Par épisodes",pdfWorsening:"S’aggrave",pdfImproving:"S’améliore",pdfChanging:"Va et vient / change de place",
+pdfSymptomsTitle:"3. Autres symptômes",pdfFever:"Fièvre",pdfVomit:"Vomissements",pdfDiarrhea:"Diarrhée",pdfBleeding:"Saignement",pdfPregnant:"Grossesse possible",
+pdfWords:"Vos mots exacts",pdfWordsPlaceholder:"Décrivez avec vos propres mots…",pdfPatientLang:"Langue du patient",pdfDoctorLang:"Langue du médecin / document",
+pdfBtn:"📄 Créer le dossier bilingue / Imprimer en PDF",pdfPromptBtn:"🤖 Préparer un prompt pour une IA",pdfPromptLabel:"Prompt préparé",pdfCopyPrompt:"📋 Copier le prompt",
+pdfDisclaimer:"Les informations générales ne remplacent pas une évaluation individuelle. Ne commencez, n’arrêtez ou ne modifiez jamais un traitement sur la seule base d’une réponse de Lya.",
+helpEyebrow:"Accès aux soins",helpTitle:"📍 Trouver le bon interlocuteur",helpDesc:"La géolocalisation est optionnelle. Elle nécessite votre autorisation et fonctionne généralement sur HTTPS ou localhost.",
+helpLocate:"📍 Me localiser",helpPharmacy:"💊 Pharmacies proches",helpDoctor:"🩺 Médecins / centres proches",helpHospital:"🏥 Hôpitaux / urgences proches",
+helpSearchLabel:"Recherche par ville ou adresse",helpPharmacyOption:"Pharmacie",helpDoctorOption:"Médecin / centre de santé",helpHospitalOption:"Hôpital / urgences",helpPlacePlaceholder:"Ex. : Saint-Étienne",helpSearchBtn:"Rechercher sur la carte",
+helpSearchNotice:"En cas d’urgence, appelez directement les secours au lieu d’attendre une recherche.",helpEmergencyTitle:"Numéros d’urgence",helpCountryLabel:"Pays",
+footerMain:"Prototype local sans intelligence artificielle : les réponses sont limitées à des repères prédéfinis. Lya n’est pas un dispositif médical. Les contenus doivent être vérifiés et les traductions relues avant toute diffusion."
+},
+en:{
+brandName:"Lya",brandTagline:"Health & wellness, in your language",
+tabHome:"Home",tabAssistant:"Assistant",tabTriage:"🚨 Triage",tabPhrase:"💬 Doctor phrase",tabMtc:"🌿 TCM",tabPdf:"📄 PDF file",tabHelp:"📍 Find help",
+homeEyebrow:"A space for you",homeTitle:"Hello. How can we help you?",
+homeDesc:"Lya helps you sort out a situation, communicate with a professional, find help and explore traditional reference points. She does not diagnose and does not replace a professional.",
+urgentTitle:"Need urgent help?",urgentTag:"Safety first",
+urgentDesc:"If you have chest pain, difficulty breathing, loss of consciousness, seizures, heavy bleeding, confusion or suicidal thoughts, call emergency services immediately.",
+urgentBtn:"🚨 See emergency instructions",
+whatDoTitle:"What would you like to do?",
+tileTriage:"Triage",tileTriageSub:"Is it urgent? What should I do now?",
+tilePhrase:"Doctor phrase",tilePhraseSub:"Explain my situation in another language",
+tileMtc:"Interactive TCM",tileMtcSub:"22 optional questions",
+tilePdf:"PDF file",tilePdfSub:"To show to a professional",
+tileHelp:"Find help",tileHelpSub:"Pharmacy, doctor or nearby hospital",
+footerHome:"Lya informs and guides. She does not diagnose, prescribe treatment or replace emergency services.",
+chatEyebrow:"Your dialogue space",chatTitle:"Talk to Lya",chatTag:"Multilingual",
+chatNotice:"Write a few words. Lya helps you describe your situation and guides you to the right reflexes. This module does not use artificial intelligence.",
+chatWelcome:"Hello, I am Lya. What would you like to understand today?",
+chatPlaceholder:"Write your message…",chatSend:"Send",
+chatPrivacy:"Your messages stay on this page. However, avoid writing sensitive personal information.",
+triageEyebrow:"Safety first",triageTitle:"🚨 Triage",triageDesc:"This module helps identify signs requiring a quick consultation. It does not diagnose.",
+triageDangerTitle:"If you are in immediate danger",
+triageDangerDesc:"Chest pain, difficulty breathing, loss of consciousness, seizures, heavy bleeding, confusion or suicidal thoughts: call emergency services immediately.",
+triageSafetyTitle:"Safety questions",
+triageChest:"Chest pain or tightness",triageBreath:"Difficulty breathing",triageConscious:"Loss of consciousness / confusion",triageSeizure:"Seizures",triageBleeding:"Heavy bleeding",triageSuicide:"Suicidal thoughts",
+triageDescribeTitle:"Describe the situation",triageZoneLabel:"Where does it hurt or what is your main symptom?",
+triageChoose:"— Choose —",zoneHead:"Head",zoneThroat:"Throat",zoneChest:"Chest",zoneAbdomen:"Abdomen",zoneBack:"Back",zoneArm:"Arm",zoneLeg:"Leg",zoneOther:"Other",zoneUnknown:"I don't know",
+triageDurationLabel:"How long has it been?",durMinutes:"A few minutes",durHours:"A few hours",durYesterday:"Since yesterday",durDays:"A few days",durWeeks:"Several weeks",durMonths:"Several months",durUnknown:"I don't know",
+triageIntensityLabel:"Intensity (0 to 10)",triageTextLabel:"Describe in your own words",triageTextPlaceholder:"Example: I have had a stomach ache for two days and I have a fever.",
+triageBtn:"🚨 Get guidance",
+phraseEyebrow:"Communication",phraseTitle:"💬 Phrase for the doctor",phraseDesc:"Create a clear sentence to show or copy for a professional who does not speak your language.",
+phraseSituationTitle:"My situation",phraseProblemLabel:"Main problem",phraseChoose:"— Choose —",
+phrasePain:"I am in pain",phraseFever:"I have a fever",phraseBelly:"I have a stomach ache",phraseHead:"I have a headache",phraseBreath:"I have difficulty breathing",phraseAllergy:"I have an allergy",phraseMeds:"I take medication",phrasePregnant:"I am pregnant",phraseHelp:"I need help",phraseEmergency:"Medical emergency",
+phraseZoneLabel:"Where does it hurt?",phraseDurationLabel:"How long has it been?",phraseIntensityLabel:"Intensity (0 to 10)",
+phrasePatientLang:"My language",phraseDoctorLang:"Doctor's language",phraseBtn:"💬 Create my sentence",
+mtcEyebrow:"TCM space",mtcTitle:"🌿 Interactive exploration of TCM",mtcDesc:"This questionnaire explores traditional and cultural reference points. It is not a diagnosis, treatment or medical recommendation. You can answer only a few questions.",
+mtcWarningTitle:"⚠️ Before continuing",mtcWarningDesc:"If you have chest pain, difficulty breathing, loss of consciousness, bleeding, confusion, irregular pulse or suicidal thoughts, consult without delay or call emergency services.",
+mtcQuizTitle:"TCM questionnaire — 22 optional questions",mtcQuizDesc:"Answer only the questions that concern you. Leave the others on 'I don't know'.",
+mtcBtn:"🌿 See my exploratory reference points",mtcConceptsTitle:"Traditional reference points",
+mtcYinYangTitle:"☯️ Yin and Yang",mtcYinYangDesc:"Two complementary and changing notions: rest and activity, coolness and heat, interiority and expression.",
+mtcQiTitle:"🌬️ Qi",mtcQiDesc:"In Chinese thought, Qi describes a dynamic of vitality and circulation. It is a traditional concept, not a modern medical measurement.",
+mtcMeridianTitle:"🧭 Meridians",mtcMeridianDesc:"Traditional mapping used notably in acupuncture. Meridians do not directly correspond to anatomical nerves or vessels.",
+mtcFiveTitle:"🌱 Five movements",mtcFiveDesc:"Wood, Fire, Earth, Metal and Water: a symbolic model of relationships and cycles.",
+mtcSubstituteTitle:"A tradition to discover, not a substitute for care",mtcSubstituteDesc:"TCM concepts are cultural and descriptive. They cannot determine a health condition. Never delay a consultation, prescribed treatment or emergency care. For any plant, supplement or body practice, talk to a health professional.",
+pdfEyebrow:"Health information",pdfTitle:"📄 Consultation file",pdfDesc:"Describe your symptoms, locate pain and create a bilingual file for a health professional.",
+pdfDossierTitle:"Bilingual file",pdfDossierDesc:"All fields are optional. Your information stays on this page. The file can be printed or saved as PDF.",
+pdfWhereTitle:"1. Where does it hurt?",pdfFace:"Face / jaw",pdfNeck:"Neck / nape",pdfShoulderR:"Right shoulder",pdfShoulderL:"Left shoulder",pdfUpperBack:"Upper back",pdfLowerBack:"Lower back",pdfUpperAbdomen:"Upper abdomen",pdfLowerAbdomen:"Lower abdomen",pdfPelvis:"Pelvis / groin",pdfArmHand:"Arm / hand",pdfHip:"Hip / buttock",pdfThigh:"Thigh",pdfKnee:"Knee",pdfLeg:"Leg / calf",pdfFoot:"Ankle / foot",pdfOther:"Other / several places",
+pdfPainTitle:"2. Describe the pain",pdfIntensity:"Intensity (0 to 10)",pdfSinceWhen:"Since when?",
+pdfPainType:"Type of pain",pdfBurn:"Burning",pdfSting:"Sting / sharp pain",pdfThrob:"Throbbing / pulsating",pdfPressure:"Pressure / tightness",pdfPull:"Pulling",pdfNumb:"Numbness / tingling",pdfOtherType:"Other / hard to describe",
+pdfCourse:"Course",pdfPermanent:"Permanent",pdfEpisodes:"In episodes",pdfWorsening:"Getting worse",pdfImproving:"Improving",pdfChanging:"Comes and goes / moves around",
+pdfSymptomsTitle:"3. Other symptoms",pdfFever:"Fever",pdfVomit:"Vomiting",pdfDiarrhea:"Diarrhea",pdfBleeding:"Bleeding",pdfPregnant:"Possible pregnancy",
+pdfWords:"Your exact words",pdfWordsPlaceholder:"Describe in your own words…",pdfPatientLang:"Patient's language",pdfDoctorLang:"Doctor's / document language",
+pdfBtn:"📄 Create bilingual file / Print to PDF",pdfPromptBtn:"🤖 Prepare a prompt for an AI",pdfPromptLabel:"Prepared prompt",pdfCopyPrompt:"📋 Copy prompt",
+pdfDisclaimer:"General information does not replace an individual assessment. Never start, stop or change a treatment based solely on a Lya response.",
+helpEyebrow:"Access to care",helpTitle:"📍 Find the right contact",helpDesc:"Geolocation is optional. It requires your permission and usually works on HTTPS or localhost.",
+helpLocate:"📍 Locate me",helpPharmacy:"💊 Nearby pharmacies",helpDoctor:"🩺 Nearby doctors / centres",helpHospital:"🏥 Nearby hospitals / emergencies",
+helpSearchLabel:"Search by city or address",helpPharmacyOption:"Pharmacy",helpDoctorOption:"Doctor / health centre",helpHospitalOption:"Hospital / emergencies",helpPlacePlaceholder:"E.g.: Paris",helpSearchBtn:"Search on the map",
+helpSearchNotice:"In an emergency, call emergency services directly instead of waiting for a search.",helpEmergencyTitle:"Emergency numbers",helpCountryLabel:"Country",
+footerMain:"Local prototype without artificial intelligence: responses are limited to predefined reference points. Lya is not a medical device. Content must be verified and translations proofread before any distribution."
+},
+es:{
+brandName:"Lya",brandTagline:"Salud y bienestar, en tu idioma",
+tabHome:"Inicio",tabAssistant:"Asistente",tabTriage:"🚨 Triaje",tabPhrase:"💬 Frase médico",tabMtc:"🌿 MTC",tabPdf:"📄 Dossier PDF",tabHelp:"📍 Encontrar ayuda",
+homeEyebrow:"Un espacio para ti",homeTitle:"Hola. ¿Cómo podemos ayudarte?",
+homeDesc:"Lya te ayuda a ordenar una situación, a hacerte entender por un profesional, a encontrar ayuda y a explorar referencias tradicionales. No diagnostica ni sustituye a un profesional.",
+urgentTitle:"¿Necesitas ayuda urgente?",urgentTag:"Prioridad seguridad",
+urgentDesc:"En caso de dolor torácico, dificultad para respirar, pérdida de conocimiento, convulsiones, sangrado abundante, confusión o ideas suicidas, llama inmediatamente a urgencias.",
+urgentBtn:"🚨 Ver instrucciones de urgencia",
+whatDoTitle:"¿Qué quieres hacer?",
+tileTriage:"Triaje",tileTriageSub:"¿Es urgente? ¿Qué hacer ahora?",
+tilePhrase:"Frase médico",tilePhraseSub:"Explicar mi situación en otro idioma",
+tileMtc:"MTC interactiva",tileMtcSub:"22 preguntas opcionales",
+tilePdf:"Dossier PDF",tilePdfSub:"Para mostrar a un profesional",
+tileHelp:"Encontrar ayuda",tileHelpSub:"Farmacia, médico u hospital cercano",
+footerHome:"Lya informa y orienta. No diagnostica, no prescribe tratamiento y nunca sustituye a los servicios de urgencia.",
+chatEyebrow:"Tu espacio de diálogo",chatTitle:"Hablar con Lya",chatTag:"Multilingüe",
+chatNotice:"Escribe algunas palabras. Lya te ayuda a describir tu situación y te orienta hacia los reflejos correctos. Este módulo no utiliza inteligencia artificial.",
+chatWelcome:"Hola, soy Lya. ¿Qué te gustaría entender hoy?",
+chatPlaceholder:"Escribe tu mensaje…",chatSend:"Enviar",
+chatPrivacy:"Tus mensajes permanecen en esta página. Evita escribir información personal sensible.",
+triageEyebrow:"Prioridad seguridad",triageTitle:"🚨 Triaje",triageDesc:"Este módulo ayuda a detectar signos que requieren una consulta rápida. No diagnostica.",
+triageDangerTitle:"Si estás en peligro inmediato",
+triageDangerDesc:"Dolor torácico, dificultad para respirar, pérdida de conocimiento, convulsiones, sangrado abundante, confusión o ideas suicidas: llama inmediatamente a urgencias.",
+triageSafetyTitle:"Preguntas de seguridad",
+triageChest:"Dolor u opresión torácica",triageBreath:"Dificultad para respirar",triageConscious:"Pérdida de conocimiento / confusión",triageSeizure:"Convulsiones",triageBleeding:"Sangrado abundante",triageSuicide:"Ideas suicidas",
+triageDescribeTitle:"Describe la situación",triageZoneLabel:"¿Dónde te duele o cuál es tu síntoma principal?",
+triageChoose:"— Elegir —",zoneHead:"Cabeza",zoneThroat:"Garganta",zoneChest:"Pecho",zoneAbdomen:"Vientre",zoneBack:"Espalda",zoneArm:"Brazo",zoneLeg:"Pierna",zoneOther:"Otro",zoneUnknown:"No sé",
+triageDurationLabel:"¿Desde cuándo?",durMinutes:"Unos minutos",durHours:"Unas horas",durYesterday:"Desde ayer",durDays:"Unos días",durWeeks:"Varias semanas",durMonths:"Varios meses",durUnknown:"No sé",
+triageIntensityLabel:"Intensidad (0 a 10)",triageTextLabel:"Describe con tus palabras",triageTextPlaceholder:"Ejemplo: tengo dolor de vientre desde hace dos días y tengo fiebre.",
+triageBtn:"🚨 Obtener orientación",
+phraseEyebrow:"Comunicación",phraseTitle:"💬 Frase para el médico",phraseDesc:"Crea una frase clara para mostrar o copiar a un profesional que no habla tu idioma.",
+phraseSituationTitle:"Mi situación",phraseProblemLabel:"Problema principal",phraseChoose:"— Elegir —",
+phrasePain:"Tengo dolor",phraseFever:"Tengo fiebre",phraseBelly:"Tengo dolor de vientre",phraseHead:"Tengo dolor de cabeza",phraseBreath:"Me cuesta respirar",phraseAllergy:"Tengo una alergia",phraseMeds:"Tomo medicamentos",phrasePregnant:"Estoy embarazada",phraseHelp:"Necesito ayuda",phraseEmergency:"Urgencia médica",
+phraseZoneLabel:"¿Dónde te duele?",phraseDurationLabel:"¿Desde cuándo?",phraseIntensityLabel:"Intensidad (0 a 10)",
+phrasePatientLang:"Mi idioma",phraseDoctorLang:"Idioma del médico",phraseBtn:"💬 Crear mi frase",
+mtcEyebrow:"Espacio MTC",mtcTitle:"🌿 Exploración interactiva de la MTC",mtcDesc:"Este cuestionario explora referencias tradicionales y culturales. No constituye un diagnóstico, tratamiento o recomendación médica. Puedes responder solo a algunas preguntas.",
+mtcWarningTitle:"⚠️ Antes de continuar",mtcWarningDesc:"En caso de dolor torácico, dificultad para respirar, pérdida de conocimiento, sangrado, confusión, pulso irregular o ideas suicidas, consulta sin demora o llama a urgencias.",
+mtcQuizTitle:"Cuestionario MTC — 22 preguntas opcionales",mtcQuizDesc:"Responde solo las preguntas que te conciernen. Deja las demás en «No sé».",
+mtcBtn:"🌿 Ver mis referencias exploratorias",mtcConceptsTitle:"Referencias tradicionales",
+mtcYinYangTitle:"☯️ Yin y Yang",mtcYinYangDesc:"Dos nociones complementarias y cambiantes: reposo y actividad, frescor y calor, interioridad y expresión.",
+mtcQiTitle:"🌬️ Qi",mtcQiDesc:"En el pensamiento chino, el Qi describe una dinámica de vitalidad y circulación. Es un concepto tradicional, no una medida médica moderna.",
+mtcMeridianTitle:"🧭 Meridianos",mtcMeridianDesc:"Cartografía tradicional utilizada especialmente en acupuntura. Los meridianos no corresponden directamente a nervios o vasos anatómicos.",
+mtcFiveTitle:"🌱 Cinco movimientos",mtcFiveDesc:"Madera, Fuego, Tierra, Metal y Agua: un modelo simbólico de relaciones y ciclos.",
+mtcSubstituteTitle:"Una tradición por descubrir, no un sustituto de la atención",mtcSubstituteDesc:"Los conceptos de la MTC son culturales y descriptivos. No permiten determinar un estado de salud. Nunca retrases una consulta, un tratamiento prescrito o la atención de urgencia. Para cualquier planta, suplemento o práctica corporal, habla con un profesional de salud.",
+pdfEyebrow:"Información de salud",pdfTitle:"📄 Dossier de consulta",pdfDesc:"Describe tus síntomas, localiza un dolor y crea un dossier bilingüe para un profesional de salud.",
+pdfDossierTitle:"Dossier bilingüe",pdfDossierDesc:"Todos los campos son opcionales. Tu información permanece en esta página. El dossier puede imprimirse o guardarse en PDF.",
+pdfWhereTitle:"1. ¿Dónde te duele?",pdfFace:"Cara / mandíbula",pdfNeck:"Cuello / nuca",pdfShoulderR:"Hombro derecho",pdfShoulderL:"Hombro izquierdo",pdfUpperBack:"Parte superior de la espalda",pdfLowerBack:"Parte inferior de la espalda",pdfUpperAbdomen:"Parte superior del vientre",pdfLowerAbdomen:"Parte inferior del vientre",pdfPelvis:"Pelvis / ingle",pdfArmHand:"Brazo / mano",pdfHip:"Cadera / nalga",pdfThigh:"Muslo",pdfKnee:"Rodilla",pdfLeg:"Pierna / pantorrilla",pdfFoot:"Tobillo / pie",pdfOther:"Otro / varios lugares",
+pdfPainTitle:"2. Describe el dolor",pdfIntensity:"Intensidad (0 a 10)",pdfSinceWhen:"¿Desde cuándo?",
+pdfPainType:"Tipo de dolor",pdfBurn:"Ardor",pdfSting:"Pinchazo / dolor agudo",pdfThrob:"Punzada / pulsación",pdfPressure:"Presión / opresión",pdfPull:"Tirón",pdfNumb:"Entumecimiento / hormigueo",pdfOtherType:"Otro / difícil de describir",
+pdfCourse:"Evolución",pdfPermanent:"Permanente",pdfEpisodes:"Por episodios",pdfWorsening:"Empeora",pdfImproving:"Mejora",pdfChanging:"Va y viene / cambia de lugar",
+pdfSymptomsTitle:"3. Otros síntomas",pdfFever:"Fiebre",pdfVomit:"Vómitos",pdfDiarrhea:"Diarrea",pdfBleeding:"Sangrado",pdfPregnant:"Embarazo posible",
+pdfWords:"Tus palabras exactas",pdfWordsPlaceholder:"Describe con tus propias palabras…",pdfPatientLang:"Idioma del paciente",pdfDoctorLang:"Idioma del médico / documento",
+pdfBtn:"📄 Crear dossier bilingüe / Imprimir en PDF",pdfPromptBtn:"🤖 Preparar un prompt para una IA",pdfPromptLabel:"Prompt preparado",pdfCopyPrompt:"📋 Copiar prompt",
+pdfDisclaimer:"La información general no sustituye una evaluación individual. Nunca comiences, detengas o modifiques un tratamiento basándote únicamente en una respuesta de Lya.",
+helpEyebrow:"Acceso a la atención",helpTitle:"📍 Encontrar el interlocutor adecuado",helpDesc:"La geolocalización es opcional. Requiere tu autorización y normalmente funciona en HTTPS o localhost.",
+helpLocate:"📍 Localizarme",helpPharmacy:"💊 Farmacias cercanas",helpDoctor:"🩺 Médicos / centros cercanos",helpHospital:"🏥 Hospitales / urgencias cercanas",
+helpSearchLabel:"Buscar por ciudad o dirección",helpPharmacyOption:"Farmacia",helpDoctorOption:"Médico / centro de salud",helpHospitalOption:"Hospital / urgencias",helpPlacePlaceholder:"Ej.: Madrid",helpSearchBtn:"Buscar en el mapa",
+helpSearchNotice:"En caso de urgencia, llama directamente a los servicios de emergencia en lugar de esperar una búsqueda.",helpEmergencyTitle:"Números de emergencia",helpCountryLabel:"País",
+footerMain:"Prototipo local sin inteligencia artificial: las respuestas se limitan a referencias predefinidas. Lya no es un dispositivo médico. Los contenidos deben verificarse y las traducciones revisarse antes de cualquier difusión."
+},
+ar:{
+brandName:"ليا",brandTagline:"الصحة والعافية، بلغتك",
+tabHome:"الرئيسية",tabAssistant:"المساعد",tabTriage:"🚨 الفرز",tabPhrase:"💬 عبارة للطبيب",tabMtc:"🌿 الطب الصيني",tabPdf:"📄 ملف PDF",tabHelp:"📍 ابحث عن مساعدة",
+homeEyebrow:"مساحة لك",homeTitle:"مرحبًا. كيف يمكننا مساعدتك؟",
+homeDesc:"تساعدك ليا على ترتيب الموقف، والتواصل مع المختص، وإيجاد المساعدة، واستكشاف العلامات التقليدية. لا تقوم بالتشخيص ولا تحل محل المختص.",
+urgentTitle:"هل تحتاج إلى مساعدة عاجلة؟",urgentTag:"السلامة أولًا",
+urgentDesc:"في حالة ألم في الصدر، صعوبة في التنفس، فقدان الوعي، تشنجات، نزيف غزير، ارتباك أو أفكار انتحارية، اتصل فورًا بالطوارئ.",
+urgentBtn:"🚨 عرض تعليمات الطوارئ",
+whatDoTitle:"ماذا تريد أن تفعل؟",
+tileTriage:"الفرز",tileTriageSub:"هل الأمر عاجل؟ ماذا أفعل الآن؟",
+tilePhrase:"عبارة للطبيب",tilePhraseSub:"اشرح حالتي بلغة أخرى",
+tileMtc:"الطب الصيني التفاعلي",tileMtcSub:"22 سؤالًا اختياريًا",
+tilePdf:"ملف PDF",tilePdfSub:"لعرضه على مختص",
+tileHelp:"ابحث عن مساعدة",tileHelpSub:"صيدلية، طبيب أو مستشفى قريب",
+footerHome:"ليا تُعلم وتوجه. لا تقوم بالتشخيص، ولا تصف العلاج، ولا تحل محل خدمات الطوارئ.",
+chatEyebrow:"مساحة الحوار الخاصة بك",chatTitle:"التحدث مع ليا",chatTag:"متعدد اللغات",
+chatNotice:"اكتب بضع كلمات. تساعدك ليا على وصف حالتك وتوجهك نحو الردود المناسبة. لا يستخدم هذا القسم الذكاء الاصطناعي.",
+chatWelcome:"مرحبًا، أنا ليا. ماذا تريد أن تفهم اليوم؟",
+chatPlaceholder:"اكتب رسالتك…",chatSend:"إرسال",
+chatPrivacy:"تبقى رسائلك في هذه الصفحة. تجنب كتابة معلومات شخصية حساسة.",
+triageEyebrow:"السلامة أولًا",triageTitle:"🚨 الفرز",triageDesc:"يساعد هذا القسم على اكتشاف العلامات التي تتطلب استشارة سريعة. لا يقوم بالتشخيص.",
+triageDangerTitle:"إذا كنت في خطر مباشر",
+triageDangerDesc:"ألم في الصدر، صعوبة في التنفس، فقدان الوعي، تشنجات، نزيف غزير، ارتباك أو أفكار انتحارية: اتصل فورًا بالطوارئ.",
+triageSafetyTitle:"أسئلة السلامة",
+triageChest:"ألم أو ضغط في الصدر",triageBreath:"صعوبة في التنفس",triageConscious:"فقدان الوعي / ارتباك",triageSeizure:"تشنجات",triageBleeding:"نزيف غزير",triageSuicide:"أفكار انتحارية",
+triageDescribeTitle:"صف الحالة",triageZoneLabel:"أين تشعر بالألم أو ما هو عرضك الرئيسي؟",
+triageChoose:"— اختر —",zoneHead:"الرأس",zoneThroat:"الحلق",zoneChest:"الصدر",zoneAbdomen:"البطن",zoneBack:"الظهر",zoneArm:"الذراع",zoneLeg:"الساق",zoneOther:"أخرى",zoneUnknown:"لا أعرف",
+triageDurationLabel:"منذ متى؟",durMinutes:"بضع دقائق",durHours:"بضع ساعات",durYesterday:"منذ أمس",durDays:"بضعة أيام",durWeeks:"عدة أسابيع",durMonths:"عدة أشهر",durUnknown:"لا أعرف",
+triageIntensityLabel:"الشدة (0 إلى 10)",triageTextLabel:"صف بكلماتك",triageTextPlaceholder:"مثال: أشعر بألم في البطن منذ يومين ولدي حمى.",
+triageBtn:"🚨 الحصول على توجيه",
+phraseEyebrow:"التواصل",phraseTitle:"💬 عبارة للطبيب",phraseDesc:"أنشئ عبارة واضحة لعرضها أو نسخها لمختص لا يتحدث لغتك.",
+phraseSituationTitle:"حالتي",phraseProblemLabel:"المشكلة الرئيسية",phraseChoose:"— اختر —",
+phrasePain:"أشعر بالألم",phraseFever:"لدي حمى",phraseBelly:"لدي ألم في البطن",phraseHead:"لدي صداع",phraseBreath:"أجد صعوبة في التنفس",phraseAllergy:"لدي حساسية",phraseMeds:"أتناول أدوية",phrasePregnant:"أنا حامل",phraseHelp:"أحتاج إلى مساعدة",phraseEmergency:"طوارئ طبية",
+phraseZoneLabel:"أين تشعر بالألم؟",phraseDurationLabel:"منذ متى؟",phraseIntensityLabel:"الشدة (0 إلى 10)",
+phrasePatientLang:"لغتي",phraseDoctorLang:"لغة الطبيب",phraseBtn:"💬 إنشاء عبارتي",
+mtcEyebrow:"مساحة الطب الصيني",mtcTitle:"🌿 استكشاف تفاعلي للطب الصيني التقليدي",mtcDesc:"يستكشف هذا الاستبيان علامات تقليدية وثقافية. لا يشكل تشخيصًا أو علاجًا أو توصية طبية. يمكنك الإجابة على بعض الأسئلة فقط.",
+mtcWarningTitle:"⚠️ قبل المتابعة",mtcWarningDesc:"في حالة ألم في الصدر، صعوبة في التنفس، فقدان الوعي، نزيف، ارتباك، نبض غير منتظم أو أفكار انتحارية، استشر دون تأخير أو اتصل بالطوارئ.",
+mtcQuizTitle:"استبيان الطب الصيني — 22 سؤالًا اختياريًا",mtcQuizDesc:"أجب فقط عن الأسئلة التي تهمك. اترك الباقي على 'لا أعرف'.",
+mtcBtn:"🌿 عرض علاماتي الاستكشافية",mtcConceptsTitle:"العلامات التقليدية",
+mtcYinYangTitle:"☯️ الين واليانغ",mtcYinYangDesc:"مفهومان متكاملان ومتغيران: الراحة والنشاط، البرودة والحرارة، الداخلية والتعبير.",
+mtcQiTitle:"🌬️ تشي",mtcQiDesc:"في الفكر الصيني، يصف التشي ديناميكية الحيوية والدوران. إنه مفهوم تقليدي وليس قياسًا طبيًا حديثًا.",
+mtcMeridianTitle:"🧭 خطوط الطول",mtcMeridianDesc:"خريطة تقليدية تستخدم خاصة في الوخز بالإبر. لا تتوافق خطوط الطول مباشرة مع الأعصاب أو الأوعية التشريحية.",
+mtcFiveTitle:"🌱 الحركات الخمس",mtcFiveDesc:"الخشب والنار والأرض والمعدن والماء: نموذج رمزي للعلاقات والدورات.",
+mtcSubstituteTitle:"تقليد للاكتشاف، وليس بديلاً عن الرعاية",mtcSubstituteDesc:"مفاهيم الطب الصيني ثقافية ووصفية. لا تسمح بتحديد حالة صحية. لا تؤخر أبدًا استشارة أو علاجًا موصوفًا أو رعاية طارئة. لأي نبات أو مكمل أو ممارسة جسدية، تحدث مع مختص صحي.",
+pdfEyebrow:"معلومات صحية",pdfTitle:"📄 ملف الاستشارة",pdfDesc:"صف أعراضك، وحدد موضع الألم، وأنشئ ملفًا ثنائي اللغة لمختص صحي.",
+pdfDossierTitle:"ملف ثنائي اللغة",pdfDossierDesc:"جميع الحقول اختيارية. تبقى معلوماتك في هذه الصفحة. يمكن طباعة الملف أو حفظه بصيغة PDF.",
+pdfWhereTitle:"1. أين تشعر بالألم؟",pdfFace:"الوجه / الفك",pdfNeck:"الرقبة / القفا",pdfShoulderR:"الكتف الأيمن",pdfShoulderL:"الكتف الأيسر",pdfUpperBack:"أعلى الظهر",pdfLowerBack:"أسفل الظهر",pdfUpperAbdomen:"أعلى البطن",pdfLowerAbdomen:"أسفل البطن",pdfPelvis:"الحوض / الأربية",pdfArmHand:"الذراع / اليد",pdfHip:"الورك / الأرداف",pdfThigh:"الفخذ",pdfKnee:"الركبة",pdfLeg:"الساق / الربلة",pdfFoot:"الكاحل / القدم",pdfOther:"أخرى / عدة أماكن",
+pdfPainTitle:"2. صف الألم",pdfIntensity:"الشدة (0 إلى 10)",pdfSinceWhen:"منذ متى؟",
+pdfPainType:"نوع الألم",pdfBurn:"حرقة",pdfSting:"وخز / ألم حاد",pdfThrob:"خفقان / نبض",pdfPressure:"ضغط / انقباض",pdfPull:"شد",pdfNumb:"تنميل / وخز",pdfOtherType:"آخر / صعب الوصف",
+pdfCourse:"التطور",pdfPermanent:"مستمر",pdfEpisodes:"نوبات",pdfWorsening:"يزداد سوءًا",pdfImproving:"يتحسن",pdfChanging:"يذهب ويعود / يتغير مكانه",
+pdfSymptomsTitle:"3. أعراض أخرى",pdfFever:"حمى",pdfVomit:"قيء",pdfDiarrhea:"إسهال",pdfBleeding:"نزيف",pdfPregnant:"حمل محتمل",
+pdfWords:"كلماتك الدقيقة",pdfWordsPlaceholder:"صف بكلماتك الخاصة…",pdfPatientLang:"لغة المريض",pdfDoctorLang:"لغة الطبيب / المستند",
+pdfBtn:"📄 إنشاء الملف ثنائي اللغة / طباعة PDF",pdfPromptBtn:"🤖 إعداد موجه للذكاء الاصطناعي",pdfPromptLabel:"الموجه المُعد",pdfCopyPrompt:"📋 نسخ الموجه",
+pdfDisclaimer:"المعلومات العامة لا تحل محل التقييم الفردي. لا تبدأ أو توقف أو تغير أي علاج بناءً فقط على رد من ليا.",
+helpEyebrow:"الوصول إلى الرعاية",helpTitle:"📍 ابحث عن المحاور المناسب",helpDesc:"تحديد الموقع اختياري. يتطلب إذنك ويعمل عادة على HTTPS أو localhost.",
+helpLocate:"📍 تحديد موقعي",helpPharmacy:"💊 صيدليات قريبة",helpDoctor:"🩺 أطباء / مراكز قريبة",helpHospital:"🏥 مستشفيات / طوارئ قريبة",
+helpSearchLabel:"البحث حسب المدينة أو العنوان",helpPharmacyOption:"صيدلية",helpDoctorOption:"طبيب / مركز صحي",helpHospitalOption:"مستشفى / طوارئ",helpPlacePlaceholder:"مثال: الرباط",helpSearchBtn:"البحث على الخريطة",
+helpSearchNotice:"في حالة الطوارئ، اتصل مباشرة بخدمات الطوارئ بدلاً من انتظار البحث.",helpEmergencyTitle:"أرقام الطوارئ",helpCountryLabel:"البلد",
+footerMain:"نموذج أولي محلي بدون ذكاء اصطناعي: تقتصر الردود على علامات محددة مسبقًا. ليا ليست جهازًا طبيًا. يجب التحقق من المحتويات ومراجعة الترجمات قبل أي نشر."
+},
+zh:{
+brandName:"Lya",brandTagline:"健康与福祉，用您的语言",
+tabHome:"首页",tabAssistant:"助手",tabTriage:"🚨 分诊",tabPhrase:"💬 医生用语",tabMtc:"🌿 中医",tabPdf:"📄 PDF 档案",tabHelp:"📍 寻找帮助",
+homeEyebrow:"属于您的空间",homeTitle:"您好。我们能帮您什么？",
+homeDesc:"Lya 帮助您梳理情况、与专业人士沟通、寻找帮助并探索传统参考。她不做诊断，也不替代专业人士。",
+urgentTitle:"需要紧急帮助吗？",urgentTag:"安全优先",
+urgentDesc:"如出现胸痛、呼吸困难、失去意识、抽搐、大量出血、意识模糊或自杀念头，请立即拨打急救电话。",
+urgentBtn:"🚨 查看紧急指示",
+whatDoTitle:"您想做什么？",
+tileTriage:"分诊",tileTriageSub:"是否紧急？现在该怎么办？",
+tilePhrase:"医生用语",tilePhraseSub:"用另一种语言说明我的情况",
+tileMtc:"互动中医",tileMtcSub:"22 个可选问题",
+tilePdf:"PDF 档案",tilePdfSub:"给专业人士看",
+tileHelp:"寻找帮助",tileHelpSub:"附近的药房、医生或医院",
+footerHome:"Lya 提供信息和指导。她不做诊断、不开处方，也绝不替代急救服务。",
+chatEyebrow:"您的对话空间",chatTitle:"与 Lya 交谈",chatTag:"多语言",
+chatNotice:"写几句话。Lya 帮助您描述情况并引导您采取正确反应。此模块不使用人工智能。",
+chatWelcome:"您好，我是 Lya。您今天想了解什么？",
+chatPlaceholder:"输入您的消息…",chatSend:"发送",
+chatPrivacy:"您的消息保留在此页面。但仍请避免写入敏感个人信息。",
+triageEyebrow:"安全优先",triageTitle:"🚨 分诊",triageDesc:"此模块帮助识别需要快速就诊的迹象。它不做诊断。",
+triageDangerTitle:"如果您处于直接危险中",
+triageDangerDesc:"胸痛、呼吸困难、失去意识、抽搐、大量出血、意识模糊或自杀念头：请立即拨打急救电话。",
+triageSafetyTitle:"安全问题",
+triageChest:"胸痛或胸闷",triageBreath:"呼吸困难",triageConscious:"失去意识/意识模糊",triageSeizure:"抽搐",triageBleeding:"大量出血",triageSuicide:"自杀念头",
+triageDescribeTitle:"描述情况",triageZoneLabel:"哪里疼痛或您的主要症状是什么？",
+triageChoose:"— 选择 —",zoneHead:"头部",zoneThroat:"喉咙",zoneChest:"胸部",zoneAbdomen:"腹部",zoneBack:"背部",zoneArm:"手臂",zoneLeg:"腿部",zoneOther:"其他",zoneUnknown:"我不知道",
+triageDurationLabel:"持续多久了？",durMinutes:"几分钟",durHours:"几小时",durYesterday:"从昨天开始",durDays:"几天",durWeeks:"几周",durMonths:"几个月",durUnknown:"我不知道",
+triageIntensityLabel:"强度（0 到 10）",triageTextLabel:"用您的话描述",triageTextPlaceholder:"例如：我肚子疼了两天，还发烧。",
+triageBtn:"🚨 获取指导",
+phraseEyebrow:"沟通",phraseTitle:"💬 给医生的句子",phraseDesc:"创建一句清晰的话，展示或复制给不会说您语言的专业人士。",
+phraseSituationTitle:"我的情况",phraseProblemLabel:"主要问题",phraseChoose:"— 选择 —",
+phrasePain:"我疼",phraseFever:"我发烧",phraseBelly:"我肚子疼",phraseHead:"我头疼",phraseBreath:"我呼吸困难",phraseAllergy:"我有过敏",phraseMeds:"我在服药",phrasePregnant:"我怀孕了",phraseHelp:"我需要帮助",phraseEmergency:"医疗紧急情况",
+phraseZoneLabel:"哪里疼？",phraseDurationLabel:"持续多久了？",phraseIntensityLabel:"强度（0 到 10）",
+phrasePatientLang:"我的语言",phraseDoctorLang:"医生的语言",phraseBtn:"💬 创建我的句子",
+mtcEyebrow:"中医空间",mtcTitle:"🌿 中医互动探索",mtcDesc:"此问卷探索传统和文化参考。它不构成诊断、治疗或医疗建议。您可以只回答部分问题。",
+mtcWarningTitle:"⚠️ 继续之前",mtcWarningDesc:"如出现胸痛、呼吸困难、失去意识、出血、意识模糊、脉搏不规则或自杀念头，请立即就诊或拨打急救电话。",
+mtcQuizTitle:"中医问卷 — 22 个可选问题",mtcQuizDesc:"只回答与您有关的问题。其他问题保留为「我不知道」。",
+mtcBtn:"🌿 查看我的探索参考",mtcConceptsTitle:"传统参考",
+mtcYinYangTitle:"☯️ 阴阳",mtcYinYangDesc:"两个互补且变化的概念：休息与活动、凉爽与温暖、内敛与表达。",
+mtcQiTitle:"🌬️ 气",mtcQiDesc:"在中国思想中，气描述活力和循环的动态。它是传统概念，不是现代医学测量。",
+mtcMeridianTitle:"🧭 经络",mtcMeridianDesc:"传统图谱，尤其用于针灸。经络并不直接对应解剖神经或血管。",
+mtcFiveTitle:"🌱 五行",mtcFiveDesc:"木、火、土、金、水：关系与循环的象征模型。",
+mtcSubstituteTitle:"值得了解的传统，而非护理的替代品",mtcSubstituteDesc:"中医概念是文化和描述性的。它们不能确定健康状况。绝不要延迟就诊、处方治疗或紧急护理。对于任何植物、补充剂或身体实践，请咨询卫生专业人士。",
+pdfEyebrow:"健康信息",pdfTitle:"📄 就诊档案",pdfDesc:"描述您的症状，定位疼痛，并为卫生专业人士创建双语档案。",
+pdfDossierTitle:"双语档案",pdfDossierDesc:"所有字段均为可选。您的信息保留在此页面。档案可打印或保存为 PDF。",
+pdfWhereTitle:"1. 哪里疼？",pdfFace:"面部/下颌",pdfNeck:"颈部/后颈",pdfShoulderR:"右肩",pdfShoulderL:"左肩",pdfUpperBack:"上背部",pdfLowerBack:"下背部",pdfUpperAbdomen:"上腹部",pdfLowerAbdomen:"下腹部",pdfPelvis:"骨盆/腹股沟",pdfArmHand:"手臂/手",pdfHip:"髋部/臀部",pdfThigh:"大腿",pdfKnee:"膝盖",pdfLeg:"小腿/腿部",pdfFoot:"脚踝/脚",pdfOther:"其他/多个部位",
+pdfPainTitle:"2. 描述疼痛",pdfIntensity:"强度（0 到 10）",pdfSinceWhen:"从何时开始？",
+pdfPainType:"疼痛类型",pdfBurn:"烧灼感",pdfSting:"刺痛/锐痛",pdfThrob:"跳痛/搏动",pdfPressure:"压迫/紧缩",pdfPull:"牵拉",pdfNumb:"麻木/刺痛",pdfOtherType:"其他/难以描述",
+pdfCourse:"演变",pdfPermanent:"持续",pdfEpisodes:"发作性",pdfWorsening:"加重",pdfImproving:"好转",pdfChanging:"时有时无/位置变化",
+pdfSymptomsTitle:"3. 其他症状",pdfFever:"发热",pdfVomit:"呕吐",pdfDiarrhea:"腹泻",pdfBleeding:"出血",pdfPregnant:"可能怀孕",
+pdfWords:"您的原话",pdfWordsPlaceholder:"用您自己的话描述…",pdfPatientLang:"患者语言",pdfDoctorLang:"医生/文件语言",
+pdfBtn:"📄 创建双语档案/打印为 PDF",pdfPromptBtn:"🤖 为 AI 准备提示",pdfPromptLabel:"已准备的提示",pdfCopyPrompt:"📋 复制提示",
+pdfDisclaimer:"一般信息不能替代个体评估。绝不要仅根据 Lya 的回答开始、停止或改变治疗。",
+helpEyebrow:"获得护理",helpTitle:"📍 找到正确的联系人",helpDesc:"地理定位是可选的。它需要您的授权，通常适用于 HTTPS 或 localhost。",
+helpLocate:"📍 定位我",helpPharmacy:"💊 附近药房",helpDoctor:"🩺 附近医生/中心",helpHospital:"🏥 附近医院/急诊",
+helpSearchLabel:"按城市或地址搜索",helpPharmacyOption:"药房",helpDoctorOption:"医生/健康中心",helpHospitalOption:"医院/急诊",helpPlacePlaceholder:"例如：北京",helpSearchBtn:"在地图上搜索",
+helpSearchNotice:"紧急情况下，请直接拨打急救电话，而不是等待搜索。",helpEmergencyTitle:"紧急号码",helpCountryLabel:"国家",
+footerMain:"本地原型，不使用人工智能：回答限于预定义参考。Lya 不是医疗设备。内容必须经过验证，翻译在传播前必须校对。"
+},
+tr:{
+brandName:"Lya",brandTagline:"Sağlık ve esenlik, kendi dilinizde",
+tabHome:"Ana sayfa",tabAssistant:"Asistan",tabTriage:"🚨 Triyaj",tabPhrase:"💬 Doktor cümlesi",tabMtc:"🌿 GTC",tabPdf:"📄 PDF dosyası",tabHelp:"📍 Yardım bul",
+homeEyebrow:"Size özel bir alan",homeTitle:"Merhaba. Size nasıl yardımcı olabiliriz?",
+homeDesc:"Lya bir durumu düzenlemenize, bir profesyonele kendinizi anlatmanıza, yardım bulmanıza ve geleneksel referansları keşfetmenize yardımcı olur. Teşhis koymaz ve bir profesyonelin yerini almaz.",
+urgentTitle:"Acil yardıma mı ihtiyacınız var?",urgentTag:"Önce güvenlik",
+urgentDesc:"Göğüs ağrısı, nefes almada zorluk, bilinç kaybı, nöbetler, şiddetli kanama, kafa karışıklığı veya intihar düşünceleri varsa hemen acil servisi arayın.",
+urgentBtn:"🚨 Acil talimatları gör",
+whatDoTitle:"Ne yapmak istersiniz?",
+tileTriage:"Triyaj",tileTriageSub:"Acil mi? Şimdi ne yapmalı?",
+tilePhrase:"Doktor cümlesi",tilePhraseSub:"Durumumu başka bir dilde anlat",
+tileMtc:"İnteraktif GTC",tileMtcSub:"22 isteğe bağlı soru",
+tilePdf:"PDF dosyası",tilePdfSub:"Bir profesyonele göstermek için",
+tileHelp:"Yardım bul",tileHelpSub:"Yakındaki eczane, doktor veya hastane",
+footerHome:"Lya bilgilendirir ve yönlendirir. Teşhis koymaz, tedavi yazmaz ve acil servislerin yerini asla almaz.",
+chatEyebrow:"Diyalog alanınız",chatTitle:"Lya ile konuşun",chatTag:"Çok dilli",
+chatNotice:"Birkaç kelime yazın. Lya durumunuzu tanımlamanıza yardımcı olur ve doğru reflekslere yönlendirir. Bu modül yapay zeka kullanmaz.",
+chatWelcome:"Merhaba, ben Lya. Bugün ne anlamak istersiniz?",
+chatPlaceholder:"Mesajınızı yazın…",chatSend:"Gönder",
+chatPrivacy:"Mesajlarınız bu sayfada kalır. Yine de hassas kişisel bilgiler yazmaktan kaçının.",
+triageEyebrow:"Önce güvenlik",triageTitle:"🚨 Triyaj",triageDesc:"Bu modül hızlı bir konsültasyon gerektiren belirtileri tanımlamaya yardımcı olur. Teşhis koymaz.",
+triageDangerTitle:"Acil tehlikedeyseniz",
+triageDangerDesc:"Göğüs ağrısı, nefes almada zorluk, bilinç kaybı, nöbetler, şiddetli kanama, kafa karışıklığı veya intihar düşünceleri: hemen acil servisi arayın.",
+triageSafetyTitle:"Güvenlik soruları",
+triageChest:"Göğüs ağrısı veya sıkışması",triageBreath:"Nefes almada zorluk",triageConscious:"Bilinç kaybı / kafa karışıklığı",triageSeizure:"Nöbetler",triageBleeding:"Şiddetli kanama",triageSuicide:"İntihar düşünceleri",
+triageDescribeTitle:"Durumu tanımlayın",triageZoneLabel:"Neresi ağrıyor veya ana semptomunuz ne?",
+triageChoose:"— Seç —",zoneHead:"Baş",zoneThroat:"Boğaz",zoneChest:"Göğüs",zoneAbdomen:"Karın",zoneBack:"Sırt",zoneArm:"Kol",zoneLeg:"Bacak",zoneOther:"Diğer",zoneUnknown:"Bilmiyorum",
+triageDurationLabel:"Ne zamandır?",durMinutes:"Birkaç dakika",durHours:"Birkaç saat",durYesterday:"Dünden beri",durDays:"Birkaç gün",durWeeks:"Birkaç hafta",durMonths:"Birkaç ay",durUnknown:"Bilmiyorum",
+triageIntensityLabel:"Şiddet (0-10)",triageTextLabel:"Kendi kelimelerinizle tanımlayın",triageTextPlaceholder:"Örnek: İki gündür karnım ağrıyor ve ateşim var.",
+triageBtn:"🚨 Yönlendirme al",
+phraseEyebrow:"İletişim",phraseTitle:"💬 Doktor için cümle",phraseDesc:"Dilinizi konuşmayan bir profesyonele göstermek veya kopyalamak için net bir cümle oluşturun.",
+phraseSituationTitle:"Durumum",phraseProblemLabel:"Ana sorun",phraseChoose:"— Seç —",
+phrasePain:"Ağrım var",phraseFever:"Ateşim var",phraseBelly:"Karnım ağrıyor",phraseHead:"Başım ağrıyor",phraseBreath:"Nefes almakta zorlanıyorum",phraseAllergy:"Alerjim var",phraseMeds:"İlaç kullanıyorum",phrasePregnant:"Hamileyim",phraseHelp:"Yardıma ihtiyacım var",phraseEmergency:"Tıbbi acil durum",
+phraseZoneLabel:"Neresi ağrıyor?",phraseDurationLabel:"Ne zamandır?",phraseIntensityLabel:"Şiddet (0-10)",
+phrasePatientLang:"Benim dilim",phraseDoctorLang:"Doktorun dili",phraseBtn:"💬 Cümlemi oluştur",
+mtcEyebrow:"GTC alanı",mtcTitle:"🌿 GTC interaktif keşfi",mtcDesc:"Bu anket geleneksel ve kültürel referansları keşfeder. Teşhis, tedavi veya tıbbi öneri değildir. Yalnızca birkaç soruyu yanıtlayabilirsiniz.",
+mtcWarningTitle:"⚠️ Devam etmeden önce",mtcWarningDesc:"Göğüs ağrısı, nefes almada zorluk, bilinç kaybı, kanama, kafa karışıklığı, düzensiz nabız veya intihar düşünceleri varsa gecikmeden başvurun veya acil servisi arayın.",
+mtcQuizTitle:"GTC anketi — 22 isteğe bağlı soru",mtcQuizDesc:"Yalnızca sizi ilgilendiren soruları yanıtlayın. Diğerlerini 'Bilmiyorum' olarak bırakın.",
+mtcBtn:"🌿 Keşif referanslarımı gör",mtcConceptsTitle:"Geleneksel referanslar",
+mtcYinYangTitle:"☯️ Yin ve Yang",mtcYinYangDesc:"Tamamlayıcı ve değişen iki kavram: dinlenme ve aktivite, serinlik ve sıcaklık, içsellik ve ifade.",
+mtcQiTitle:"🌬️ Qi",mtcQiDesc:"Çin düşüncesinde Qi, canlılık ve dolaşım dinamiklerini tanımlar. Geleneksel bir kavramdır, modern tıbbi ölçüm değildir.",
+mtcMeridianTitle:"🧭 Meridyenler",mtcMeridianDesc:"Özellikle akupunkturda kullanılan geleneksel haritalama. Meridyenler anatomik sinir veya damarlara doğrudan karşılık gelmez.",
+mtcFiveTitle:"🌱 Beş hareket",mtcFiveDesc:"Ağaç, Ateş, Toprak, Metal ve Su: ilişkiler ve döngüler için sembolik bir model.",
+mtcSubstituteTitle:"Keşfedilecek bir gelenek, bakımın yerine geçmez",mtcSubstituteDesc:"GTC kavramları kültürel ve tanımlayıcıdır. Bir sağlık durumunu belirleyemezler. Bir konsültasyonu, reçeteli tedaviyi veya acil bakımı asla geciktirmeyin. Herhangi bir bitki, takviye veya bedensel uygulama için bir sağlık profesyoneliyle konuşun.",
+pdfEyebrow:"Sağlık bilgisi",pdfTitle:"📄 Konsültasyon dosyası",pdfDesc:"Semptomlarınızı tanımlayın, ağrıyı konumlandırın ve bir sağlık profesyoneli için iki dilli bir dosya oluşturun.",
+pdfDossierTitle:"İki dilli dosya",pdfDossierDesc:"Tüm alanlar isteğe bağlıdır. Bilgileriniz bu sayfada kalır. Dosya yazdırılabilir veya PDF olarak kaydedilebilir.",
+pdfWhereTitle:"1. Neresi ağrıyor?",pdfFace:"Yüz / çene",pdfNeck:"Boyun / ense",pdfShoulderR:"Sağ omuz",pdfShoulderL:"Sol omuz",pdfUpperBack:"Üst sırt",pdfLowerBack:"Alt sırt",pdfUpperAbdomen:"Üst karın",pdfLowerAbdomen:"Alt karın",pdfPelvis:"Pelvis / kasık",pdfArmHand:"Kol / el",pdfHip:"Kalça / popo",pdfThigh:"Uyluk",pdfKnee:"Diz",pdfLeg:"Bacak / baldır",pdfFoot:"Ayak bileği / ayak",pdfOther:"Diğer / birden fazla yer",
+pdfPainTitle:"2. Ağrıyı tanımlayın",pdfIntensity:"Şiddet (0-10)",pdfSinceWhen:"Ne zamandan beri?",
+pdfPainType:"Ağrı türü",pdfBurn:"Yanma",pdfSting:"Batma / keskin ağrı",pdfThrob:"Zonklama / nabız",pdfPressure:"Basınç / sıkışma",pdfPull:"Çekilme",pdfNumb:"Uyuşma / karıncalanma",pdfOtherType:"Diğer / tanımlaması zor",
+pdfCourse:"Seyir",pdfPermanent:"Sürekli",pdfEpisodes:"Epizodik",pdfWorsening:"Kötüleşiyor",pdfImproving:"İyileşiyor",pdfChanging:"Gelip gidiyor / yer değiştiriyor",
+pdfSymptomsTitle:"3. Diğer semptomlar",pdfFever:"Ateş",pdfVomit:"Kusma",pdfDiarrhea:"İshal",pdfBleeding:"Kanama",pdfPregnant:"Olası gebelik",
+pdfWords:"Tam kelimeleriniz",pdfWordsPlaceholder:"Kendi kelimelerinizle tanımlayın…",pdfPatientLang:"Hastanın dili",pdfDoctorLang:"Doktor / belge dili",
+pdfBtn:"📄 İki dilli dosya oluştur / PDF yazdır",pdfPromptBtn:"🤖 Bir AI için istem hazırla",pdfPromptLabel:"Hazırlanan istem",pdfCopyPrompt:"📋 İstemi kopyala",
+pdfDisclaimer:"Genel bilgiler bireysel değerlendirmenin yerini almaz. Yalnızca bir Lya yanıtına dayanarak asla bir tedaviye başlamayın, durdurmayın veya değiştirmeyin.",
+helpEyebrow:"Bakıma erişim",helpTitle:"📍 Doğru muhatabı bulun",helpDesc:"Coğrafi konum isteğe bağlıdır. İzninizi gerektirir ve genellikle HTTPS veya localhost üzerinde çalışır.",
+helpLocate:"📍 Beni bul",helpPharmacy:"💊 Yakındaki eczaneler",helpDoctor:"🩺 Yakındaki doktorlar / merkezler",helpHospital:"🏥 Yakındaki hastaneler / acil servisler",
+helpSearchLabel:"Şehir veya adrese göre ara",helpPharmacyOption:"Eczane",helpDoctorOption:"Doktor / sağlık merkezi",helpHospitalOption:"Hastane / acil servis",helpPlacePlaceholder:"Örn.: İstanbul",helpSearchBtn:"Haritada ara",
+helpSearchNotice:"Acil durumda, arama beklemek yerine doğrudan acil servisi arayın.",helpEmergencyTitle:"Acil numaralar",helpCountryLabel:"Ülke",
+footerMain:"Yapay zeka içermeyen yerel prototip: yanıtlar önceden tanımlanmış referanslarla sınırlıdır. Lya tıbbi bir cihaz değildir. İçerikler doğrulanmalı ve çeviriler dağıtımdan önce gözden geçirilmelidir."
+},
+sw:{
+brandName:"Lya",brandTagline:"Afya na ustawi, kwa lugha yako",
+tabHome:"Mwanzo",tabAssistant:"Msaidizi",tabTriage:"🚨 Upangaji",tabPhrase:"💬 Sentensi ya daktari",tabMtc:"🌿 Tiba ya Kichina",tabPdf:"📄 Faili la PDF",tabHelp:"📍 Pata msaada",
+homeEyebrow:"Nafasi yako",homeTitle:"Habari. Tunaweza kukusaidiaje?",
+homeDesc:"Lya hukusaidia kupanga hali, kujieleza kwa mtaalamu, kupata msaada na kuchunguza alama za jadi. Yeye hafanyi utambuzi na hachukui nafasi ya mtaalamu.",
+urgentTitle:"Unahitaji msaada wa haraka?",urgentTag:"Usalama kwanza",
+urgentDesc:"Ikiwa una maumivu ya kifua, ugumu wa kupumua, kupoteza fahamu, kifafa, kutokwa na damu nyingi, kuchanganyikiwa au mawazo ya kujiua, piga simu ya dharura mara moja.",
+urgentBtn:"🚨 Tazama maagizo ya dharura",
+whatDoTitle:"Unataka kufanya nini?",
+tileTriage:"Upangaji",tileTriageSub:"Je, ni dharura? Nifanye nini sasa?",
+tilePhrase:"Sentensi ya daktari",tilePhraseSub:"Eleza hali yangu kwa lugha nyingine",
+tileMtc:"Tiba ya Kichina mwingiliano",tileMtcSub:"Maswali 22 ya hiari",
+tilePdf:"Faili la PDF",tilePdfSub:"Kuonyesha kwa mtaalamu",
+tileHelp:"Pata msaada",tileHelpSub:"Duka la dawa, daktari au hospitali karibu",
+footerHome:"Lya hufahamisha na kuelekeza. Yeye hafanyi utambuzi, haandiki matibabu na hachukui nafasi ya huduma za dharura.",
+chatEyebrow:"Nafasi yako ya mazungumzo",chatTitle:"Zungumza na Lya",chatTag:"Lugha nyingi",
+chatNotice:"Andika maneno machache. Lya hukusaidia kuelezea hali yako na kukuelekeza kwenye mwitikio sahihi. Sehemu hii haitumii akili bandia.",
+chatWelcome:"Habari, mimi ni Lya. Ungependa kuelewa nini leo?",
+chatPlaceholder:"Andika ujumbe wako…",chatSend:"Tuma",
+chatPrivacy:"Ujumbe wako unabaki kwenye ukurasa huu. Hata hivyo, epuka kuandika taarifa nyeti za kibinafsi.",
+triageEyebrow:"Usalama kwanza",triageTitle:"🚨 Upangaji",triageDesc:"Sehemu hii husaidia kutambua ishara zinazohitaji mashauriano ya haraka. Haifanyi utambuzi.",
+triageDangerTitle:"Ikiwa uko hatarini moja kwa moja",
+triageDangerDesc:"Maumivu ya kifua, ugumu wa kupumua, kupoteza fahamu, kifafa, kutokwa na damu nyingi, kuchanganyikiwa au mawazo ya kujiua: piga simu ya dharura mara moja.",
+triageSafetyTitle:"Maswali ya usalama",
+triageChest:"Maumivu au kubana kwa kifua",triageBreath:"Ugumu wa kupumua",triageConscious:"Kupoteza fahamu / kuchanganyikiwa",triageSeizure:"Kifafa",triageBleeding:"Kutokwa na damu nyingi",triageSuicide:"Mawazo ya kujiua",
+triageDescribeTitle:"Eleza hali",triageZoneLabel:"Wapi unaumwa au dalili yako kuu ni ipi?",
+triageChoose:"— Chagua —",zoneHead:"Kichwa",zoneThroat:"Koo",zoneChest:"Kifua",zoneAbdomen:"Tumbo",zoneBack:"Mgongo",zoneArm:"Mkono",zoneLeg:"Mguu",zoneOther:"Nyingine",zoneUnknown:"Sijui",
+triageDurationLabel:"Kwa muda gani?",durMinutes:"Dakika chache",durHours:"Saa chache",durYesterday:"Tangu jana",durDays:"Siku chache",durWeeks:"Wiki kadhaa",durMonths:"Miezi kadhaa",durUnknown:"Sijui",
+triageIntensityLabel:"Ukali (0 hadi 10)",triageTextLabel:"Eleza kwa maneno yako",triageTextPlaceholder:"Mfano: nina maumivu ya tumbo kwa siku mbili na nina homa.",
+triageBtn:"🚨 Pata mwongozo",
+phraseEyebrow:"Mawasiliano",phraseTitle:"💬 Sentensi kwa daktari",phraseDesc:"Unda sentensi wazi ya kuonyesha au kunakili kwa mtaalamu asiyesema lugha yako.",
+phraseSituationTitle:"Hali yangu",phraseProblemLabel:"Tatizo kuu",phraseChoose:"— Chagua —",
+phrasePain:"Nina maumivu",phraseFever:"Nina homa",phraseBelly:"Nina maumivu ya tumbo",phraseHead:"Nina maumivu ya kichwa",phraseBreath:"Nina ugumu wa kupumua",phraseAllergy:"Nina mzio",phraseMeds:"Natumia dawa",phrasePregnant:"Nina mimba",phraseHelp:"Ninahitaji msaada",phraseEmergency:"Dharura ya matibabu",
+phraseZoneLabel:"Wapi unaumwa?",phraseDurationLabel:"Kwa muda gani?",phraseIntensityLabel:"Ukali (0 hadi 10)",
+phrasePatientLang:"Lugha yangu",phraseDoctorLang:"Lugha ya daktari",phraseBtn:"💬 Unda sentensi yangu",
+mtcEyebrow:"Nafasi ya Tiba ya Kichina",mtcTitle:"🌿 Uchunguzi mwingiliano wa Tiba ya Kichina",mtcDesc:"Dodoso hili huchunguza alama za jadi na kitamaduni. Sio utambuzi, matibabu au pendekezo la matibabu. Unaweza kujibu maswali machache tu.",
+mtcWarningTitle:"⚠️ Kabla ya kuendelea",mtcWarningDesc:"Ikiwa una maumivu ya kifua, ugumu wa kupumua, kupoteza fahamu, kutokwa na damu, kuchanganyikiwa, mapigo yasiyolingana au mawazo ya kujiua, shauriana bila kuchelewa au piga simu ya dharura.",
+mtcQuizTitle:"Dodoso la Tiba ya Kichina — maswali 22 ya hiari",mtcQuizDesc:"Jibu maswali yanayokuhusu tu. Acha mengine kwenye 'Sijui'.",
+mtcBtn:"🌿 Tazama alama zangu za uchunguzi",mtcConceptsTitle:"Alama za jadi",
+mtcYinYangTitle:"☯️ Yin na Yang",mtcYinYangDesc:"Dhana mbili zinazokamilishana na kubadilika: mapumziko na shughuli, ubaridi na joto, ndani na kujieleza.",
+mtcQiTitle:"🌬️ Qi",mtcQiDesc:"Katika fikra za Kichina, Qi inaelezea nguvu na mzunguko. Ni dhana ya jadi, sio kipimo cha kisasa cha matibabu.",
+mtcMeridianTitle:"🧭 Meridiani",mtcMeridianDesc:"Ramani ya jadi inayotumika hasa katika tiba ya sindano. Meridiani hazilingani moja kwa moja na neva au mishipa ya anatomiki.",
+mtcFiveTitle:"🌱 Harakati tano",mtcFiveDesc:"Mti, Moto, Ardhi, Chuma na Maji: mfano wa ishara wa mahusiano na mizunguko.",
+mtcSubstituteTitle:"Tamaduni ya kugundua, sio mbadala wa huduma",mtcSubstituteDesc:"Dhana za Tiba ya Kichina ni za kitamaduni na za kuelezea. Haziwezi kuamua hali ya afya. Kamwe usicheleweshe mashauriano, matibabu yaliyoandikiwa au huduma ya dharura. Kwa mmea wowote, nyongeza au mazoezi ya mwili, zungumza na mtaalamu wa afya.",
+pdfEyebrow:"Taarifa za afya",pdfTitle:"📄 Faili la mashauriano",pdfDesc:"Eleza dalili zako, tambua maumivu na unda faili la lugha mbili kwa mtaalamu wa afya.",
+pdfDossierTitle:"Faili la lugha mbili",pdfDossierDesc:"Sehemu zote ni za hiari. Taarifa zako zinabaki kwenye ukurasa huu. Faili linaweza kuchapishwa au kuhifadhiwa kama PDF.",
+pdfWhereTitle:"1. Wapi unaumwa?",pdfFace:"Uso / taya",pdfNeck:"Shingo / kisogo",pdfShoulderR:"Bega la kulia",pdfShoulderL:"Bega la kushoto",pdfUpperBack:"Mgongo wa juu",pdfLowerBack:"Mgongo wa chini",pdfUpperAbdomen:"Tumbo la juu",pdfLowerAbdomen:"Tumbo la chini",pdfPelvis:"Nyonga / kinena",pdfArmHand:"Mkono / mkono",pdfHip:"Nyonga / matako",pdfThigh:"Paja",pdfKnee:"Got i",pdfLeg:"Mguu / ndama",pdfFoot:"Kifundo cha mguu / mguu",pdfOther:"Nyingine / maeneo kadhaa",
+pdfPainTitle:"2. Eleza maumivu",pdfIntensity:"Ukali (0 hadi 10)",pdfSinceWhen:"Tangu lini?",
+pdfPainType:"Aina ya maumivu",pdfBurn:"Kuungua",pdfSting:"Kuchoma / maumivu makali",pdfThrob:"Kupiga / mapigo",pdfPressure:"Shinikizo / kubana",pdfPull:"Kuvutwa",pdfNumb:"Kufa ganzi / kuchuchumaa",pdfOtherType:"Nyingine / ngumu kuelezea",
+pdfCourse:"Mwenendo",pdfPermanent:"Ya kudumu",pdfEpisodes:"Vipindi",pdfWorsening:"Inazidi kuwa mbaya",pdfImproving:"Inaboresha",pdfChanging:"Inakuja na kwenda / hubadilisha mahali",
+pdfSymptomsTitle:"3. Dalili nyingine",pdfFever:"Homa",pdfVomit:"Kutapika",pdfDiarrhea:"Kuhara",pdfBleeding:"Kutokwa na damu",pdfPregnant:"Uwezekano wa mimba",
+pdfWords:"Maneno yako halisi",pdfWordsPlaceholder:"Eleza kwa maneno yako mwenyewe…",pdfPatientLang:"Lugha ya mgonjwa",pdfDoctorLang:"Lugha ya daktari / hati",
+pdfBtn:"📄 Unda faili la lugha mbili / Chapisha PDF",pdfPromptBtn:"🤖 Andaa kidokezo kwa AI",pdfPromptLabel:"Kidokezo kilichoandaliwa",pdfCopyPrompt:"📋 Nakili kidokezo",
+pdfDisclaimer:"Taarifa za jumla hazichukui nafasi ya tathmini ya mtu binafsi. Kamwe usianze, usimamishe au ubadilishe matibabu kwa msingi wa jibu la Lya pekee.",
+helpEyebrow:"Upatikanaji wa huduma",helpTitle:"📍 Pata mtu sahihi",helpDesc:"Ufuatiliaji wa kijiografia ni wa hiari. Unahitaji idhini yako na kawaida hufanya kazi kwenye HTTPS au localhost.",
+helpLocate:"📍 Nipate",helpPharmacy:"💊 Duka la dawa karibu",helpDoctor:"🩺 Madaktari / vituo karibu",helpHospital:"🏥 Hospitali / dharura karibu",
+helpSearchLabel:"Tafuta kwa mji au anwani",helpPharmacyOption:"Duka la dawa",helpDoctorOption:"Daktari / kituo cha afya",helpHospitalOption:"Hospitali / dharura",helpPlacePlaceholder:"Mf.: Dar es Salaam",helpSearchBtn:"Tafuta kwenye ramani",
+helpSearchNotice:"Katika dharura, piga simu ya huduma za dharura moja kwa moja badala ya kusubiri utafutaji.",helpEmergencyTitle:"Namba za dharura",helpCountryLabel:"Nchi",
+footerMain:"Mfano wa ndani bila akili bandia: majibu yamepunguzwa kwa alama zilizowekwa mapema. Lya sio kifaa cha matibabu. Maudhui lazima yathibitishwe na tafsiri zikaguliwe kabla ya usambazaji wowote."
 }
+};
 
+/* ========== DATA MÉTIER (traductions des noms de profils MTC) ========== */
+const PROFILS = {
+fatigue:{nom:"Fatigue et besoin de récupération",description:"Vos réponses évoquent une fatigue ou un besoin de repos. Cela ne permet pas d’en connaître la cause.",piste:"Repos régulier, hydratation et rythme de vie régulier. Si la fatigue est intense, nouvelle ou persistante, consultez un professionnel.",carnet:"Le corps demande parfois du repos avant d’aller plus loin."},
+vide:{nom:"Sensation de manque d’énergie",description:"Vos réponses évoquent une baisse d’énergie ou une sensation de vide. C’est un repère traditionnel, pas un diagnostic.",piste:"Prenez le temps de vous reposer et de maintenir des habitudes régulières. Consultez si cela persiste ou s’aggrave.",carnet:"L’énergie ne se force pas. Elle se nourrit aussi de repos, de régularité et de douceur."},
+froid:{nom:"Tendance à la sensation de froid",description:"Vos réponses évoquent une sensibilité au froid. Cela peut avoir de nombreuses causes et ne constitue pas un diagnostic.",piste:"Protégez-vous du froid et maintenez une activité douce adaptée à votre état. Consultez si la frilosité est persistante ou accompagnée d’autres symptômes.",carnet:"La chaleur douce, le repos et la régularité peuvent aider à se sentir plus confortable."},
+chaleur:{nom:"Tendance à la sensation de chaleur",description:"Vos réponses évoquent une sensation de chaleur. Cela ne permet pas de conclure à un déséquilibre médical.",piste:"Hydratation, repos et environnement frais peuvent aider au confort. Consultez en cas de fièvre, malaise ou aggravation.",carnet:"Parfois, le corps demande simplement du calme, de l’eau et du repos."},
+vide_yang:{nom:"Sensibilité au froid",description:"Vos réponses évoquent une sensibilité au froid, notamment au niveau des mains ou des pieds. C’est un repère descriptif, pas un diagnostic.",piste:"Gardez une température confortable et évitez de vous exposer longtemps au froid. Consultez si cela est nouveau ou persistant.",carnet:"Se couvrir, bouger doucement et respecter son rythme peuvent contribuer au confort."},
+vide_yin:{nom:"Sensation de chaleur ou de sécheresse",description:"Vos réponses évoquent une sensation de chaleur, de soif ou de sécheresse. C’est un repère traditionnel, pas un diagnostic.",piste:"Hydratez-vous régulièrement et reposez-vous. Consultez si cela persiste ou s’accompagne d’autres symptômes.",carnet:"Quand la soif revient souvent, le corps demande parfois simplement du temps et de la douceur."},
+tension:{nom:"Tension, stress ou agitation",description:"Vos réponses évoquent une tension, du stress ou une agitation. Cela ne constitue pas un diagnostic.",piste:"Respiration lente, marche douce, temps calme et soutien social peuvent aider au bien-être. Consultez si l’anxiété devient difficile à gérer.",carnet:"Parler, marcher, respirer : parfois, la tension a besoin d’une sortie."},
+tristesse:{nom:"Tristesse ou besoin de soutien",description:"Vos réponses évoquent de la tristesse ou un besoin de soutien émotionnel.",piste:"Parlez-en à une personne de confiance ou à un professionnel. En cas de détresse importante, demandez une aide immédiate.",carnet:"On n’a pas à porter seul·e ce qui pèse."},
+peur:{nom:"Peur ou inquiétude",description:"Vos réponses évoquent de la peur ou de l’inquiétude. Cela ne constitue pas un diagnostic.",piste:"Prenez un moment calme, respirez doucement et parlez-en à quelqu’un de confiance. Consultez si cela devient envahissant.",carnet:"La peur demande parfois simplement d’être entendue."},
+digestion:{nom:"Digestion à surveiller",description:"Vos réponses évoquent une gêne digestive. Cela ne permet pas d’en connaître la cause.",piste:"Hydratation et alimentation simple peuvent aider au confort. Consultez si douleur intense, sang, vomissements répétés ou déshydratation.",carnet:"Le ventre a parfois besoin de calme, de régularité et de simplicité."},
+humidite:{nom:"Sensation de lourdeur",description:"Vos réponses évoquent une sensation de lourdeur ou de gonflement. C’est un repère descriptif, pas un diagnostic.",piste:"Bougez doucement selon vos capacités et maintenez une hydratation régulière. Consultez si cela persiste ou s’aggrave.",carnet:"Parfois, le corps se sent plus léger après un mouvement doux et un peu de repos."},
+stagnation_sang:{nom:"Douleur ou gêne localisée",description:"Vos réponses évoquent une douleur ou une gêne localisée. Cela ne permet pas d’en connaître la cause.",piste:"Évitez de vous immobiliser totalement si cela est sans risque, mais ne forcez pas. Consultez si la douleur est intense, nouvelle ou persistante.",carnet:"Une douleur qui reste au même endroit mérite d’être écoutée."},
+circulation:{nom:"Sensations inhabituelles",description:"Vos réponses évoquent des vertiges, engourdissements ou fourmillements. Cela peut avoir de nombreuses causes.",piste:"Consultez rapidement si cela est nouveau, s’aggrave ou s’accompagne de faiblesse, trouble de la parole ou confusion.",carnet:"Certains signes méritent un avis médical, même s’ils semblent légers."},
+rein:{nom:"Fatigue, dos ou rythme urinaire",description:"Vos réponses évoquent une fatigue, une gêne au dos ou des changements urinaires. Cela ne permet pas d’en connaître la cause.",piste:"Hydratation régulière et repos peuvent aider au confort. Consultez si douleur, sang dans les urines, fièvre ou aggravation.",carnet:"Écouter son rythme, se reposer et boire régulièrement peuvent aider au bien-être."},
+poumon:{nom:"Tristesse ou gêne respiratoire",description:"Vos réponses évoquent de la tristesse ou une gêne respiratoire. Consultez rapidement en cas d’essoufflement important.",piste:"Prenez un moment calme et évitez de forcer. Consultez si l’essoufflement persiste ou s’aggrave.",carnet:"Respirer lentement peut parfois aider à retrouver un peu de calme."},
+foie:{nom:"Tension ou irritation",description:"Vos réponses évoquent une tension, de l’irritation ou du stress. C’est un repère descriptif, pas un diagnostic.",piste:"Respiration, marche douce et expression des émotions peuvent aider au bien-être. Consultez si cela devient difficile à gérer.",carnet:"La colère a parfois besoin d’être comprise, pas seulement contenue."},
+alternance:{nom:"Alternance entre chaud et froid",description:"Vos réponses évoquent une alternance entre sensations de chaud et de froid. Cela peut avoir de nombreuses causes.",piste:"Surveillez l’évolution. Consultez si cela s’accompagne de fièvre, frissons importants ou malaise.",carnet:"Le corps a parfois besoin de temps pour retrouver son équilibre."}
+};
+
+const LIBELLES = {
+fr:{fatigue:"Fatigue et besoin de récupération",vide:"Sensation de manque d’énergie",froid:"Tendance à la sensation de froid",chaleur:"Tendance à la sensation de chaleur",vide_yang:"Sensibilité au froid",vide_yin:"Sensation de chaleur ou de sécheresse",tension:"Tension, stress ou agitation",tristesse:"Tristesse ou besoin de soutien",peur:"Peur ou inquiétude",digestion:"Digestion à surveiller",humidite:"Sensation de lourdeur",stagnation_sang:"Douleur ou gêne localisée",circulation:"Sensations inhabituelles",rein:"Fatigue, dos ou rythme urinaire",poumon:"Tristesse ou gêne respiratoire",foie:"Tension ou irritation",alternance:"Alternance entre chaud et froid"},
+en:{fatigue:"Fatigue and need for recovery",vide:"Feeling of low energy",froid:"Tendency to feel cold",chaleur:"Tendency to feel hot",vide_yang:"Cold sensitivity",vide_yin:"Heat or dryness sensation",tension:"Tension, stress or agitation",tristesse:"Sadness or need for support",peur:"Fear or worry",digestion:"Digestion to monitor",humidite:"Feeling of heaviness",stagnation_sang:"Localised pain",circulation:"Unusual sensations",rein:"Fatigue, back or urinary rhythm",poumon:"Sadness or breathing discomfort",foie:"Tension or irritation",alternance:"Alternating hot and cold"},
+es:{fatigue:"Fatiga y necesidad de recuperación",vide:"Sensación de falta de energía",froid:"Tendencia a sentir frío",chaleur:"Tendencia a sentir calor",vide_yang:"Sensibilidad al frío",vide_yin:"Sensación de calor o sequedad",tension:"Tensión, estrés o agitación",tristesse:"Tristeza o necesidad de apoyo",peur:"Miedo o preocupación",digestion:"Digestión a vigilar",humidite:"Sensación de pesadez",stagnation_sang:"Dolor o molestia localizada",circulation:"Sensaciones inusuales",rein:"Fatiga, espalda o ritmo urinario",poumon:"Tristeza o molestia respiratoria",foie:"Tensión o irritación",alternance:"Alternancia entre calor y frío"},
+ar:{fatigue:"التعب والحاجة إلى التعافي",vide:"الإحساس بنقص الطاقة",froid:"الميل إلى الشعور بالبرد",chaleur:"الميل إلى الشعور بالحرارة",vide_yang:"الحساسية للبرد",vide_yin:"الإحساس بالحرارة أو الجفاف",tension:"التوتر أو الإجهاد أو التململ",tristesse:"الحزن أو الحاجة إلى الدعم",peur:"الخوف أو القلق",digestion:"الهضم الذي يجب مراقبته",humidite:"الإحساس بالثقل",stagnation_sang:"ألم أو انزعاج موضعي",circulation:"أحاسيس غير عادية",rein:"التعب أو الظهر أو إيقاع التبول",poumon:"الحزن أو انزعاج في التنفس",foie:"التوتر أو التهيج",alternance:"التناوب بين الحرارة والبرودة"},
+zh:{fatigue:"疲劳和恢复需求",vide:"精力不足感",froid:"怕冷倾向",chaleur:"怕热倾向",vide_yang:"对冷敏感",vide_yin:"热或干燥感",tension:"紧张、压力或烦躁",tristesse:"悲伤或需要支持",peur:"恐惧或担忧",digestion:"需关注的消化",humidite:"沉重感",stagnation_sang:"局部疼痛",circulation:"异常感觉",rein:"疲劳、背部或排尿节律",poumon:"悲伤或呼吸不适",foie:"紧张或易怒",alternance:"冷热交替"},
+tr:{fatigue:"Yorgunluk ve iyileşme ihtiyacı",vide:"Enerji eksikliği hissi",froid:"Üşüme eğilimi",chaleur:"Sıcaklık eğilimi",vide_yang:"Soğuğa duyarlılık",vide_yin:"Sıcaklık veya kuruluk hissi",tension:"Gerginlik, stres veya huzursuzluk",tristesse:"Üzüntü veya destek ihtiyacı",peur:"Korku veya endişe",digestion:"İzlenmesi gereken sindirim",humidite:"Ağırlık hissi",stagnation_sang:"Lokal ağrı",circulation:"Olağandışı hisler",rein:"Yorgunluk, sırt veya idrar ritmi",poumon:"Üzüntü veya solunum rahatsızlığı",foie:"Gerginlik veya tahriş",alternance:"Sıcak ve soğuk arasında gidip gelme"},
+sw:{fatigue:"Uchovu na hitaji la kupumzika",vide:"Hisia ya kukosa nishati",froid:"Tabia ya kuhisi baridi",chaleur:"Tabia ya kuhisi joto",vide_yang:"Usikivu wa baridi",vide_yin:"Hisia ya joto au ukavu",tension:"Mvutano, msongo au fadhaa",tristesse:"Huzuni au hitaji la msaada",peur:"Hofu au wasiwasi",digestion:"Mmeng'enyo wa kuzingatia",humidite:"Hisia ya uzito",stagnation_sang:"Maumivu au usumbufu wa eneo",circulation:"Hisia zisizo za kawaida",rein:"Uchovu, mgongo au mdundo wa mkojo",poumon:"Huzuni au usumbufu wa kupumua",foie:"Mvutano au kuwashwa",alternance:"Kubadilika kati ya joto na baridi"}
+};
+
+/* ========== PHRASES PAR LANGUE ========== */
+const PHRASES_LANG = {
+fr:{douleur:"J’ai mal à [ZONE] depuis [DUREE]. Intensité : [INTENSITE]/10.",urgence:"J’ai besoin d’aide médicale urgente."},
+en:{douleur:"I have pain in [ZONE] for [DUREE]. Pain level: [INTENSITE]/10.",urgence:"I need urgent medical help."},
+es:{douleur:"Tengo dolor en [ZONE] desde [DUREE]. Intensidad: [INTENSITE]/10.",urgence:"Necesito ayuda médica urgente."},
+ar:{douleur:"لدي ألم في [ZONE] منذ [DUREE]. شدة الألم: [INTENSITE]/10.",urgence:"أحتاج إلى مساعدة طبية عاجلة."},
+zh:{douleur:"我的[ZONE]疼痛已持续[DUREE]。疼痛程度：[INTENSITE]/10。",urgence:"我需要紧急医疗帮助。"},
+tr:{douleur:"[ZONE] bölgesinde [DUREE] süredir ağrım var. Şiddet: [INTENSITE]/10.",urgence:"Acil tıbbi yardıma ihtiyacım var."},
+sw:{douleur:"Nina maumivu kwenye [ZONE] kwa [DUREE]. Ukali: [INTENSITE]/10.",urgence:"Ninahitaji msaada wa matibabu wa dharura."}
+};
+
+const ZONES_LANG = {
+fr:{head:"la tête",throat:"la gorge",chest:"la poitrine",abdomen:"le ventre",back:"le dos",arm:"le bras",leg:"la jambe",other:"une autre zone",none:"une zone non précisée"},
+en:{head:"my head",throat:"my throat",chest:"my chest",abdomen:"my abdomen",back:"my back",arm:"my arm",leg:"my leg",other:"another area",none:"an unspecified area"},
+es:{head:"la cabeza",throat:"la garganta",chest:"el pecho",abdomen:"el abdomen",back:"la espalda",arm:"el brazo",leg:"la pierna",other:"otra zona",none:"una zona no especificada"},
+ar:{head:"الرأس",throat:"الحلق",chest:"الصدر",abdomen:"البطن",back:"الظهر",arm:"الذراع",leg:"الساق",other:"منطقة أخرى",none:"منطقة غير محددة"},
+zh:{head:"头部",throat:"喉咙",chest:"胸部",abdomen:"腹部",back:"背部",arm:"手臂",leg:"腿部",other:"其他部位",none:"未指定部位"},
+tr:{head:"başım",throat:"boğazım",chest:"göğsüm",abdomen:"karnım",back:"sırtım",arm:"kolum",leg:"bacağım",other:"başka bir bölge",none:"belirtilmemiş bir bölge"},
+sw:{head:"kichwa",throat:"koo",chest:"kifua",abdomen:"tumbo",back:"mgongo",arm:"mkono",leg:"mguu",other:"eneo lingine",none:"eneo lisilojulikana"}
+};
+
+const DUREES_LANG = {
+fr:{minutes:"quelques minutes",hours:"quelques heures",yesterday:"hier",days:"quelques jours",weeks:"plusieurs semaines",unknown:"une durée inconnue"},
+en:{minutes:"a few minutes",hours:"a few hours",yesterday:"yesterday",days:"a few days",weeks:"several weeks",unknown:"an unknown duration"},
+es:{minutes:"unos minutos",hours:"unas horas",yesterday:"ayer",days:"unos días",weeks:"varias semanas",unknown:"una duración desconocida"},
+ar:{minutes:"بضع دقائق",hours:"بضع ساعات",yesterday:"أمس",days:"بضعة أيام",weeks:"عدة أسابيع",unknown:"مدة غير محددة"},
+zh:{minutes:"几分钟",hours:"几小时",yesterday:"昨天",days:"几天",weeks:"几周",unknown:"未知时长"},
+tr:{minutes:"birkaç dakika",hours:"birkaç saat",yesterday:"dünden beri",days:"birkaç gün",weeks:"birkaç hafta",unknown:"bilinmeyen bir süre"},
+sw:{minutes:"dakika chache",hours:"saa chache",yesterday:"tangu jana",days:"siku chache",weeks:"wiki kadhaa",unknown:"muda usiojulikana"}
+};
+
+/* ========== QUESTIONS MTC (traduites dans la langue courante) ========== */
+const QUESTIONS_MTC_BASE = [
+{id:"energie",texteFr:"Comment décririez-vous votre énergie ces derniers jours ?",optionsFr:["Plutôt bonne","Fatigué·e","Très fatigué·e","Agité·e","Je ne sais pas"],tendances:{"Fatigué·e":["fatigue","vide"],"Très fatigué·e":["fatigue","vide"],"Agité·e":["tension","chaleur"]}},
+{id:"temperature",texteFr:"Avez-vous plutôt tendance à avoir froid ou chaud ?",optionsFr:["J’ai souvent froid","J’ai souvent chaud","J’alterne","Ni l’un ni l’autre","Je ne sais pas"],tendances:{"J’ai souvent froid":["froid","vide_yang"],"J’ai souvent chaud":["chaleur"],"J’alterne":["alternance"]}},
+{id:"mains_pieds",texteFr:"Avez-vous souvent les mains ou les pieds froids ?",optionsFr:["Non","Parfois","Souvent","Je ne sais pas"],tendances:{"Parfois":["froid","vide_yang"],"Souvent":["froid","vide_yang"]}},
+{id:"bouffees",texteFr:"Avez-vous des bouffées de chaleur ou des sueurs ?",optionsFr:["Non","Parfois","Souvent","Je ne sais pas"],tendances:{"Parfois":["chaleur","vide_yin"],"Souvent":["chaleur","vide_yin"]}},
+{id:"soif",texteFr:"Avez-vous soif davantage que d’habitude ou la bouche sèche ?",optionsFr:["Non","Un peu","Beaucoup","Je ne sais pas"],tendances:{"Un peu":["chaleur","vide_yin"],"Beaucoup":["chaleur","vide_yin"]}},
+{id:"sommeil",texteFr:"Comment est votre sommeil ?",optionsFr:["Bon","Difficulté à m’endormir","Réveils nocturnes","Sommeil trop long","Je ne sais pas"],tendances:{"Difficulté à m’endormir":["tension","chaleur"],"Réveils nocturnes":["tension"],"Sommeil trop long":["fatigue","vide_yang"]}},
+{id:"emotion",texteFr:"Quelle émotion domine le plus ?",optionsFr:["Aucune","Stress","Colère","Tristesse","Peur","Je ne sais pas"],tendances:{"Stress":["tension","foie"],"Colère":["tension","foie","chaleur"],"Tristesse":["tristesse","poumon"],"Peur":["peur","rein"]}},
+{id:"tension",texteFr:"Vous sentez-vous souvent tendu·e, irritable ou sous pression ?",optionsFr:["Non","Parfois","Souvent","Je ne sais pas"],tendances:{"Parfois":["tension","foie"],"Souvent":["tension","foie"]}},
+{id:"digestion",texteFr:"Comment est votre digestion ?",optionsFr:["Normale","Ballonnements","Lente","Nausées","Diarrhée","Constipation","Je ne sais pas"],tendances:{"Ballonnements":["digestion","humidite"],"Lente":["digestion","vide_qi"],"Nausées":["digestion"],"Diarrhée":["digestion","froid"],"Constipation":["digestion","chaleur"]}},
+{id:"fatigue_repas",texteFr:"Vous sentez-vous fatigué·e après les repas ?",optionsFr:["Non","Parfois","Souvent","Je ne sais pas"],tendances:{"Parfois":["vide_qi","digestion"],"Souvent":["vide_qi","digestion"]}},
+{id:"lourdeur",texteFr:"Avez-vous une sensation de lourdeur, de gonflement ou de corps « lourd » ?",optionsFr:["Non","Parfois","Souvent","Je ne sais pas"],tendances:{"Parfois":["humidite"],"Souvent":["humidite"]}},
+{id:"douleur",texteFr:"Avez-vous une douleur actuellement ?",optionsFr:["Non","Légère","Modérée","Intense","Je ne sais pas"]},
+{id:"type_douleur",texteFr:"Si oui, elle est plutôt :",optionsFr:["Diffuse","Fixe","Qui bouge","Picotements","Pression","Je ne sais pas"],tendances:{"Fixe":["stagnation_sang"],"Qui bouge":["circulation"],"Pression":["tension"]}},
+{id:"vertiges",texteFr:"Avez-vous des vertiges, engourdissements ou fourmillements ?",optionsFr:["Non","Parfois","Souvent","Je ne sais pas"],tendances:{"Parfois":["circulation"],"Souvent":["circulation"]}},
+{id:"dos",texteFr:"Avez-vous des douleurs au dos ?",optionsFr:["Non","Parfois","Souvent","Je ne sais pas"],tendances:{"Parfois":["rein","vide_qi"],"Souvent":["rein","vide_qi"]}},
+{id:"urines_frequence",texteFr:"Urinez-vous souvent, surtout la nuit ?",optionsFr:["Non","Parfois","Souvent","Je ne sais pas"],tendances:{"Parfois":["vide_yang","rein"],"Souvent":["vide_yang","rein"]}},
+{id:"urines_aspect",texteFr:"Comment sont vos urines habituellement ?",optionsFr:["Habituelles","Foncées","Très claires","Je ne sais pas"],tendances:{"Foncées":["chaleur","vide_yin"],"Très claires":["froid","vide_yang"]}},
+{id:"selles",texteFr:"Comment sont vos selles habituellement ?",optionsFr:["Habituelles","Molles","Liquides","Dures","Je ne sais pas"],tendances:{"Molles":["humidite","vide_qi"],"Liquides":["froid","vide_qi"],"Dures":["chaleur","vide_yin"]}},
+{id:"langue_couleur",texteFr:"Avez-vous remarqué la couleur de votre langue ?",optionsFr:["Rose pâle","Pâle","Rouge","Foncée","Je ne sais pas"],tendances:{"Pâle":["froid","vide_yang"],"Rouge":["chaleur"],"Foncée":["stagnation_sang"]}},
+{id:"langue_enduit",texteFr:"Avez-vous un enduit sur la langue ?",optionsFr:["Fin et clair","Épais et blanc","Épais et jaune","Peu ou absent","Je ne sais pas"],tendances:{"Épais et blanc":["humidite","froid"],"Épais et jaune":["humidite","chaleur"],"Peu ou absent":["vide_yin"]}},
+{id:"gout",texteFr:"Avez-vous un goût particulier dans la bouche ?",optionsFr:["Aucun","Amer","Acide","Sucré","Salé","Je ne sais pas"],tendances:{"Amer":["chaleur","foie"],"Acide":["foie"],"Sucré":["humidite"],"Salé":["rein"]}},
+{id:"pouls",texteFr:"Comment décririez-vous votre pouls, si vous savez le prendre ?",optionsFr:["Régulier","Rapide","Lent","Faible","Fort","Irrégulier","Je ne sais pas"],tendances:{"Rapide":["chaleur"],"Lent":["froid"],"Faible":["vide"],"Fort":["stagnation_sang"]}}
+];
+
+/* Traductions des questions MTC pour les langues autres que FR (simplifiées, on garde les options en français + langue) */
+const MTC_TRAD = {
+fr:{},
+en:{
+energie:{texte:"How would you describe your energy lately?",options:["Rather good","Tired","Very tired","Agitated","I don't know"]},
+temperature:{texte:"Are you more likely to feel cold or hot?",options:["I often feel cold","I often feel hot","It alternates","Neither","I don't know"]},
+mains_pieds:{texte:"Do you often have cold hands or feet?",options:["No","Sometimes","Often","I don't know"]},
+bouffees:{texte:"Do you have hot flashes or sweats?",options:["No","Sometimes","Often","I don't know"]},
+soif:{texte:"Are you thirstier than usual or have a dry mouth?",options:["No","A little","A lot","I don't know"]},
+sommeil:{texte:"How is your sleep?",options:["Good","Difficulty falling asleep","Night awakenings","Too long","I don't know"]},
+emotion:{texte:"Which emotion dominates most?",options:["None","Stress","Anger","Sadness","Fear","I don't know"]},
+tension:{texte:"Do you often feel tense, irritable or under pressure?",options:["No","Sometimes","Often","I don't know"]},
+digestion:{texte:"How is your digestion?",options:["Normal","Bloating","Slow","Nausea","Diarrhea","Constipation","I don't know"]},
+fatigue_repas:{texte:"Do you feel tired after meals?",options:["No","Sometimes","Often","I don't know"]},
+lourdeur:{texte:"Do you have a feeling of heaviness, swelling or a 'heavy' body?",options:["No","Sometimes","Often","I don't know"]},
+douleur:{texte:"Do you currently have pain?",options:["No","Mild","Moderate","Intense","I don't know"]},
+type_douleur:{texte:"If yes, it is more:",options:["Diffuse","Fixed","Moving","Tingling","Pressure","I don't know"]},
+vertiges:{texte:"Do you have dizziness, numbness or tingling?",options:["No","Sometimes","Often","I don't know"]},
+dos:{texte:"Do you have back pain?",options:["No","Sometimes","Often","I don't know"]},
+urines_frequence:{texte:"Do you urinate often, especially at night?",options:["No","Sometimes","Often","I don't know"]},
+urines_aspect:{texte:"How is your urine usually?",options:["Usual","Dark","Very clear","I don't know"]},
+selles:{texte:"How are your stools usually?",options:["Usual","Soft","Liquid","Hard","I don't know"]},
+langue_couleur:{texte:"Have you noticed your tongue color?",options:["Pale pink","Pale","Red","Dark","I don't know"]},
+langue_enduit:{texte:"Do you have a coating on your tongue?",options:["Thin and clear","Thick and white","Thick and yellow","Little or none","I don't know"]},
+gout:{texte:"Do you have a particular taste in your mouth?",options:["None","Bitter","Sour","Sweet","Salty","I don't know"]},
+pouls:{texte:"How would you describe your pulse, if you can take it?",options:["Regular","Fast","Slow","Weak","Strong","Irregular","I don't know"]}
+},
+es:{
+energie:{texte:"¿Cómo describiría su energía últimamente?",options:["Bastante buena","Cansado/a","Muy cansado/a","Agitado/a","No sé"]},
+temperature:{texte:"¿Tiende más a tener frío o calor?",options:["A menudo tengo frío","A menudo tengo calor","Alterno","Ni uno ni otro","No sé"]},
+mains_pieds:{texte:"¿Tiene a menudo las manos o los pies fríos?",options:["No","A veces","A menudo","No sé"]},
+bouffees:{texte:"¿Tiene sofocos o sudores?",options:["No","A veces","A menudo","No sé"]},
+soif:{texte:"¿Tiene más sed de lo habitual o la boca seca?",options:["No","Un poco","Mucho","No sé"]},
+sommeil:{texte:"¿Cómo es su sueño?",options:["Bueno","Dificultad para dormirse","Despertares nocturnos","Sueño demasiado largo","No sé"]},
+emotion:{texte:"¿Qué emoción domina más?",options:["Ninguna","Estrés","Ira","Tristeza","Miedo","No sé"]},
+tension:{texte:"¿Se siente a menudo tenso/a, irritable o bajo presión?",options:["No","A veces","A menudo","No sé"]},
+digestion:{texte:"¿Cómo es su digestión?",options:["Normal","Hinchazón","Lenta","Náuseas","Diarrea","Estreñimiento","No sé"]},
+fatigue_repas:{texte:"¿Se siente cansado/a después de las comidas?",options:["No","A veces","A menudo","No sé"]},
+lourdeur:{texte:"¿Tiene una sensación de pesadez, hinchazón o cuerpo 'pesado'?",options:["No","A veces","A menudo","No sé"]},
+douleur:{texte:"¿Tiene dolor actualmente?",options:["No","Leve","Moderado","Intenso","No sé"]},
+type_douleur:{texte:"Si sí, es más bien:",options:["Difuso","Fijo","Que se mueve","Hormigueo","Presión","No sé"]},
+vertiges:{texte:"¿Tiene mareos, entumecimiento u hormigueo?",options:["No","A veces","A menudo","No sé"]},
+dos:{texte:"¿Tiene dolores de espalda?",options:["No","A veces","A menudo","No sé"]},
+urines_frequence:{texte:"¿Orina a menudo, sobre todo por la noche?",options:["No","A veces","A menudo","No sé"]},
+urines_aspect:{texte:"¿Cómo es su orina habitualmente?",options:["Habitual","Oscura","Muy clara","No sé"]},
+selles:{texte:"¿Cómo son sus heces habitualmente?",options:["Habituales","Blandas","Líquidas","Duras","No sé"]},
+langue_couleur:{texte:"¿Ha notado el color de su lengua?",options:["Rosa pálido","Pálida","Roja","Oscura","No sé"]},
+langue_enduit:{texte:"¿Tiene una capa en la lengua?",options:["Fina y clara","Gruesa y blanca","Gruesa y amarilla","Poca o ninguna","No sé"]},
+gout:{texte:"¿Tiene un sabor particular en la boca?",options:["Ninguno","Amargo","Ácido","Dulce","Salado","No sé"]},
+pouls:{texte:"¿Cómo describiría su pulso, si sabe tomarlo?",options:["Regular","Rápido","Lento","Débil","Fuerte","Irregular","No sé"]}
+},
+ar:{
+energie:{texte:"كيف تصف طاقتك في الأيام الأخيرة؟",options:["جيدة نوعًا ما","متعب/ة","متعب/ة جدًا","متململ/ة","لا أعرف"]},
+temperature:{texte:"هل تميل أكثر إلى الشعور بالبرد أم بالحرارة؟",options:["غالبًا أشعر بالبرد","غالبًا أشعر بالحرارة","أتبادل","لا هذا ولا ذاك","لا أعرف"]},
+mains_pieds:{texte:"هل غالبًا ما تكون يداك أو قدماك باردتين؟",options:["لا","أحيانًا","غالبًا","لا أعرف"]},
+bouffees:{texte:"هل لديك هبات حرارة أو تعرق؟",options:["لا","أحيانًا","غالبًا","لا أعرف"]},
+soif:{texte:"هل أنت أكثر عطشًا من المعتاد أو فمك جاف؟",options:["لا","قليلًا","كثيرًا","لا أعرف"]},
+sommeil:{texte:"كيف نومك؟",options:["جيد","صعوبة في النوم","استيقاظ ليلي","نوم طويل جدًا","لا أعرف"]},
+emotion:{texte:"أي عاطفة تسيطر أكثر؟",options:["لا شيء","توتر","غضب","حزن","خوف","لا أعرف"]},
+tension:{texte:"هل تشعر غالبًا بالتوتر أو الانفعال أو الضغط؟",options:["لا","أحيانًا","غالبًا","لا أعرف"]},
+digestion:{texte:"كيف هضمك؟",options:["طبيعي","انتفاخ","بطيء","غثيان","إسهال","إمساك","لا أعرف"]},
+fatigue_repas:{texte:"هل تشعر بالتعب بعد الوجبات؟",options:["لا","أحيانًا","غالبًا","لا أعرف"]},
+lourdeur:{texte:"هل لديك إحساس بالثقل أو التورم أو جسم 'ثقيل'؟",options:["لا","أحيانًا","غالبًا","لا أعرف"]},
+douleur:{texte:"هل لديك ألم حاليًا؟",options:["لا","خفيف","متوسط","شديد","لا أعرف"]},
+type_douleur:{texte:"إذا كان الجواب نعم، فهو بالأحرى:",options:["منتشر","ثابت","يتحرك","وخز","ضغط","لا أعرف"]},
+vertiges:{texte:"هل لديك دوار أو تنميل أو وخز؟",options:["لا","أحيانًا","غالبًا","لا أعرف"]},
+dos:{texte:"هل لديك آلام في الظهر؟",options:["لا","أحيانًا","غالبًا","لا أعرف"]},
+urines_frequence:{texte:"هل تتبول كثيرًا، خاصة في الليل؟",options:["لا","أحيانًا","غالبًا","لا أعرف"]},
+urines_aspect:{texte:"كيف بولك عادة؟",options:["عادي","غامق","صافٍ جدًا","لا أعرف"]},
+selles:{texte:"كيف برازك عادة؟",options:["عادي","لين","سائل","صلب","لا أعرف"]},
+langue_couleur:{texte:"هل لاحظت لون لسانك؟",options:["وردي باهت","باهت","أحمر","غامق","لا أعرف"]},
+langue_enduit:{texte:"هل لديك طبقة على اللسان؟",options:["رقيقة وواضحة","سميكة وبيضاء","سميكة وصفراء","قليلة أو معدومة","لا أعرف"]},
+gout:{texte:"هل لديك طعم خاص في الفم؟",options:["لا","مر","حامض","حلو","مالح","لا أعرف"]},
+pouls:{texte:"كيف تصف نبضك، إذا كنت تعرف كيف تأخذه؟",options:["منتظم","سريع","بطيء","ضعيف","قوي","غير منتظم","لا أعرف"]}
+},
+zh:{
+energie:{texte:"您如何描述最近几天的精力？",options:["还不错","疲劳","非常疲劳","烦躁","我不知道"]},
+temperature:{texte:"您更容易感觉冷还是热？",options:["经常感觉冷","经常感觉热","交替","两者都不是","我不知道"]},
+mains_pieds:{texte:"您经常手脚冰凉吗？",options:["不","有时","经常","我不知道"]},
+bouffees:{texte:"您有潮热或出汗吗？",options:["不","有时","经常","我不知道"]},
+soif:{texte:"您比平时更口渴或口干吗？",options:["不","有一点","很多","我不知道"]},
+sommeil:{texte:"您的睡眠如何？",options:["好","入睡困难","夜间醒来","睡眠过长","我不知道"]},
+emotion:{texte:"哪种情绪最主导？",options:["没有","压力","愤怒","悲伤","恐惧","我不知道"]},
+tension:{texte:"您经常感到紧张、易怒或压力大吗？",options:["不","有时","经常","我不知道"]},
+digestion:{texte:"您的消化如何？",options:["正常","腹胀","缓慢","恶心","腹泻","便秘","我不知道"]},
+fatigue_repas:{texte:"您饭后感到疲劳吗？",options:["不","有时","经常","我不知道"]},
+lourdeur:{texte:"您有沉重感、肿胀感或身体'沉重'感吗？",options:["不","有时","经常","我不知道"]},
+douleur:{texte:"您目前有疼痛吗？",options:["不","轻微","中度","剧烈","我不知道"]},
+type_douleur:{texte:"如果有，它更像是：",options:["弥漫性","固定","移动","刺痛","压迫","我不知道"]},
+vertiges:{texte:"您有头晕、麻木或刺痛吗？",options:["不","有时","经常","我不知道"]},
+dos:{texte:"您有背痛吗？",options:["不","有时","经常","我不知道"]},
+urines_frequence:{texte:"您经常排尿，尤其是夜间吗？",options:["不","有时","经常","我不知道"]},
+urines_aspect:{texte:"您的尿液通常如何？",options:["正常","深色","非常清澈","我不知道"]},
+selles:{texte:"您的大便通常如何？",options:["正常","软","液体","硬","我不知道"]},
+langue_couleur:{texte:"您注意到舌头的颜色了吗？",options:["淡粉色","苍白","红色","深色","我不知道"]},
+langue_enduit:{texte:"您的舌头上有苔吗？",options:["薄而清晰","厚而白","厚而黄","很少或没有","我不知道"]},
+gout:{texte:"您嘴里有特殊味道吗？",options:["没有","苦","酸","甜","咸","我不知道"]},
+pouls:{texte:"如果您会摸脉，如何描述您的脉搏？",options:["规律","快","慢","弱","强","不规律","我不知道"]}
+},
+tr:{
+energie:{texte:"Son günlerde enerjinizi nasıl tanımlarsınız?",options:["Oldukça iyi","Yorgun","Çok yorgun","Huzursuz","Bilmiyorum"]},
+temperature:{texte:"Daha çok üşüme mi yoksa sıcaklık eğiliminiz mi var?",options:["Sık sık üşürüm","Sık sık sıcak basar","Değişir","Hiçbiri","Bilmiyorum"]},
+mains_pieds:{texte:"Elleriniz veya ayaklarınız sık sık soğuk olur mu?",options:["Hayır","Bazen","Sık sık","Bilmiyorum"]},
+bouffees:{texte:"Sıcak basması veya terlemeniz olur mu?",options:["Hayır","Bazen","Sık sık","Bilmiyorum"]},
+soif:{texte:"Her zamankinden daha çok susuyor musunuz veya ağzınız kuruyor mu?",options:["Hayır","Biraz","Çok","Bilmiyorum"]},
+sommeil:{texte:"Uykunuz nasıl?",options:["İyi","Dalmakta zorluk","Gece uyanmaları","Çok uzun uyku","Bilmiyorum"]},
+emotion:{texte:"Hangi duygu daha baskın?",options:["Hiçbiri","Stres","Öfke","Üzüntü","Korku","Bilmiyorum"]},
+tension:{texte:"Sık sık gergin, sinirli veya baskı altında hissediyor musunuz?",options:["Hayır","Bazen","Sık sık","Bilmiyorum"]},
+digestion:{texte:"Sindiriminiz nasıl?",options:["Normal","Şişkinlik","Yavaş","Bulantı","İshal","Kabızlık","Bilmiyorum"]},
+fatigue_repas:{texte:"Yemeklerden sonra yorgun hissediyor musunuz?",options:["Hayır","Bazen","Sık sık","Bilmiyorum"]},
+lourdeur:{texte:"Ağırlık, şişlik veya 'ağır' vücut hissiniz var mı?",options:["Hayır","Bazen","Sık sık","Bilmiyorum"]},
+douleur:{texte:"Şu anda ağrınız var mı?",options:["Hayır","Hafif","Orta","Şiddetli","Bilmiyorum"]},
+type_douleur:{texte:"Varsa, daha çok:",options:["Yaygın","Sabit","Hareketli","Karıncalanma","Basınç","Bilmiyorum"]},
+vertiges:{texte:"Baş dönmesi, uyuşma veya karıncalanma var mı?",options:["Hayır","Bazen","Sık sık","Bilmiyorum"]},
+dos:{texte:"Sırt ağrınız var mı?",options:["Hayır","Bazen","Sık sık","Bilmiyorum"]},
+urines_frequence:{texte:"Sık sık, özellikle geceleri idrara çıkıyor musunuz?",options:["Hayır","Bazen","Sık sık","Bilmiyorum"]},
+urines_aspect:{texte:"İdrarınız genellikle nasıl?",options:["Normal","Koyu","Çok açık","Bilmiyorum"]},
+selles:{texte:"Dışkınız genellikle nasıl?",options:["Normal","Yumuşak","Sıvı","Sert","Bilmiyorum"]},
+langue_couleur:{texte:"Dilinizin rengini fark ettiniz mi?",options:["Soluk pembe","Soluk","Kırmızı","Koyu","Bilmiyorum"]},
+langue_enduit:{texte:"Dilinizde kaplama var mı?",options:["İnce ve açık","Kalın ve beyaz","Kalın ve sarı","Az veya yok","Bilmiyorum"]},
+gout:{texte:"Ağzınızda özel bir tat var mı?",options:["Yok","Acı","Ekşi","Tatlı","Tuzlu","Bilmiyorum"]},
+pouls:{texte:"Nabzınızı nasıl tanımlarsınız, eğer alabiliyorsanız?",options:["Düzenli","Hızlı","Yavaş","Zayıf","Güçlü","Düzensiz","Bilmiyorum"]}
+},
+sw:{
+energie:{texte:"Unaelezaje nguvu zako siku za hivi karibuni?",options:["Nzuri kiasi","Uchovu","Uchovu sana","Fadhaa","Sijui"]},
+temperature:{texte:"Unaelekea kuhisi baridi au joto zaidi?",options:["Mara nyingi nahisi baridi","Mara nyingi nahisi joto","Nabadilika","Wala hii wala hiyo","Sijui"]},
+mains_pieds:{texte:"Mara nyingi mikono au miguu yako ni baridi?",options:["Hapana","Wakati mwingine","Mara nyingi","Sijui"]},
+bouffees:{texte:"Una joto la ghafla au jasho?",options:["Hapana","Wakati mwingine","Mara nyingi","Sijui"]},
+soif:{texte:"Una kiu zaidi ya kawaida au mdomo wako umekauka?",options:["Hapana","Kidogo","Sana","Sijui"]},
+sommeil:{texte:"Usingizi wako ukoje?",options:["Mzuri","Ugumu wa kulala","Kuamka usiku","Usingizi mrefu sana","Sijui"]},
+emotion:{texte:"Hisia gani inatawala zaidi?",options:["Hakuna","Msongo","Hasira","Huzuni","Hofu","Sijui"]},
+tension:{texte:"Mara nyingi unajihisi mvutano, mwepesi wa kukasirika au chini ya shinikizo?",options:["Hapana","Wakati mwingine","Mara nyingi","Sijui"]},
+digestion:{texte:"Mmeng'enyo wako ukoje?",options:["Kawaida","Kuvimba","Polepole","Kichefuchefu","Kuhara","Kufunga choo","Sijui"]},
+fatigue_repas:{texte:"Unajihisi uchovu baada ya milo?",options:["Hapana","Wakati mwingine","Mara nyingi","Sijui"]},
+lourdeur:{texte:"Una hisia ya uzito, kuvimba au mwili 'mzito'?",options:["Hapana","Wakati mwingine","Mara nyingi","Sijui"]},
+douleur:{texte:"Una maumivu sasa hivi?",options:["Hapana","Kidogo","Wastani","Mengi","Sijui"]},
+type_douleur:{texte:"Kama ndiyo, ni zaidi:",options:["Yaliyotawanyika","Yasiyobadilika","Yanayohama","Kuchuchumaa","Shinikizo","Sijui"]},
+vertiges:{texte:"Una kizunguzungu, ganzi au kuchuchumaa?",options:["Hapana","Wakati mwingine","Mara nyingi","Sijui"]},
+dos:{texte:"Una maumivu ya mgongo?",options:["Hapana","Wakati mwingine","Mara nyingi","Sijui"]},
+urines_frequence:{texte:"Unakojoa mara nyingi, hasa usiku?",options:["Hapana","Wakati mwingine","Mara nyingi","Sijui"]},
+urines_aspect:{texte:"Mkojo wako kawaida ukoje?",options:["Kawaida","Mweusi","Mweupe sana","Sijui"]},
+selles:{texte:"Kinyesi chako kawaida kikoje?",options:["Kawaida","Laini","Liquid","Kigumu","Sijui"]},
+langue_couleur:{texte:"Umeona rangi ya ulimi wako?",options:["Pink hafifu","Hafifu","Nyekundu","Nyeusi","Sijui"]},
+langue_enduit:{texte:"Una tabaka kwenye ulimi?",options:["Nyembamba na wazi","Nene na nyeupe","Nene na njano","Kidogo au hakuna","Sijui"]},
+gout:{texte:"Una ladha maalum mdomoni?",options:["Hakuna","Chungu","Chachu","Tamu","Chumvi","Sijui"]},
+pouls:{texte:"Unaelezaje mapigo yako, ikiwa unajua kuyapima?",options:["Ya kawaida","Ya haraka","Ya polepole","Hafifu","Nguvu","Yasiyolingana","Sijui"]}
+}
+};
+
+/* ========== ÉTAT GLOBAL ========== */
 let position = null;
-let currentLang = "fr";
-let evenementInstallation = null;
-let clavier = null;
-let champActif = null;
+let currentLang = 'fr';
 
-const LIEN_PAIEMENT_LYA =
-  "https://buy.stripe.com/TON_LIEN_STRIPE";
+/* ========== TRADUCTION UI ========== */
+function t(key){ return I18N[currentLang]?.[key] || I18N.fr[key] || key; }
 
-/* ---------------------------------------------------------
-   THÈME
-   --------------------------------------------------------- */
+function applyLanguage(lang){
+  currentLang = lang;
+  const dir = (lang === 'ar') ? 'rtl' : 'ltr';
+  document.documentElement.lang = lang;
+  document.documentElement.dir = dir;
 
-function initTheme() {
-  const themeEnregistre = localStorage.getItem("lya-theme");
-  const themeSysteme = window.matchMedia(
-    "(prefers-color-scheme: dark)"
-  ).matches;
-
-  if (themeEnregistre === "dark" || (!themeEnregistre && themeSysteme)) {
-    document.documentElement.setAttribute("data-theme", "dark");
-    $("themeToggle").textContent = "☀️";
-  } else {
-    document.documentElement.setAttribute("data-theme", "light");
-    $("themeToggle").textContent = "🌙";
-  }
-}
-
-function toggleTheme() {
-  const html = document.documentElement;
-  const themeActuel = html.getAttribute("data-theme");
-  const nouveauTheme = themeActuel === "dark" ? "light" : "dark";
-
-  html.setAttribute("data-theme", nouveauTheme);
-  localStorage.setItem("lya-theme", nouveauTheme);
-
-  $("themeToggle").textContent =
-    nouveauTheme === "dark" ? "☀️" : "🌙";
-}
-
-/* ---------------------------------------------------------
-   NAVIGATION
-   --------------------------------------------------------- */
-
-function activerOnglet(nomOnglet) {
-  document.querySelectorAll(".panel").forEach((panneau) => {
-    panneau.classList.toggle("active", panneau.id === nomOnglet);
+  // Traduire tous les éléments data-i18n
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const key = el.dataset.i18n;
+    if(I18N[lang] && I18N[lang][key] !== undefined){
+      el.textContent = I18N[lang][key];
+    }
   });
-
-  document.querySelectorAll(".tab").forEach((onglet) => {
-    const actif = onglet.dataset.tab === nomOnglet;
-
-    onglet.setAttribute(
-      "aria-selected",
-      actif ? "true" : "false"
-    );
-  });
-}
-
-/* ---------------------------------------------------------
-   TRADUCTION
-   --------------------------------------------------------- */
-
-function appliquerLangue(langue) {
-  currentLang = langue;
-
-  document.documentElement.lang = langue;
-  document.documentElement.dir =
-    langue === "ar" ? "rtl" : "ltr";
-
-  document.querySelectorAll("[data-i18n]").forEach((element) => {
-    const cle = element.dataset.i18n;
-    const traduction = I18N[langue]?.[cle];
-
-    if (traduction !== undefined) {
-      element.textContent = traduction;
+  // Placeholders
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>{
+    const key = el.dataset.i18nPlaceholder;
+    if(I18N[lang] && I18N[lang][key] !== undefined){
+      el.placeholder = I18N[lang][key];
     }
   });
 
-  document.querySelectorAll("[data-i18n-placeholder]").forEach((element) => {
-    const cle = element.dataset.i18nPlaceholder;
-    const traduction = I18N[langue]?.[cle];
+  // Les langues patient/médecin restent indépendantes de la langue de l’interface.
+  $('language').value = lang;
 
-    if (traduction !== undefined) {
-      element.placeholder = traduction;
-    }
-  });
-
-  [
-    "phraseLanguePatient",
-    "phraseLangueMedecin",
-    "patientLanguage",
-    "doctorLanguage"
-  ].forEach((id) => {
-    const select = $(id);
-
-    if (select) {
-      select.value = langue;
-    }
-  });
-
-  $("language").value = langue;
-
+  // Reconstruire les questions MTC dans la langue
   afficherQuestionsMtc();
 
-  if ($("triageResultat")?.innerHTML.trim()) {
-    afficherTriage();
-  }
-
-  if ($("phraseResultat")?.innerHTML.trim()) {
-    creerPhrase();
-  }
-
-  if ($("mtcResultat")?.innerHTML.trim()) {
-    afficherResultatMtc();
-  }
+  // Traduire les options des selects qui ont data-i18n déjà fait
+  // Mettre à jour les résultats déjà affichés si nécessaire
+  const triageRes = $('triageResultat');
+  if(triageRes && triageRes.innerHTML.trim()) afficherTriage();
+  const phraseRes = $('phraseResultat');
+  if(phraseRes && phraseRes.innerHTML.trim()) creerPhrase();
+  const mtcRes = $('mtcResultat');
+  if(mtcRes && mtcRes.innerHTML.trim()) afficherResultatMtc();
 
   afficherNumeros();
-  afficherUrgencesPays();
-  initialiserClavier(langue);
 }
 
-/* ---------------------------------------------------------
-   ASSISTANT
-   --------------------------------------------------------- */
-
-function ajouterMessage(texte, auteur) {
-  const bulle = document.createElement("div");
-
-  bulle.className = "bubble " + auteur;
-  bulle.textContent = texte;
-
-  $("chatlog").appendChild(bulle);
-  $("chatlog").scrollTop = $("chatlog").scrollHeight;
+/* ========== THEME ========== */
+function toggleTheme(){
+  const html = document.documentElement;
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  localStorage.setItem('lya-theme', isDark ? 'light' : 'dark');
+  $('themeToggle').textContent = isDark ? '🌙' : '☀️';
+}
+function initTheme(){
+  const saved = localStorage.getItem('lya-theme');
+  if(saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)){
+    document.documentElement.setAttribute('data-theme','dark');
+    $('themeToggle').textContent = '☀️';
+  }
 }
 
-function envoyerMessage() {
-  const texte = $("message").value.trim();
+/* ========== NUMÉROS D'URGENCE ========== */
+const NUMEROS = {
+FR:{urgence:"15 ou 112",pompiers:"18",police:"17"},
+SN:{urgence:"1515",pompiers:"18"},
+MA:{urgence:"14 ou 112",pompiers:"15",police:"19"},
+ML:{urgence:"15 ou 112",pompiers:"18"},
+CI:{urgence:"14 ou 112",pompiers:"18",police:"17"},
+CM:{urgence:"112",pompiers:"17",police:"17"},
+TR:{urgence:"112"},
+KE:{urgence:"999"},
+TZ:{urgence:"112"},
+international:{urgence:"112"}
+};
 
-  if (!texte) {
-    return;
-  }
-
-  $("message").value = "";
-  ajouterMessage(texte, "user");
-
-  const texteMinuscule = texte.toLowerCase();
-  let reponse = t("chatDefaultReply");
-
-  const motsUrgence =
-    /(poitrine|respir|touff|perte de connaissance|convulsion|saigne|suicide|chest|breath|choke|bleed|suicid|göğüs|nefes|kanam|intihar|kifua|kupumua|damu|kujiua)/i;
-
-  const motsDouleur =
-    /(douleur|mal au ventre|j’ai mal|jai mal|pain|hurt|ağrı|maumivu)/i;
-
-  const motsFievre =
-    /(fièvre|fievre|température|fever|ateş|homa)/i;
-
-  if (motsUrgence.test(texteMinuscule)) {
-    reponse = t("chatUrgentReply");
-  } else if (motsDouleur.test(texteMinuscule)) {
-    reponse = t("chatPainReply");
-  } else if (motsFievre.test(texteMinuscule)) {
-    reponse = t("chatFeverReply");
-  }
-
-  ajouterMessage(reponse, "bot");
+function afficherNumeros(){
+  const pays = $("country").value;
+  const n = NUMEROS[pays] || NUMEROS.international;
+  let texte = t('helpEmergencyTitle') ? "Urgences : " + n.urgence : "Urgences : " + n.urgence;
+  if(n.pompiers) texte += " · Pompiers : " + n.pompiers;
+  if(n.police) texte += " · Police : " + n.police;
+  $("emergencyNumbers").textContent = texte;
 }
 
-/* ---------------------------------------------------------
-   TRIAGE
-   --------------------------------------------------------- */
-
-function analyserTriage() {
-  const alertes = [];
-
-  const signes = [
-    ["t_chest", "triageChest"],
-    ["t_breath", "triageBreath"],
-    ["t_conscious", "triageConscious"],
-    ["t_seizure", "triageSeizure"],
-    ["t_bleeding", "triageBleeding"],
-    ["t_suicide", "triageSuicide"]
-  ];
-
-  signes.forEach(([nom, cle]) => {
-    const caseCochee = document.querySelector(
-      'input[name="' + nom + '"]:checked'
-    );
-
-    if (caseCochee) {
-      alertes.push(t(cle));
-    }
-  });
-
-  if (alertes.length > 0) {
-    return {
-      niveau: "rouge",
-      message:
-        t("triageAlertPrefix") +
-        " " +
-        alertes.join(", ") +
-        "."
-    };
-  }
-
-  const texte = $("triageTexte").value.toLowerCase();
-  const zone = $("triageZone").value;
-  const intensite = parseInt(
-    $("triageIntensite").value || "0",
-    10
-  );
-
-  const motsUrgence =
-    /(poitrine|respir|touff|saigne|suicide|chest|breath|choke|bleed|suicid)/i;
-
-  if (motsUrgence.test(texte)) {
-    return {
-      niveau: "rouge",
-      message: t("triageRedText")
-    };
-  }
-
-  const douleurPoitrine =
-    zone === "chest" || texte.includes("poitrine");
-
-  if (douleurPoitrine && intensite >= 8) {
-    return {
-      niveau: "orange",
-      message: t("triageOrangeText")
-    };
-  }
-
-  const motsSurveillance =
-    /(fièvre|fievre|ventre|toux|fever|belly|cough)/i;
-
-  if (motsSurveillance.test(texte)) {
-    return {
-      niveau: "orange",
-      message: t("triageOrangeText2")
-    };
-  }
-
-  return {
-    niveau: "vert",
-    message: t("triageGreenText")
-  };
+function afficherNumerosTexte(){
+  const n = NUMEROS[$("country").value] || NUMEROS.international;
+  let texte = "Urgences : " + n.urgence;
+  if(n.pompiers) texte += " · Pompiers : " + n.pompiers;
+  if(n.police) texte += " · Police : " + n.police;
+  return texte;
 }
 
-function afficherTriage() {
-  const resultat = analyserTriage();
+/* ========== QUESTIONS MTC ========== */
+function afficherQuestionsMtc(){
+  const lang = currentLang;
+  const trad = MTC_TRAD[lang] || MTC_TRAD.fr;
 
-  let classe = "result-vert";
-  let titre = t("triageGreenTitle");
-  let action = t("triageGreenAction");
-
-  if (resultat.niveau === "rouge") {
-    classe = "result-rouge";
-    titre = t("triageRedTitle");
-    action = t("triageRedAction");
-  }
-
-  if (resultat.niveau === "orange") {
-    classe = "result-orange";
-    titre = t("triageOrangeTitle");
-    action = t("triageOrangeAction");
-  }
-
-  $("triageResultat").innerHTML = `
-    <div class="result-box ${classe}">
-      <div class="mtc-title">${titre}</div>
-      <p class="notice">${resultat.message}</p>
-
-      <div class="result-box">
-        ${action}
-      </div>
-
-      <div class="notice">
-        <strong>${afficherNumerosTexte()}</strong>
-      </div>
-    </div>
-  `;
+  $("questionsMtc").innerHTML = QUESTIONS_MTC_BASE.map((q,i)=>{
+    const tr = trad[q.id];
+    const texte = tr ? tr.texte : q.texteFr;
+    const options = tr ? tr.options : q.optionsFr;
+    return `
+    <div class="mtc-question">
+    <label>${i+1}. ${texte}</label>
+    <select id="mtc-${q.id}">
+    <option value="">— ${t('triageChoose').replace(/—/g,'').trim() || 'Je ne sais pas'} —</option>
+    ${options.map((o,index)=>`<option value="${(q.optionsFr[index] || "").replace(/"/g,"&quot;")}">${o}</option>`).join("")}
+    </select>
+    </div>`;
+  }).join("");
 }
 
-/* ---------------------------------------------------------
-   PHRASE MÉDECIN
-   --------------------------------------------------------- */
-
-function creerPhrase() {
-  const langue = $("phraseLangueMedecin").value;
-  const situation = $("phraseSituation").value;
-  const zone = $("phraseZone").value;
-  const duree = $("phraseDuree").value;
-  const intensite = $("phraseIntensite").value;
-
-  const phrases = PHRASESLANG[langue] || PHRASESLANG.fr;
-  const zones = ZONESLANG[langue] || ZONESLANG.fr;
-  const durees = DUREESLANG[langue] || DUREESLANG.fr;
-
-  let phrase = "";
-
-  if (
-    situation === "urgence" ||
-    situation === "respiration"
-  ) {
-    phrase = phrases.urgence;
-  } else {
-    phrase = phrases.douleur
-      .replace("ZONE", zones[zone] || zones.none)
-      .replace("DUREE", durees[duree] || durees.unknown)
-      .replace("INTENSITE", intensite || "—");
-  }
-
-  const direction = langue === "ar" ? "rtl" : "ltr";
-
-  $("phraseResultat").innerHTML = `
-    <div class="result-box result-vert" dir="${direction}">
-      <div class="mtc-title">${t("phraseResultTitle")}</div>
-
-      <div class="phrase-texte">${escapeHTML(phrase)}</div>
-
-      <button
-        class="secondary full"
-        onclick="copierPhrase()"
-      >
-        ${t("phraseCopy")}
-      </button>
-
-      <button
-        class="secondary full"
-        onclick="activerOnglet('sante')"
-      >
-        ${t("phraseToPdf")}
-      </button>
-    </div>
-  `;
-}
-
-function copierPhrase() {
-  const phrase = document.querySelector(
-    "#phraseResultat .phrase-texte"
-  );
-
-  if (!phrase) {
-    return;
-  }
-
-  navigator.clipboard.writeText(
-    phrase.textContent.trim()
-  );
-}
-
-/* ---------------------------------------------------------
-   MTC
-   --------------------------------------------------------- */
-
-function afficherQuestionsMtc() {
-  const conteneur = $("questionsMtc");
-
-  if (!conteneur) {
-    return;
-  }
-
-  conteneur.innerHTML = QUESTIONSMTCBASE
-    .map((question, index) => {
-      const traduction =
-        MTCTRAD[currentLang]?.[question.id] ||
-        MTCTRAD.fr?.[question.id];
-
-      const texte =
-        traduction?.texte || question.texteFr;
-
-      const options =
-        traduction?.options || question.optionsFr;
-
-      const listeOptions = options
-        .map((option) => {
-          return `
-            <option value="${escapeHTML(option)}">
-              ${escapeHTML(option)}
-            </option>
-          `;
-        })
-        .join("");
-
-      return `
-        <div class="mtc-question">
-          <label>
-            ${index + 1}. ${escapeHTML(texte)}
-          </label>
-
-          <select id="mtc-${question.id}">
-            <option value="">
-              ${t("triageChoose")}
-            </option>
-
-            ${listeOptions}
-          </select>
-        </div>
-      `;
-    })
-    .join("");
-}
-
-function analyserMtc() {
+/* ========== ANALYSE MTC ========== */
+function analyserMtc(){
   const tendances = {};
-
-  QUESTIONSMTCBASE.forEach((question) => {
-    const reponse = $("mtc-" + question.id)?.value;
-
-    if (!reponse) {
-      return;
-    }
-
-    if (
-      !question.tendances ||
-      !question.tendances[reponse]
-    ) {
-      return;
-    }
-
-    question.tendances[reponse].forEach((tendance) => {
-      tendances[tendance] =
-        (tendances[tendance] || 0) + 1;
-    });
+  QUESTIONS_MTC_BASE.forEach(q=>{
+    const valeur = $("mtc-"+q.id)?.value || "";
+    if(!q.tendances || !q.tendances[valeur]) return;
+    q.tendances[valeur].forEach(t=>tendances[t]=(tendances[t]||0)+1);
   });
-
   return Object.entries(tendances)
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, 3)
-    .map(([cle]) => cle);
+  .sort((a,b)=>b[1]-a[1])
+  .slice(0,3)
+  .map(([cle])=>cle);
 }
 
-function afficherResultatMtc() {
+function afficherResultatMtc(){
   const cles = analyserMtc();
-  const libelles = LIBELLES[currentLang] || LIBELLES.fr;
+  const langue = currentLang;
+  const lib = LIBELLES[langue] || LIBELLES.fr;
 
-  if (cles.length === 0) {
+  if(!cles.length){
     $("mtcResultat").innerHTML = `
-      <div class="mtc-result">
-        <div class="mtc-title">
-          ${t("mtcNoResult")}
-        </div>
-
-        <p class="notice">
-          ${t("mtcNoResultDesc")}
-        </p>
-      </div>
-    `;
-
+    <div class="mtc-result">
+    <div class="mtc-title">🌿 ${t('mtcNoResult') || 'Aucun repère dominant clairement identifié'}</div>
+    <p class="notice">${t('mtcNoResultDesc') || 'Vos réponses ne permettent pas d’identifier une tendance claire. Cela ne constitue pas un diagnostic.'}</p>
+    </div>`;
     return;
   }
 
   const principal = PROFILS[cles[0]];
-
-  const autres = cles
-    .slice(1)
-    .map((cle) => {
-      return (
-        libelles[cle] ||
-        PROFILS[cle]?.nom ||
-        cle
-      );
-    })
-    .join(", ");
+  const autres = cles.slice(1).map(c=>lib[c]||PROFILS[c].nom);
 
   $("mtcResultat").innerHTML = `
-    <div class="mtc-result">
-      <div class="mtc-title">
-        ${libelles[cles[0]] || principal.nom}
-      </div>
+  <div class="mtc-result">
+  <div class="mtc-title">🌿 ${lib[cles[0]] || principal.nom}</div>
+  <p class="notice">${principal.description}</p>
 
-      <p class="notice">
-        ${principal.description}
-      </p>
+  <div class="mtc-section">
+  <div class="mtc-title">${t('mtcWellnessHint') || 'Piste de bien-être'}</div>
+  <p class="notice">${principal.piste}</p>
+  </div>
 
-      <div class="mtc-section">
-        <div class="mtc-title">
-          ${t("mtcWellnessHint")}
-        </div>
+  ${autres.length ? `<div class="mtc-section"><div class="mtc-title">${t('mtcOtherHints') || 'Autres repères possibles'}</div><p class="notice">${autres.join(", ")}</p></div>` : ""}
 
-        <p class="notice">
-          ${principal.piste}
-        </p>
-      </div>
+  <div class="carnet">
+  <strong>📖 ${t('mtcNotebook') || 'Carnet de Lya'}</strong>
+  <div class="carnet-extrait">${principal.carnet}</div>
+  </div>
 
-      ${
-        autres
-          ? `
-            <div class="mtc-section">
-              <div class="mtc-title">
-                ${t("mtcOtherHints")}
-              </div>
-
-              <p class="notice">
-                ${autres}
-              </p>
-            </div>
-          `
-          : ""
-      }
-
-      <div class="carnet">
-        <strong>
-          ${t("mtcNotebook")}
-        </strong>
-
-        <div class="carnet-extrait">
-          ${principal.carnet}
-        </div>
-      </div>
-
-      <p
-        class="notice"
-        style="color:var(--red)"
-      >
-        ${t("mtcDisclaimer")}
-      </p>
-    </div>
-  `;
+  <p class="notice" style="color:var(--red)">
+  ${t('mtcDisclaimer') || 'Ceci est une exploration culturelle et descriptive, pas un diagnostic médical. Si un symptôme persiste, s’aggrave ou vous inquiète, consultez un professionnel de santé.'}
+  </p>
+  </div>`;
 }
 
-/* ---------------------------------------------------------
-   DOSSIER PDF
-   --------------------------------------------------------- */
+/* ========== TRIAGE ========== */
+function analyserTriage(){
+  const alertes = [];
+  if(document.querySelector("input[name=t_chest]:checked")) alertes.push(t('triageChest'));
+  if(document.querySelector("input[name=t_breath]:checked")) alertes.push(t('triageBreath'));
+  if(document.querySelector("input[name=t_conscious]:checked")) alertes.push(t('triageConscious'));
+  if(document.querySelector("input[name=t_seizure]:checked")) alertes.push(t('triageSeizure'));
+  if(document.querySelector("input[name=t_bleeding]:checked")) alertes.push(t('triageBleeding'));
+  if(document.querySelector("input[name=t_suicide]:checked")) alertes.push(t('triageSuicide'));
 
-function recupererZones(langue) {
-  const zones = [];
+  const texte = $("triageTexte").value.toLowerCase();
+  const zone = $("triageZone").value;
+  const intensite = parseInt($("triageIntensite").value || 0);
 
-  document
-    .querySelectorAll("#painRegions input:checked")
-    .forEach((caseACocher) => {
-      const traduction =
-        ZONESLANG[langue]?.[caseACocher.value];
+  if(alertes.length){
+    return {niveau:"rouge",message: t('triageAlertPrefix') || "Signes nécessitant une orientation médicale : " + alertes.join(", ") + "."};
+  }
 
-      zones.push(
-        traduction || caseACocher.value
-      );
-    });
+  if(/poitrine|respir|étouff|saigne|suicide|chest|breath|choke|bleed/i.test(texte)){
+    return {niveau:"rouge",message: t('triageRedText') || "Votre description évoque un signe nécessitant une orientation médicale rapide."};
+  }
 
-  return zones;
+  if(zone === "chest" || intensite >= 8){
+    return {niveau:"orange",message: t('triageOrangeText') || "Douleur importante ou localisée à la poitrine. Consultez rapidement, surtout si cela est nouveau ou s’aggrave."};
+  }
+
+  if(/fièvre|fievre|ventre|toux|fever|belly|cough/i.test(texte)){
+    return {niveau:"orange",message: t('triageOrangeText2') || "Symptômes à surveiller. Consultez si cela persiste, s’aggrave ou vous inquiète."};
+  }
+
+  return {niveau:"vert",message: t('triageGreenText') || "Aucun signe d’alerte évident n’a été détecté. Cela ne permet pas d’exclure un problème de santé."};
 }
 
-function recupererSymptomes() {
-  const symptomes = [];
+function afficherTriage(){
+  const resultat = analyserTriage();
+  const classe = resultat.niveau==="rouge"?"result-rouge":resultat.niveau==="orange"?"result-orange":"result-vert";
+  const titre = resultat.niveau==="rouge"?"🔴 "+(t('triageRedTitle')||"Consultation urgente conseillée")
+    :resultat.niveau==="orange"?"🟠 "+(t('triageOrangeTitle')||"À surveiller")
+    :"🟢 "+(t('triageGreenTitle')||"Aucun signe d’alerte évident");
+  const action = resultat.niveau==="rouge"
+    ?(t('triageRedAction')||"Appelez les urgences ou consultez sans attendre. Ne conduisez pas vous-même si vous êtes malade.")
+    :resultat.niveau==="orange"
+    ?(t('triageOrangeAction')||"Surveillez l’évolution. Consultez si cela persiste, s’aggrave ou vous inquiète.")
+    :(t('triageGreenAction')||"Si les symptômes persistent, s’aggravent ou vous inquiètent, consultez un professionnel de santé.");
 
-  if ($("symFever").checked) {
-    symptomes.push(t("pdfFever"));
-  }
-
-  if ($("symBreath").checked) {
-    symptomes.push(t("triageBreath"));
-  }
-
-  if ($("symVomit").checked) {
-    symptomes.push(t("pdfVomit"));
-  }
-
-  if ($("symDiarrhea").checked) {
-    symptomes.push(t("pdfDiarrhea"));
-  }
-
-  if ($("symBleeding").checked) {
-    symptomes.push(t("pdfBleeding"));
-  }
-
-  if ($("symPregnant").checked) {
-    symptomes.push(t("pdfPregnant"));
-  }
-
-  return symptomes;
+  $("triageResultat").innerHTML = `
+  <div class="result-box ${classe}">
+  <div class="mtc-title">${titre}</div>
+  <p class="notice">${resultat.message}</p>
+  <div class="result-box">${action}</div>
+  <div class="notice"><strong>${afficherNumerosTexte()}</strong></div>
+  </div>`;
 }
 
-function creerDossier() {
-  const languePatient = $("patientLanguage").value;
-  const langueMedecin = $("doctorLanguage").value;
+/* ========== PHRASE MÉDECIN ========== */
+function creerPhrase(){
+  const langue = $("phraseLangueMedecin").value;
+  const situation = $("phraseSituation").value;
+  const zone = $("phraseZone").value;
+  const duree = $("phraseDuree").value;
+  const intensite = $("phraseIntensite").value || "—";
 
-  const zones = recupererZones(langueMedecin);
-  const symptomes = recupererSymptomes();
-  const mots = $("painWords").value.trim();
+  const p = PHRASES_LANG[langue] || PHRASES_LANG.fr;
+  const z = ZONES_LANG[langue] || ZONES_LANG.fr;
+  const d = DUREES_LANG[langue] || DUREES_LANG.fr;
 
-  const phraseBase =
-    PHRASESLANG[langueMedecin]?.douleur ||
-    PHRASESLANG.fr.douleur;
+  let phrase = p.douleur
+  .replace("[ZONE]", z[zone] || z.none)
+  .replace("[DUREE]", d[duree] || d.unknown)
+  .replace("[INTENSITE]", intensite);
 
-  const phrase = phraseBase
-    .replace(
-      "ZONE",
-      zones.join(", ") || "—"
-    )
-    .replace(
-      "DUREE",
-      $("painDuration").value || "—"
-    )
-    .replace(
-      "INTENSITE",
-      $("painIntensity").value || "—"
-    );
+  if(situation === "urgence") phrase = p.urgence;
+  if(situation === "fievre") phrase = p.douleur.replace("[ZONE]",z.none).replace("[DUREE]",d.unknown).replace("[INTENSITE]",intensite);
+  if(situation === "respiration") phrase = p.urgence;
 
-  const html = `
-    <!doctype html>
-    <html
-      lang="${langueMedecin}"
-      dir="${langueMedecin === "ar" ? "rtl" : "ltr"}"
-    >
-      <head>
-        <meta charset="utf-8">
-
-        <title>
-          ${t("pdfDossierTitle")} — Lya
-        </title>
-
-        <style>
-          body {
-            font: 15px/1.5 Arial, sans-serif;
-            max-width: 850px;
-            margin: 35px auto;
-            padding: 0 22px;
-            color: #17251e;
-          }
-
-          h1 {
-            color: #246b49;
-          }
-
-          table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 18px 0;
-          }
-
-          td,
-          th {
-            border: 1px solid #ccd8cf;
-            padding: 10px;
-            text-align: start;
-          }
-
-          th {
-            background: #edf4ef;
-          }
-
-          .box {
-            border: 1px solid #ccd8cf;
-            border-radius: 10px;
-            padding: 14px;
-            margin: 14px 0;
-          }
-        </style>
-      </head>
-
-      <body>
-        <h1>
-          ${t("pdfTitle")}
-        </h1>
-
-        <p>
-          <strong>${t("pdfDate")} :</strong>
-          ${new Date().toLocaleDateString()}
-        </p>
-
-        <p>
-          <strong>
-            ${t("pdfPatientLang")} :
-          </strong>
-          ${languePatient}
-          <br>
-
-          <strong>
-            ${t("pdfDoctorLang")} :
-          </strong>
-          ${langueMedecin}
-        </p>
-
-        <table>
-          <tr>
-            <th>
-              ${t("pdfMainPhrase")}
-            </th>
-
-            <td>
-              ${escapeHTML(phrase)}
-            </td>
-          </tr>
-
-          <tr>
-            <th>
-              ${t("pdfPainZones")}
-            </th>
-
-            <td>
-              ${escapeHTML(
-                zones.join(", ") ||
-                t("pdfNotFilled")
-              )}
-            </td>
-          </tr>
-
-          <tr>
-            <th>
-              ${t("pdfIntensity")}
-            </th>
-
-            <td>
-              ${escapeHTML(
-                $("painIntensity").value ||
-                t("pdfNotFilled")
-              )}
-            </td>
-          </tr>
-
-          <tr>
-            <th>
-              ${t("pdfSinceWhen")}
-            </th>
-
-            <td>
-              ${escapeHTML(
-                $("painDuration").value ||
-                t("pdfNotFilled")
-              )}
-            </td>
-          </tr>
-
-          <tr>
-            <th>
-              ${t("pdfPainType")}
-            </th>
-
-            <td>
-              ${escapeHTML(
-                $("painType").value ||
-                t("pdfNotFilled")
-              )}
-            </td>
-          </tr>
-
-          <tr>
-            <th>
-              ${t("pdfCourse")}
-            </th>
-
-            <td>
-              ${escapeHTML(
-                $("painCourse").value ||
-                t("pdfNotFilled")
-              )}
-            </td>
-          </tr>
-
-          <tr>
-            <th>
-              ${t("pdfSymptomsTitle")}
-            </th>
-
-            <td>
-              ${escapeHTML(
-                symptomes.join(", ") ||
-                t("pdfNoneReported")
-              )}
-            </td>
-          </tr>
-        </table>
-
-        <div class="box">
-          <strong>
-            ${t("pdfWords")}
-          </strong>
-
-          <p>
-            ${escapeHTML(
-              mots || t("pdfNotFilled")
-            )}
-          </p>
-        </div>
-
-        <p>
-          <em>
-            ${t("pdfFooterNote")}
-          </em>
-        </p>
-      </body>
-    </html>
-  `;
-
-  ouvrirPdf(html);
+  $("phraseResultat").innerHTML = `
+  <div class="result-box result-vert">
+  <div class="mtc-title">${t('phraseResultTitle') || '💬 Phrase à montrer'}</div>
+  <div class="result-box" dir="${langue==="ar"?"rtl":"ltr"}">${phrase}</div>
+  <button class="secondary full" onclick="copierPhrase()">${t('phraseCopy') || '📋 Copier la phrase'}</button>
+  <button class="secondary full" onclick="document.querySelector('[data-tab=sante]').click()">${t('phraseToPdf') || '📄 Créer un dossier PDF'}</button>
+  </div>`;
 }
 
-function ouvrirPdf(html) {
-  const fenetre = window.open("", "_blank");
+function copierPhrase(){
+  const texte = document.querySelector("#phraseResultat .result-box")?.textContent || "";
+  if(navigator.clipboard?.writeText){
+    navigator.clipboard.writeText(texte).catch(()=>alert(t('copyFailed') || "Copie impossible. Sélectionnez le texte manuellement."));
+  }else{
+    alert(t('copyFailed') || "La copie automatique n’est pas disponible dans ce navigateur.");
+  }
+}
 
-  if (!fenetre) {
-    $("painPdfStatus").textContent =
-      t("pdfPopupBlocked");
+/* ========== GÉOLOCALISATION ========== */
+function localiser(){
+  $("geoError").textContent = "";
+  $("geoStatus").textContent = t('helpLocating') || "Recherche de votre position…";
 
+  if(!navigator.geolocation){
+    $("geoStatus").textContent = "";
+    $("geoError").textContent = t('helpGeoUnavailable') || "La géolocalisation n’est pas disponible.";
     return;
   }
 
+  navigator.geolocation.getCurrentPosition(
+    pos=>{
+      position = {lat:pos.coords.latitude,lon:pos.coords.longitude};
+      $("geoStatus").textContent = (t('helpPositionFound') || "Position approximative") + ` : ${position.lat.toFixed(4)}, ${position.lon.toFixed(4)}`;
+    },
+    erreur=>{
+      $("geoStatus").textContent = "";
+      $("geoError").textContent = erreur.code === 1
+        ? (t('helpGeoDenied') || "Autorisation refusée.")
+        : (t('helpGeoError') || "Impossible d’obtenir votre position.");
+    },
+    {enableHighAccuracy:true,timeout:15000,maximumAge:0}
+  );
+}
+
+async function chercherLieux(type){
+  if(!position){
+    $("geoError").textContent = t('helpGeoFirst') || "Activez d’abord la géolocalisation.";
+    return;
+  }
+
+  $("geoResults").innerHTML = "<p class='notice'>" + (t('helpSearching') || "Recherche…") + "</p>";
+
+  const rayon = 5000;
+  const lat = position.lat;
+  const lon = position.lon;
+
+  const filtres = {
+    pharmacy:`node["amenity"="pharmacy"](around:${rayon},${lat},${lon});way["amenity"="pharmacy"](around:${rayon},${lat},${lon});`,
+    doctor:`node["amenity"="doctors"](around:${rayon},${lat},${lon});way["amenity"="doctors"](around:${rayon},${lat},${lon});node["amenity"="clinic"](around:${rayon},${lat},${lon});way["amenity"="clinic"](around:${rayon},${lat},${lon});`,
+    hospital:`node["amenity"="hospital"](around:${rayon},${lat},${lon});way["amenity"="hospital"](around:${rayon},${lat},${lon});`
+  };
+
+  const requete = `[out:json][25];(${filtres[type]});out center 15;`;
+
+  try{
+    const reponse = await fetch("https://overpass-api.de/api/interpreter",{
+      method:"POST",
+      headers:{"Content-Type":"application/x-www-form-urlencoded"},
+      body:"data="+encodeURIComponent(requete)
+    });
+    const donnees = await reponse.json();
+
+    const lieux = donnees.elements
+    .map(e=>{
+      const eLat = e.lat ?? e.center?.lat;
+      const eLon = e.lon ?? e.center?.lon;
+      return{
+        nom:e.tags?.name || (t('helpUnnamed') || "Établissement non nommé"),
+        adresse:[e.tags?.["addr:housenumber"],e.tags?.["addr:street"],e.tags?.["addr:city"]].filter(Boolean).join(", "),
+        lat:eLat, lon:eLon,
+        distance:distanceKm(lat,lon,eLat,eLon)
+      };
+    })
+    .filter(l=>l.lat && l.lon)
+    .sort((a,b)=>a.distance-b.distance)
+    .slice(0,5);
+
+    $("geoResults").innerHTML = lieux.length
+      ? lieux.map(l=>`
+      <div class="place">
+      <strong>${l.nom}</strong><br>
+      <span class="notice">${l.adresse || (t('helpNoAddress') || "Adresse non renseignée")}</span><br>
+      <span class="notice">${t('helpDistance') || "À environ"} ${l.distance.toFixed(1)} km</span><br>
+      <button class="secondary" onclick="itineraire(${l.lat},${l.lon})">${t('helpRoute') || "Itinéraire"}</button>
+      </div>`).join("")
+      : "<p class='notice'>" + (t('helpNoResult') || "Aucun établissement trouvé dans un rayon de 5 km.") + "</p>";
+  }catch{
+    $("geoResults").innerHTML = "<p class='notice' style='color:var(--red)'>" + (t('helpSearchFail') || "La recherche a échoué. Vérifiez votre connexion.") + "</p>";
+  }
+}
+
+function distanceKm(lat1,lon1,lat2,lon2){
+  const R=6371;
+  const dLat=(lat2-lat1)*Math.PI/180;
+  const dLon=(lon2-lon1)*Math.PI/180;
+  const a=Math.sin(dLat/2)**2+Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLon/2)**2;
+  return 2*R*Math.asin(Math.sqrt(a));
+}
+
+function itineraire(lat,lon){
+  if(!position) return;
+  window.open(`https://www.openstreetmap.org/directions?from=${position.lat},${position.lon}&to=${lat},${lon}`,"_blank","noopener");
+}
+
+/* ========== DOSSIER PDF ========== */
+function creerDossier(){
+  const patient = $("patientLanguage").value;
+  const medecin = $("doctorLanguage").value;
+  const zones = [...document.querySelectorAll("#painRegions input:checked")].map(x=>ZONES_LANG[medecin]?.[x.value]||x.value);
+  const mots = $("painWords").value.trim();
+
+  const symptomes = [];
+  if($("symFever").checked) symptomes.push(t('pdfFever'));
+  if($("symBreath").checked) symptomes.push(t('triageBreath'));
+  if($("symVomit").checked) symptomes.push(t('pdfVomit'));
+  if($("symDiarrhea").checked) symptomes.push(t('pdfDiarrhea'));
+  if($("symBleeding").checked) symptomes.push(t('pdfBleeding'));
+  if($("symPregnant").checked) symptomes.push(t('pdfPregnant'));
+
+  const phrase = (PHRASES_LANG[medecin]||PHRASES_LANG.fr).douleur
+    .replace("[ZONE]",zones.join(", ")||"—")
+    .replace("[DUREE]",$("painDuration").value||"—")
+    .replace("[INTENSITE]",$("painIntensity").value||"—");
+
+  const html = `
+  <!doctype html>
+  <html lang="${medecin}" dir="${medecin==="ar"?"rtl":"ltr"}">
+  <head><meta charset="utf-8"><title>${t('pdfDossierTitle')||'Dossier Lya'}</title>
+  <style>body{font:15px/1.5 Arial;max-width:850px;margin:35px auto;padding:0 22px;color:#17251e}h1{color:#246b49}table{width:100%;border-collapse:collapse;margin:18px 0}td,th{border:1px solid #ccd8cf;padding:10px;text-align:start}th{background:#edf4ef}.box{border:1px solid #ccd8cf;border-radius:10px;padding:14px;margin:14px 0}</style>
+  </head>
+  <body>
+  <h1>${t('pdfTitle')||'Dossier de consultation Lya'}</h1>
+  <p><strong>${t('pdfDate')||'Date'} :</strong> ${new Date().toLocaleDateString()}</p>
+  <p><strong>${t('pdfPatientLang')||'Langue du patient'} :</strong> ${patient}<br><strong>${t('pdfDoctorLang')||'Langue du document'} :</strong> ${medecin}</p>
+  <table>
+  <tr><th>${t('pdfMainPhrase')||'Phrase principale'}</th><td>${escapeHTML(phrase)}</td></tr>
+  <tr><th>${t('pdfPainZones')||'Zones douloureuses'}</th><td>${escapeHTML(zones.join(", ")||(t('pdfNotFilled')||'Non renseignées'))}</td></tr>
+  <tr><th>${t('pdfIntensity')||'Intensité'}</th><td>${$("painIntensity").value||(t('pdfNotFilled')||'Non renseignée')}/10</td></tr>
+  <tr><th>${t('pdfSinceWhen')||'Durée'}</th><td>${escapeHTML($("painDuration").selectedOptions[0]?.textContent || t('pdfNotFilled') || 'Non renseignée')}</td></tr>
+  <tr><th>${t('pdfPainType')||'Type'}</th><td>${escapeHTML($("painType").selectedOptions[0]?.textContent || t('pdfNotFilled') || 'Non renseigné')}</td></tr>
+  <tr><th>${t('pdfCourse')||'Évolution'}</th><td>${escapeHTML($("painCourse").selectedOptions[0]?.textContent || t('pdfNotFilled') || 'Non renseignée')}</td></tr>
+  <tr><th>${t('pdfSymptomsTitle')||'Autres symptômes'}</th><td>${escapeHTML(symptomes.join(", ")||(t('pdfNoneReported')||'Aucun signalé'))}</td></tr>
+  </table>
+  <div class="box">
+  <strong>${t('pdfWords')||'Mots du patient'} — ${patient}</strong>
+  <p>${escapeHTML(mots||(t('pdfNotFilled')||'Non renseignés'))}</p>
+  </div>
+  <p><em>${t('pdfFooterNote')||'Informations déclarées par le patient. Ce document ne constitue pas un diagnostic médical.'}</em></p>
+  <button onclick="window.print()">${t('pdfPrint')||'Imprimer / Enregistrer en PDF'}</button>
+  </body></html>`;
+
+  const fenetre = window.open("","_blank");
+  if(!fenetre){
+    $("painPdfStatus").textContent = t('pdfPopupBlocked') || "Autorisez les fenêtres contextuelles pour créer le PDF.";
+    return;
+  }
   fenetre.document.open();
   fenetre.document.write(html);
   fenetre.document.close();
   fenetre.focus();
-
-  setTimeout(() => {
-    fenetre.print();
-  }, 400);
-
-  $("painPdfStatus").textContent =
-    t("pdfReady");
+  setTimeout(()=>fenetre.print(),400);
+  $("painPdfStatus").textContent = t('pdfReady') || "Dossier prêt. Choisissez « Enregistrer au format PDF » dans la fenêtre d’impression.";
 }
 
-function creerPrompt() {
-  const langueMedecin = $("doctorLanguage").value;
-  const zones = recupererZones(langueMedecin);
-  const symptomes = recupererSymptomes();
+function creerPrompt(){
+  const zones = [...document.querySelectorAll("#painRegions input:checked")].map(x=>x.value);
+  const symptomes = [];
+  if($("symFever").checked) symptomes.push(t('pdfFever'));
+  if($("symBreath").checked) symptomes.push(t('triageBreath'));
+  if($("symVomit").checked) symptomes.push(t('pdfVomit'));
+  if($("symDiarrhea").checked) symptomes.push(t('pdfDiarrhea'));
+  if($("symBleeding").checked) symptomes.push(t('pdfBleeding'));
+  if($("symPregnant").checked) symptomes.push(t('pdfPregnant'));
 
-  const tendancesMtc = analyserMtc()
-    .map((cle) => {
-      return PROFILS[cle]?.nom || cle;
-    })
-    .join(", ");
+  const mtc = analyserMtc().map(c=>PROFILS[c].nom).join(", ")||(t('pdfNotFilled')||"non renseignée");
 
-  const prompt = `
-${t("pdfPromptIntro")}
+  const prompt = `${t('pdfPromptIntro')||'Tu es un assistant d’orientation santé, prudent et bienveillant.'}
 
-${t("pdfPromptRules")}
+${t('pdfPromptRules')||'Tu ne poses pas de diagnostic, ne prescris aucun traitement et ne remplaces pas un professionnel de santé.'}
 
-- ${t("pdfPainZones")} : ${
-    zones.join(", ") || t("pdfNotFilled")
-  }
-- ${t("pdfIntensity")} : ${
-    $("painIntensity").value || t("pdfNotFilled")
-  }
-- ${t("pdfSinceWhen")} : ${
-    $("painDuration").value || t("pdfNotFilled")
-  }
-- ${t("pdfPainType")} : ${
-    $("painType").value || t("pdfNotFilled")
-  }
-- ${t("pdfCourse")} : ${
-    $("painCourse").value || t("pdfNotFilled")
-  }
-- ${t("pdfSymptomsTitle")} : ${
-    symptomes.join(", ") || t("pdfNoneReported")
-  }
-- ${t("pdfWords")} : ${
-    $("painWords").value.trim() || t("pdfNotFilled")
-  }
-- MTC : ${tendancesMtc || t("pdfNotFilled")}
-  `.trim();
+${t('pdfPromptContext')||'Contexte'} :
+- ${t('pdfPainZones')||'Zones douloureuses'} : ${zones.join(", ")||(t('pdfNotFilled')||"non renseignées")}
+- ${t('pdfIntensity')||'Intensité'} : ${$("painIntensity").value||(t('pdfNotFilled')||"non renseignée")}/10
+- ${t('pdfSinceWhen')||'Durée'} : ${$("painDuration").value||(t('pdfNotFilled')||"non renseignée")}
+- ${t('pdfPainType')||'Type de douleur'} : ${$("painType").value||(t('pdfNotFilled')||"non renseigné")}
+- ${t('pdfCourse')||'Évolution'} : ${$("painCourse").value||(t('pdfNotFilled')||"non renseignée")}
+- ${t('pdfSymptomsTitle')||'Autres symptômes'} : ${symptomes.join(", ")||(t('pdfNoneReported')||"aucun signalé")}
+- ${t('pdfWords')||'Mots du patient'} : ${$("painWords").value.trim()||(t('pdfNotFilled')||"non renseignés")}
+- ${t('mtcConceptsTitle')||'Repères MTC'} : ${mtc}
+- ${t('pdfPatientLang')||'Langue souhaitée'} : ${$("patientLanguage").value}
+
+${t('pdfPromptRequest')||'Demande'} :
+1. ${t('pdfPromptAsk1')||'Explique simplement les causes fréquentes possibles, sans affirmer un diagnostic.'}
+2. ${t('pdfPromptAsk2')||'Indique les signes qui nécessitent une consultation urgente.'}
+3. ${t('pdfPromptAsk3')||'Propose uniquement des mesures de confort générales et sûres.'}
+4. ${t('pdfPromptAsk4')||'Prépare cinq questions à poser à un médecin ou pharmacien.'}
+5. ${t('pdfPromptAsk5')||'Indique les informations utiles à apporter lors de la consultation.'}
+
+${t('pdfPromptStrict')||'Règles strictes'} :
+- ${t('pdfPromptStrict1')||'Ne recommande aucun médicament, dose, plante ou remède.'}
+- ${t('pdfPromptStrict2')||'Ne propose pas d’acupuncture, de moxibustion ou d’automédication.'}
+- ${t('pdfPromptStrict3')||'Si un signe grave est possible, demande d’appeler immédiatement les urgences.'}
+- ${t('pdfPromptStrict4')||'Réponds dans la langue sélectionnée.'}`;
 
   $("promptOutput").textContent = prompt;
   $("promptResult").classList.remove("hidden");
 }
 
-function copierPrompt() {
-  navigator.clipboard.writeText(
-    $("promptOutput").textContent
-  );
+/* ========== CHATBOT ========== */
+function ajouterMessage(texte,qui){
+  const bulle = document.createElement("div");
+  bulle.className = "bubble "+qui;
+  bulle.textContent = texte;
+  $("chatlog").appendChild(bulle);
+  $("chatlog").scrollTop = $("chatlog").scrollHeight;
 }
 
-/* ---------------------------------------------------------
-   ANALYSE APPROFONDIE
-   --------------------------------------------------------- */
+function envoyerMessage(){
+  const texte = $("message").value.trim();
+  if(!texte) return;
+  $("message").value = "";
+  ajouterMessage(texte,"user");
 
-function recupererReponsesMtc() {
-  return QUESTIONSMTCBASE
-    .map((question, index) => {
-      const reponse = $("mtc-" + question.id)?.value;
+  const tLower = texte.toLowerCase();
+  let reponse = t('chatDefaultReply') || "Je peux donner seulement des repères généraux. Si un symptôme persiste, s’aggrave ou vous inquiète, consultez un professionnel de santé.";
 
-      if (!reponse) {
-        return null;
-      }
+  if(/poitrine|respir|étouff|perte de connaissance|évanoui|avc|saigne|suicide|chest|breath|choke|bleed|suicid|صدر|تنفس|نزيف|انتحار|胸|呼吸|出血|自杀|göğüs|nefes|kanama|intihar|kifua|pumua|damu|kujiua/i.test(tLower)){
+    reponse = t('chatUrgentReply') || "Cela peut nécessiter une aide urgente. Appelez immédiatement les urgences. N’attendez pas une réponse de Lya.";
+  }else if(/douleur|mal au ventre|j’ai mal|j'ai mal|pain|hurt|درد|ألم|疼痛|ağrı|maumivu/i.test(tLower)){
+    reponse = t('chatPainReply') || "Pour mieux décrire une douleur, utilisez « Phrase médecin » ou « Dossier PDF ». Indiquez où, depuis quand et l’intensité.";
+  }else if(/fièvre|fievre|température|fever|حمى|发烧|ateş|homa/i.test(tLower)){
+    reponse = t('chatFeverReply') || "En cas de fièvre, surveillez votre état général. Consultez si elle persiste, s’aggrave ou s’accompagne de signes inhabituels.";
+  }
 
-      const traduction =
-        MTCTRAD[currentLang]?.[question.id] ||
-        MTCTRAD.fr?.[question.id];
-
-      const texte =
-        traduction?.texte || question.texteFr;
-
-      return (
-        (index + 1) +
-        ". " +
-        texte +
-        " : " +
-        reponse
-      );
-    })
-    .filter(Boolean)
-    .join("\n");
+  ajouterMessage(reponse,"bot");
 }
 
-function recupererDonneesSante() {
-  const zones = recupererZones(
-    $("doctorLanguage").value
-  );
+/* ========== INIT ========== */
+document.addEventListener('DOMContentLoaded', ()=>{
+  initTheme();
 
-  const symptomes = recupererSymptomes();
+  // Navigation tabs
+  document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>{
+    document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===b.dataset.tab));
+    document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected",String(x===b)));
+    window.scrollTo({top:0,behavior:"smooth"});
+  }));
 
-  return `
-- Zones douloureuses : ${
-    zones.join(", ") || "non renseignées"
-  }
-- Intensité : ${
-    $("painIntensity").value || "non renseignée"
-  }
-- Depuis : ${
-    $("painDuration").value || "non renseignée"
-  }
-- Type de douleur : ${
-    $("painType").value || "non renseigné"
-  }
-- Évolution : ${
-    $("painCourse").value || "non renseignée"
-  }
-- Autres symptômes : ${
-    symptomes.join(", ") || "aucun signalé"
-  }
-- Mots du patient : ${
-    $("painWords").value.trim() || "non renseignés"
-  }
-  `.trim();
-}
+  document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>{
+    document.querySelector(`[data-tab="${b.dataset.go}"]`).click();
+  }));
 
-function preparerAnalyseInternationale() {
-  const reponsesMtc = recupererReponsesMtc();
-  const donneesSante = recupererDonneesSante();
-  const pays = $("paysUrgence")?.value || "non renseigné";
-
-  const analyse = `
-# Demande d’analyse exploratoire Lya
-
-Tu es un assistant documentaire international en herboristerie,
-phytothérapie, pharmacopées traditionnelles et acupuncture.
-
-Tu ne poses pas de diagnostic.
-Tu ne prescris aucun traitement.
-Tu ne recommandes jamais une plante, une dose ou une puncture.
-Tu renvoies systématiquement vers un professionnel de santé qualifié.
-
-## Pays de référence
-
-${pays}
-
-## Informations déclarées par la personne
-
-${donneesSante}
-
-## Réponses au questionnaire MTC
-
-${reponsesMtc || "Aucune réponse MTC renseignée."}
-
-## Demande
-
-À partir de ces éléments, propose une analyse exploratoire structurée :
-
-1. Repères traditionnels possibles, sans conclusion médicale.
-2. Éléments à discuter avec un professionnel de santé.
-3. Plantes ou préparations traditionnellement documentées,
-uniquement si leur sécurité, leur identification botanique
-et leur statut réglementaire sont clairs.
-4. Risques, interactions, contre-indications et précautions.
-5. Points d’acupuncture éventuellement documentés,
-avec repères anatomiques précis, sans consigne de puncture.
-6. Niveau de fiabilité des informations.
-7. Sources à consulter.
-8. Signes qui imposent une consultation rapide ou une urgence.
-
-## Règles obligatoires
-
-- Distingue clairement tradition, données scientifiques et sécurité.
-- N’assimile jamais un usage traditionnel
-à une efficacité clinique démontrée.
-- Utilise le nom scientifique latin pour identifier une plante.
-- Ne recommande pas la cueillette d’une espèce protégée
-ou mal identifiée.
-- Ne propose pas de dose personnalisée.
-- Ne propose pas d’association plante-médicament
-sans avertissement professionnel.
-- Ne donne jamais de profondeur, d’angle
-ou de trajectoire d’aiguille.
-- Rappelle que les actes invasifs sont réservés
-aux professionnels qualifiés.
-- Termine toujours par un rappel de sécurité
-et l’invitation à consulter un professionnel.
-  `.trim();
-
-  $("analyseInternationaleTexte").textContent = analyse;
-  $("analyseInternationaleResultat")
-    .classList.remove("hidden");
-}
-
-function copierAnalyseInternationale() {
-  navigator.clipboard.writeText(
-    $("analyseInternationaleTexte").textContent
-  );
-}
-
-/* ---------------------------------------------------------
-   URGENCES
-   --------------------------------------------------------- */
-
-const URGENCES_PAYS = {
-  FR: {
-    nom: "France",
-    numeros: [
-      {
-        label: "SAMU / urgences médicales",
-        numero: "15"
-      },
-      {
-        label: "Numéro d’urgence européen",
-        numero: "112"
-      },
-      {
-        label: "Sapeurs-pompiers",
-        numero: "18"
-      },
-      {
-        label: "Police",
-        numero: "17"
-      }
-    ]
-  },
-
-  BE: {
-    nom: "Belgique",
-    numeros: [
-      {
-        label: "Numéro d’urgence européen",
-        numero: "112"
-      },
-      {
-        label: "Police",
-        numero: "101"
-      },
-      {
-        label: "Pompiers / ambulance",
-        numero: "100"
-      }
-    ]
-  },
-
-  CH: {
-    nom: "Suisse",
-    numeros: [
-      {
-        label: "Ambulance",
-        numero: "144"
-      },
-      {
-        label: "Numéro d’urgence européen",
-        numero: "112"
-      },
-      {
-        label: "Police",
-        numero: "117"
-      },
-      {
-        label: "Pompiers",
-        numero: "118"
-      }
-    ]
-  },
-
-  CA: {
-    nom: "Canada",
-    numeros: [
-      {
-        label: "Urgences",
-        numero: "911"
-      }
-    ]
-  },
-
-  SN: {
-    nom: "Sénégal",
-    numeros: [
-      {
-        label: "SAMU",
-        numero: "1515"
-      },
-      {
-        label: "Pompiers",
-        numero: "18"
-      }
-    ]
-  },
-
-  MA: {
-    nom: "Maroc",
-    numeros: [
-      {
-        label: "Urgences médicales",
-        numero: "15"
-      },
-      {
-        label: "Numéro d’urgence européen",
-        numero: "112"
-      },
-      {
-        label: "Pompiers",
-        numero: "15"
-      },
-      {
-        label: "Police",
-        numero: "19"
-      }
-    ]
-  },
-
-  ML: {
-    nom: "Mali",
-    numeros: [
-      {
-        label: "Urgences médicales",
-        numero: "15"
-      },
-      {
-        label: "Numéro d’urgence européen",
-        numero: "112"
-      },
-      {
-        label: "Pompiers",
-        numero: "18"
-      }
-    ]
-  },
-
-  CI: {
-    nom: "Côte d’Ivoire",
-    numeros: [
-      {
-        label: "Urgences médicales",
-        numero: "15"
-      },
-      {
-        label: "Numéro d’urgence européen",
-        numero: "112"
-      },
-      {
-        label: "Pompiers",
-        numero: "18"
-      },
-      {
-        label: "Police",
-        numero: "17"
-      }
-    ]
-  },
-
-  CM: {
-    nom: "Cameroun",
-    numeros: [
-      {
-        label: "Urgences",
-        numero: "112"
-      },
-      {
-        label: "Pompiers",
-        numero: "17"
-      },
-      {
-        label: "Police",
-        numero: "17"
-      }
-    ]
-  },
-
-  TR: {
-    nom: "Turquie",
-    numeros: [
-      {
-        label: "Urgences",
-        numero: "112"
-      }
-    ]
-  },
-
-  KE: {
-    nom: "Kenya",
-    numeros: [
-      {
-        label: "Urgences",
-        numero: "999"
-      },
-      {
-        label: "Numéro d’urgence européen",
-        numero: "112"
-      }
-    ]
-  },
-
-  TZ: {
-    nom: "Tanzanie",
-    numeros: [
-      {
-        label: "Urgences",
-        numero: "112"
-      }
-    ]
-  },
-
-  international: {
-    nom: "Autre pays",
-    numeros: [
-      {
-        label:
-          "Numéro d’urgence européen / international",
-        numero: "112"
-      },
-      {
-        label:
-          "Numéro d’urgence nord-américain",
-        numero: "911"
-      }
-    ]
-  }
-};
-
-function detecterPaysUrgence() {
-  const langue = (
-    navigator.language || "fr"
-  ).toLowerCase();
-
-  if (langue.startsWith("fr")) {
-    return "FR";
-  }
-
-  if (langue.startsWith("ar")) {
-    return "MA";
-  }
-
-  if (langue.startsWith("tr")) {
-    return "TR";
-  }
-
-  return "international";
-}
-
-function afficherUrgencesPays() {
-  const selectPays = $("paysUrgence");
-
-  if (!selectPays) {
-    return;
-  }
-
-  const pays = selectPays.value;
-  const infos =
-    URGENCES_PAYS[pays] ||
-    URGENCES_PAYS.international;
-
-  let texteNumeros =
-    "<strong>" +
-    infos.nom +
-    "</strong><br>";
-
-  let boutons = "";
-
-  infos.numeros.forEach((urgence) => {
-    texteNumeros +=
-      urgence.label +
-      " : <strong>" +
-      urgence.numero +
-      "</strong><br>";
-
-    boutons += `
-      <a
-        class="bouton-appel"
-        href="tel:${urgence.numero}"
-      >
-        📞 Appeler ${urgence.label} — ${urgence.numero}
-      </a>
-    `;
+  $("urgentButton").addEventListener("click",()=>{
+    alert(t('urgentAlert') || "En cas de danger immédiat, appelez les urgences locales maintenant. En France : 15 ou 112.");
   });
 
-  $("numerosUrgenceRapides").innerHTML =
-    texteNumeros;
+  $("send").addEventListener("click",envoyerMessage);
+  $("message").addEventListener("keydown",e=>{
+    if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();envoyerMessage();}
+  });
 
-  $("boutonsAppelUrgence").innerHTML = boutons;
-}
+  $("btnTriage").addEventListener("click",afficherTriage);
+  $("btnPhrase").addEventListener("click",creerPhrase);
+  $("btnMtc").addEventListener("click",afficherResultatMtc);
+  $("btnLocate").addEventListener("click",localiser);
 
-function afficherConsignesUrgence() {
-  const fiche = $("urgenceDetails");
+  document.querySelectorAll("#geoServices button").forEach(b=>b.addEventListener("click",()=>chercherLieux(b.dataset.type)));
 
-  fiche.classList.toggle("hidden");
+  $("searchPlace").addEventListener("click",()=>{
+    const lieu = $("place").value.trim();
+    if(!lieu){$("place").focus();return;}
+    window.open("https://www.openstreetmap.org/search?query="+encodeURIComponent($("service").value+" "+lieu),"_blank","noopener");
+  });
 
-  if (!fiche.classList.contains("hidden")) {
-    $("paysUrgence").value =
-      detecterPaysUrgence();
+  $("country").addEventListener("change",afficherNumeros);
+  $("makePainPdf").addEventListener("click",creerDossier);
+  $("makePrompt").addEventListener("click",creerPrompt);
 
-    afficherUrgencesPays();
-
-    $("statutPositionUrgence").textContent =
-      "Appuie sur « Détecter ma position » pour proposer automatiquement ton pays.";
-
-    fiche.scrollIntoView({
-      behavior: "smooth",
-      block: "start"
-    });
-  }
-}
-
-function detecterPositionUrgence() {
-  const statut = $("statutPositionUrgence");
-
-  statut.textContent =
-    "Recherche de ta position…";
-
-  if (!navigator.geolocation) {
-    statut.textContent =
-      "La géolocalisation n’est pas disponible sur cet appareil. Choisis ton pays manuellement.";
-
-    return;
-  }
-
-  navigator.geolocation.getCurrentPosition(
-    async (positionRecue) => {
-      const latitude =
-        positionRecue.coords.latitude;
-
-      const longitude =
-        positionRecue.coords.longitude;
-
-      position = {
-        lat: latitude,
-        lon: longitude
-      };
-
-      statut.textContent =
-        "Position détectée : " +
-        latitude.toFixed(4) +
-        ", " +
-        longitude.toFixed(4);
-
-      try {
-        const pays =
-          await trouverPaysDepuisPosition(
-            latitude,
-            longitude
-          );
-
-        if (pays && URGENCES_PAYS[pays]) {
-          $("paysUrgence").value = pays;
-          afficherUrgencesPays();
-
-          statut.textContent +=
-            " — Pays détecté : " +
-            URGENCES_PAYS[pays].nom;
-        } else {
-          statut.textContent +=
-            " — Pays non reconnu. Choisis ton pays manuellement.";
-        }
-      } catch (erreur) {
-        statut.textContent +=
-          " — Impossible de déterminer le pays sans internet. Choisis ton pays manuellement.";
-
-        $("paysUrgence").value =
-          detecterPaysUrgence();
-
-        afficherUrgencesPays();
-      }
-    },
-    (erreur) => {
-      if (erreur.code === 1) {
-        statut.textContent =
-          "Autorisation de localisation refusée. Choisis ton pays manuellement.";
-      } else {
-        statut.textContent =
-          "Impossible d’obtenir la position. Choisis ton pays manuellement.";
-      }
-
-      $("paysUrgence").value =
-        detecterPaysUrgence();
-
-      afficherUrgencesPays();
-    },
-    {
-      enableHighAccuracy: true,
-      timeout: 15000,
-      maximumAge: 0
-    }
-  );
-}
-
-async function trouverPaysDepuisPosition(
-  latitude,
-  longitude
-) {
-  const url =
-    "https://nominatim.openstreetmap.org/reverse" +
-    "?format=jsonv2" +
-    "&lat=" +
-    encodeURIComponent(latitude) +
-    "&lon=" +
-    encodeURIComponent(longitude) +
-    "&zoom=3" +
-    "&addressdetails=1" +
-    "&accept-language=fr";
-
-  const reponse = await fetch(url, {
-    headers: {
-      "Accept-Language": "fr"
+  $("copyPrompt").addEventListener("click",()=>{
+    if(navigator.clipboard?.writeText){
+      navigator.clipboard.writeText($("promptOutput").textContent)
+        .then(()=>{$("copyPrompt").textContent = "✅ " + (t('pdfCopied') || "Prompt copié");})
+        .catch(()=>alert(t('copyFailed') || "Copie impossible. Sélectionnez le texte manuellement."));
+    }else{
+      alert(t('copyFailed') || "La copie automatique n’est pas disponible dans ce navigateur.");
     }
   });
 
-  if (!reponse.ok) {
-    throw new Error(
-      "Service de localisation indisponible"
-    );
-  }
-
-  const donnees = await reponse.json();
-
-  return (
-    donnees.address?.country_code?.toUpperCase() ||
-    null
-  );
-}
-
-function afficherNumeros() {
-  const pays = $("country").value;
-  const numeros =
-    NUMEROS[pays] || NUMEROS.international;
-
-  let texte =
-    t("helpEmergencyTitle") +
-    " : " +
-    numeros.urgence;
-
-  if (numeros.pompiers) {
-    texte +=
-      " — " +
-      t("helpFirefighters") +
-      " : " +
-      numeros.pompiers;
-  }
-
-  if (numeros.police) {
-    texte +=
-      " — " +
-      t("helpPolice") +
-      " : " +
-      numeros.police;
-  }
-
-  $("emergencyNumbers").textContent = texte;
-}
-
-function afficherNumerosTexte() {
-  const pays = $("country").value;
-  const numeros =
-    NUMEROS[pays] || NUMEROS.international;
-
-  let texte =
-    t("helpEmergencyTitle") +
-    " : " +
-    numeros.urgence;
-
-  if (numeros.pompiers) {
-    texte +=
-      " — " +
-      t("helpFirefighters") +
-      " : " +
-      numeros.pompiers;
-  }
-
-  if (numeros.police) {
-    texte +=
-      " — " +
-      t("helpPolice") +
-      " : " +
-      numeros.police;
-  }
-
-  return texte;
-}
-
-/* ---------------------------------------------------------
-   GÉOLOCALISATION
-   --------------------------------------------------------- */
-
-function localiser() {
-  $("geoError").textContent = "";
-  $("geoStatus").textContent =
-    t("helpLocating");
-
-  if (!navigator.geolocation) {
-    $("geoStatus").textContent = "";
-    $("geoError").textContent =
-      t("helpGeoUnavailable");
-
-    return;
-  }
-
-  navigator.geolocation.getCurrentPosition(
-    (positionRecue) => {
-      position = {
-        lat: positionRecue.coords.latitude,
-        lon: positionRecue.coords.longitude
-      };
-
-      $("geoStatus").textContent = t(
-        "helpPositionFound"
-      )
-        .replace(
-          "LAT",
-          position.lat.toFixed(4)
-        )
-        .replace(
-          "LON",
-          position.lon.toFixed(4)
-        );
-    },
-    (erreur) => {
-      $("geoStatus").textContent = "";
-
-      $("geoError").textContent =
-        erreur.code === 1
-          ? t("helpGeoDenied")
-          : t("helpGeoError");
-    },
-    {
-      enableHighAccuracy: true,
-      timeout: 15000,
-      maximumAge: 0
-    }
-  );
-}
-
-async function chercherLieux(type) {
-  if (!position) {
-    $("geoError").textContent =
-      t("helpGeoFirst");
-
-    return;
-  }
-
-  $("geoResults").innerHTML =
-    `<p class="notice">${t("helpSearching")}</p>`;
-
-  const filtres = {
-    pharmacy:
-      'node["amenity"="pharmacy"];way["amenity"="pharmacy"];',
-
-    doctor:
-      'node["amenity"="doctors"];way["amenity"="doctors"];node["amenity"="clinic"];way["amenity"="clinic"];',
-
-    hospital:
-      'node["amenity"="hospital"];way["amenity"="hospital"];'
-  };
-
-  const requete = `
-    [out:json][25];
-    (
-      ${filtres[type]}
-    );
-    out center 25;
-  `;
-
-  try {
-    const reponse = await fetch(
-      "https://overpass-api.de/api/interpreter",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type":
-            "application/x-www-form-urlencoded"
-        },
-        body:
-          "data=" +
-          encodeURIComponent(requete)
-      }
-    );
-
-    if (!reponse.ok) {
-      throw new Error("Erreur Overpass");
-    }
-
-    const donnees = await reponse.json();
-    const lieux = donnees.elements || [];
-
-    if (lieux.length === 0) {
-      $("geoResults").innerHTML =
-        `<p class="notice">${t("helpNoResult")}</p>`;
-
-      return;
-    }
-
-    $("geoResults").innerHTML = lieux
-      .map((lieu) => {
-        const nom =
-          lieu.tags?.name ||
-          t("helpUnnamedPlace");
-
-        const lat =
-          lieu.lat || lieu.center?.lat;
-
-        const lon =
-          lieu.lon || lieu.center?.lon;
-
-        return `
-          <div class="place">
-            <strong>
-              ${escapeHTML(nom)}
-            </strong>
-            <br>
-
-            <a
-              href="https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=17/${lat}/${lon}"
-              target="_blank"
-              rel="noopener"
-            >
-              ${t("helpOpenMap")}
-            </a>
-          </div>
-        `;
-      })
-      .join("");
-  } catch (erreur) {
-    $("geoResults").innerHTML =
-      `<p class="notice">${t("helpSearchError")}</p>`;
-  }
-}
-
-async function chercherParAdresse() {
-  const adresse = $("place").value.trim();
-
-  if (!adresse) {
-    $("geoError").textContent =
-      t("helpPlaceRequired");
-
-    return;
-  }
-
-  $("geoResults").innerHTML =
-    `<p class="notice">${t("helpSearching")}</p>`;
-
-  try {
-    const url =
-      "https://nominatim.openstreetmap.org/search" +
-      "?format=json&limit=1&q=" +
-      encodeURIComponent(adresse);
-
-    const reponse = await fetch(url, {
-      headers: {
-        "Accept-Language": "fr"
-      }
-    });
-
-    const resultats = await reponse.json();
-
-    if (resultats.length === 0) {
-      $("geoResults").innerHTML =
-        `<p class="notice">${t("helpNoResult")}</p>`;
-
-      return;
-    }
-
-    position = {
-      lat: parseFloat(resultats[0].lat),
-      lon: parseFloat(resultats[0].lon)
-    };
-
-    $("geoStatus").textContent = t(
-      "helpPositionFound"
-    )
-      .replace(
-        "LAT",
-        position.lat.toFixed(4)
-      )
-      .replace(
-        "LON",
-        position.lon.toFixed(4)
-      );
-
-    await chercherLieux(
-      $("service").value
-    );
-  } catch (erreur) {
-    $("geoResults").innerHTML =
-      `<p class="notice">${t("helpSearchError")}</p>`;
-  }
-}
-
-/* ---------------------------------------------------------
-   CLAVIER VIRTUEL
-   --------------------------------------------------------- */
-
-const DISPOSITIONS = {
-  fr: "french",
-  en: "english",
-  es: "spanish",
-  ar: "arabic",
-  zh: "chinese",
-  tr: "turkish",
-  sw: "english"
-};
-
-const NOMS_LANGUES = {
-  fr: "Français",
-  en: "English",
-  es: "Español",
-  ar: "العربية",
-  zh: "中文",
-  tr: "Türkçe",
-  sw: "Kiswahili"
-};
-
-function initialiserClavier(langue) {
-  const conteneur = $("keyboard");
-
-  if (!conteneur) {
-    return;
-  }
-
-  if (
-    typeof SimpleKeyboard === "undefined" ||
-    typeof SimpleKeyboardLayouts === "undefined"
-  ) {
-    return;
-  }
-
-  const disposition =
-    DISPOSITIONS[langue] || "french";
-
-  if (!clavier) {
-    clavier = new SimpleKeyboard.default({
-      onChange: (texte) => {
-        insererTexteClavier(texte);
-      },
-      onKeyPress: (bouton) => {
-        gererBoutonClavier(bouton);
-      },
-      layoutName: "default",
-      layout:
-        SimpleKeyboardLayouts[disposition],
-      physicalKeyboardHighlight: true,
-      mergeDisplay: true
-    });
-  } else {
-    clavier.setOptions({
-      layout:
-        SimpleKeyboardLayouts[disposition]
-    });
-  }
-}
-
-function insererTexteClavier(texte) {
-  if (!champActif) {
-    return;
-  }
-
-  champActif.value = texte;
-  champActif.dispatchEvent(
-    new Event("input", {
-      bubbles: true
-    })
-  );
-}
-
-function gererBoutonClavier(bouton) {
-  if (
-    bouton === "{shift}" ||
-    bouton === "{lock}"
-  ) {
-    const dispositionActuelle =
-      clavier.options.layoutName;
-
-    clavier.setOptions({
-      layoutName:
-        dispositionActuelle === "default"
-          ? "shift"
-          : "default"
-    });
-  }
-}
-
-function activerClavierSurChamp(event) {
-  const champ = event.target;
-
-  const typesAutorises = [
-    "text",
-    "search",
-    "url",
-    "tel",
-    "password"
-  ];
-
-  if (
-    champ.tagName !== "TEXTAREA" &&
-    !typesAutorises.includes(champ.type)
-  ) {
-    return;
-  }
-
-  document
-    .querySelectorAll(".champ-clavier")
-    .forEach((element) => {
-      element.classList.remove(
-        "champ-clavier"
-      );
-    });
-
-  champActif = champ;
-  champ.classList.add("champ-clavier");
-
-  if (clavier) {
-    clavier.setInput(champ.value);
-  }
-}
-
-/* ---------------------------------------------------------
-   VOIX
-   --------------------------------------------------------- */
-
-const CODES_VOIX = {
-  fr: "fr-FR",
-  en: "en-US",
-  es: "es-ES",
-  ar: "ar-SA",
-  zh: "zh-CN",
-  tr: "tr-TR",
-  sw: "sw-KE"
-};
-
-function trouverVoix(langue) {
-  const voixDisponibles =
-    window.speechSynthesis.getVoices();
-
-  const code =
-    CODES_VOIX[langue] || "fr-FR";
-
-  let voix = voixDisponibles.find(
-    (voixActuelle) =>
-      voixActuelle.lang.toLowerCase() ===
-      code.toLowerCase()
-  );
-
-  if (!voix) {
-    voix = voixDisponibles.find(
-      (voixActuelle) =>
-        voixActuelle.lang
-          .toLowerCase()
-          .startsWith(
-            langue.toLowerCase()
-          )
-    );
-  }
-
-  return voix || null;
-}
-
-function lireTexte(texte, langue) {
-  const statut = $("statutVoix");
-
-  if (!texte.trim()) {
-    statut.textContent =
-      "Écris d’abord un texte à lire.";
-
-    return;
-  }
-
-  if (!("speechSynthesis" in window)) {
-    statut.textContent =
-      "La lecture vocale n’est pas disponible dans ce navigateur.";
-
-    return;
-  }
-
-  window.speechSynthesis.cancel();
-
-  const phrase =
-    new SpeechSynthesisUtterance(texte);
-
-  const voix = trouverVoix(langue);
-
-  phrase.lang =
-    CODES_VOIX[langue] || "fr-FR";
-
-  if (voix) {
-    phrase.voice = voix;
-
-    statut.textContent =
-      "Lecture en cours : " +
-      voix.name;
-  } else {
-    statut.textContent =
-      "Aucune voix installée pour cette langue. Ajoute-la dans les réglages de ton appareil.";
-  }
-
-  window.speechSynthesis.speak(phrase);
-}
-
-/* ---------------------------------------------------------
-   PAIEMENT ET INSTALLATION
-   --------------------------------------------------------- */
-
-function payerConsultation() {
-  window.open(
-    LIEN_PAIEMENT_LYA,
-    "_blank"
-  );
-}
-
-window.addEventListener(
-  "beforeinstallprompt",
-  (evenement) => {
-    evenement.preventDefault();
-    evenementInstallation = evenement;
-
-    if ($("btnInstaller")) {
-      $("btnInstaller").style.display =
-        "block";
-    }
-  }
-);
-
-function installerLya() {
-  if (!evenementInstallation) {
-    return;
-  }
-
-  evenementInstallation.prompt();
-
-  evenementInstallation.userChoice.then(
-    (choix) => {
-      if (choix.outcome === "accepted") {
-        $("btnInstaller").style.display =
-          "none";
-      }
-
-      evenementInstallation = null;
-    }
-  );
-}
-
-/* ---------------------------------------------------------
-   DÉMARRAGE
-   --------------------------------------------------------- */
-
-document.addEventListener(
-  "DOMContentLoaded",
-  () => {
-    initTheme();
-    afficherQuestionsMtc();
-    afficherNumeros();
-    afficherUrgencesPays();
-
-    const langueDetectee = (
-      navigator.language || "fr"
-    ).slice(0, 2).toLowerCase();
-
-    appliquerLangue(langueDetectee);
-
-    document.addEventListener(
-      "focusin",
-      activerClavierSurChamp
-    );
-
-    $("themeToggle").addEventListener(
-      "click",
-      toggleTheme
-    );
-
-    $("language").addEventListener(
-      "change",
-      (event) => {
-        appliquerLangue(
-          event.target.value
-        );
-      }
-    );
-
-    document
-      .querySelectorAll(".tab")
-      .forEach((onglet) => {
-        onglet.addEventListener(
-          "click",
-          () => {
-            activerOnglet(
-              onglet.dataset.tab
-            );
-          }
-        );
-      });
-
-    document
-      .querySelectorAll("[data-go]")
-      .forEach((bouton) => {
-        bouton.addEventListener(
-          "click",
-          () => {
-            activerOnglet(
-              bouton.dataset.go
-            );
-          }
-        );
-      });
-
-    $("send").addEventListener(
-      "click",
-      envoyerMessage
-    );
-
-    $("message").addEventListener(
-      "keydown",
-      (event) => {
-        if (
-          event.key === "Enter" &&
-          !event.shiftKey
-        ) {
-          event.preventDefault();
-          envoyerMessage();
-        }
-      }
-    );
-
-    $("btnTriage").addEventListener(
-      "click",
-      afficherTriage
-    );
-
-    $("btnPhrase").addEventListener(
-      "click",
-      creerPhrase
-    );
-
-    $("btnMtc").addEventListener(
-      "click",
-      afficherResultatMtc
-    );
-
-    $("btnAnalyseInternationale")
-      .addEventListener(
-        "click",
-        preparerAnalyseInternationale
-      );
-
-    $(
-      "btnCopierAnalyseInternationale"
-    ).addEventListener(
-      "click",
-      copierAnalyseInternationale
-    );
-
-    $("makePainPdf").addEventListener(
-      "click",
-      creerDossier
-    );
-
-    $("makePrompt").addEventListener(
-      "click",
-      creerPrompt
-    );
-
-    $("copyPrompt").addEventListener(
-      "click",
-      copierPrompt
-    );
-
-    $("urgentButton").addEventListener(
-      "click",
-      afficherConsignesUrgence
-    );
-
-    $("paysUrgence").addEventListener(
-      "change",
-      afficherUrgencesPays
-    );
-
-    $("btnPositionUrgence").addEventListener(
-      "click",
-      detecterPositionUrgence
-    );
-
-    $("btnLocate").addEventListener(
-      "click",
-      localiser
-    );
-
-    document
-      .querySelectorAll(
-        "#geoServices button"
-      )
-      .forEach((bouton) => {
-        bouton.addEventListener(
-          "click",
-          () => {
-            chercherLieux(
-              bouton.dataset.type
-            );
-          }
-        );
-      });
-
-    $("searchPlace").addEventListener(
-      "click",
-      chercherParAdresse
-    );
-
-    $("btnLireTexte").addEventListener(
-      "click",
-      () => {
-        lireTexte(
-          $("texteAVoice").value,
-          $("langueSourceVoix").value
-        );
-      }
-    );
-
-    $("btnPayerConsultation").addEventListener(
-      "click",
-      payerConsultation
-    );
-
-    $("btnInstaller").addEventListener(
-      "click",
-      installerLya
-    );
-
-    if ("speechSynthesis" in window) {
-      window.speechSynthesis.onvoiceschanged =
-        () => {
-          trouverVoix(
-            $("langueSourceVoix").value
-          );
-        };
-    }
-  }
-);
-
-  
+  $("themeToggle").addEventListener("click",toggleTheme);
+
+  // Language selector
+  $("language").addEventListener("change", e=>{
+    applyLanguage(e.target.value);
+  });
+
+  // Initialisation
+  applyLanguage('fr');
+  afficherNumeros();
+  afficherQuestionsMtc();
+
+  // Set default languages based on detected browser language
+  const browserLang = navigator.language.slice(0,2);
+  if(I18N[browserLang]) applyLanguage(browserLang);
+});
+</script>
 </body>
 </html>
