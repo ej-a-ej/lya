@@ -1,0 +1,1687 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1f6545">
+<title>Lya — Santé bien-être, dans votre langue</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.svg" type="image/svg+xml">
+<style>
+:root{--bg:#f4f7f4;--ink:#17251e;--muted:#66766d;--green:#246b49;--soft:#e7f2eb;--line:#dce6df;--card:#fff;--red:#a93232;--shadow:0 10px 30px #173a2410}
+[data-theme="dark"]{--bg:#0f1712;--ink:#e0e8e2;--muted:#8a9a90;--green:#4a9e6e;--soft:#1a2e22;--line:#2a3e30;--card:#1a241e;--red:#d45a5a;--shadow:0 10px 30px #00000040}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.shell{max-width:960px;margin:auto;padding:18px 16px 90px}
+header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:6px 0 18px}
+.logo{width:46px;height:46px;border-radius:14px;background:#1f6545;color:#fff;display:grid;place-items:center;font-weight:800;font-size:22px}
+.brand{flex:1;min-width:150px}
+.brand strong{display:block;font-size:20px}
+.brand small{color:var(--muted)}
+select,input,textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--card)}
+header select{width:auto;max-width:190px}
+.icon-btn{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+h1{font-size:clamp(24px,5vw,36px);margin:0 0 8px}
+h2{font-size:20px;margin:0 0 8px}
+h3{font-size:16px;margin:16px 0 6px}
+.hero{padding:22px;border-radius:22px;background:var(--soft);border:1px solid var(--line);margin-bottom:14px}
+.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:1px;font-weight:800;color:var(--green);margin:0 0 6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow);margin:12px 0}
+.card.emergency{border-left:5px solid var(--red)}
+.notice{font-size:13px;color:var(--muted);line-height:1.5}
+.error{color:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:15px;text-align:left;min-height:110px}
+.tile:hover{border-color:var(--green)}
+.tile .ico{font-size:22px;display:block;margin-bottom:7px}
+.tile small{display:block;color:var(--muted);margin-top:4px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0 12px;position:sticky;top:0;background:var(--bg);z-index:5}
+.tab{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:9px 13px;white-space:nowrap}
+.tab.active{background:#1f6545;color:#fff;border-color:#1f6545}
+.panel{display:none}
+.panel.active{display:block}
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 5px}
+button.primary,a.primary{background:#216846;color:#fff;border:0;border-radius:12px;padding:13px 16px;font-weight:700;text-align:center;display:block;text-decoration:none}
+button.secondary{background:var(--soft);color:var(--green);border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-weight:700}
+button.danger{background:#fff1f0;color:var(--red);border:1px solid #f0c9c6;border-radius:14px;padding:14px;width:100%;text-align:left}
+.full{width:100%;margin-top:12px}
+.choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}
+.choice{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:11px;padding:10px;font-size:14px;font-weight:400}
+.choice input{width:auto;accent-color:var(--green)}
+.result-box{border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px;background:var(--bg)}
+.result-rouge{border-color:var(--red);background:#fff1f0}
+.result-orange{border-color:#c77b1f}
+.result-vert{border-color:var(--green)}
+[data-theme="dark"] .result-rouge,[data-theme="dark"] button.danger{background:#2c1a1a}
+.lvl{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--green);margin:20px 0 2px}
+.tag{display:inline-block;background:var(--soft);color:var(--green);border-radius:99px;padding:2px 10px;font-size:12px;font-weight:700;margin:2px 4px 2px 0}
+.result-box ul{margin:4px 0 4px 18px;padding:0}
+.footer{font-size:12px;color:var(--muted);line-height:1.5;padding:14px 4px}
+.compare{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
+.compare th,.compare td{border:1px solid var(--line);padding:8px;text-align:left}
+.compare th{background:var(--soft)}
+.yy-bar{height:22px;border-radius:99px;background:#ddd;overflow:hidden;border:1px solid var(--line)}
+.yy-bar>div{height:100%;background:linear-gradient(90deg,#1f6545,#4a9e6e);width:50%}
+[dir="rtl"] .shell{text-align:right}
+[dir="rtl"] .emergency{border-left:0;border-right:5px solid var(--red)}
+@media(max-width:620px){.shell{padding:12px 10px 80px}.grid,.choice-grid{grid-template-columns:1fr}.card{padding:15px}.hero{padding:18px}}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<header>
+  <div class="logo">L</div>
+  <div class="brand"><strong>Lya</strong><small data-i18n="tagline">Santé bien-être, dans votre langue</small></div>
+  <select id="language" aria-label="Langue">
+    <option value="fr">Français</option>
+    <option value="en">English</option>
+    <option value="es">Español</option>
+    <option value="ar">العربية</option>
+    <option value="ary">الدارجة المغربية</option>
+    <option value="zh">中文</option>
+    <option value="tr">Türkçe</option>
+    <option value="sw">Kiswahili</option>
+    <option value="wo">Wolof</option>
+  </select>
+  <button id="themeToggle" class="icon-btn" aria-label="Thème">🌙</button>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button class="tab active" data-tab="accueil" data-i18n="tab.home">Accueil</button>
+  <button class="tab" data-tab="phrase" data-i18n="tab.phrase">Phrase médecin</button>
+  <button class="tab" data-tab="traduire" data-i18n="tab.translate">Traducteur</button>
+  <button class="tab" data-tab="mtc" data-i18n="tab.mtc">MTC</button>
+  <button class="tab" data-tab="dossier" data-i18n="tab.file">Dossier PDF</button>
+  <button class="tab" data-tab="aide" data-i18n="tab.help">Aide & urgences</button>
+</nav>
+
+<main>
+
+<section id="accueil" class="panel active">
+  <div class="hero">
+    <p class="eyebrow" data-i18n="home.eyebrow">Un espace pour vous</p>
+    <h1 data-i18n="home.title">Bonjour. Comment pouvons-nous vous aider ?</h1>
+    <p class="notice" data-i18n="home.notice">Lya vous aide à décrire une situation, préparer une phrase pour un professionnel et trouver des repères. Elle ne pose pas de diagnostic et ne remplace pas un professionnel de santé.</p>
+  </div>
+  <div class="card emergency">
+    <h2 data-i18n="home.urgentTitle">Besoin d'une aide urgente ?</h2>
+    <p class="notice" data-i18n="home.urgentText">En cas de douleur thoracique, difficulté à respirer, perte de connaissance, convulsions, saignement abondant, confusion ou idées suicidaires, appelez immédiatement les urgences.</p>
+    <button id="urgentButton" class="danger" data-i18n="home.urgentBtn">Voir les consignes d'urgence</button>
+  </div>
+  <div class="grid">
+    <button class="tile" data-go="phrase"><span class="ico">🗣️</span><strong data-i18n="tile.phrase">Phrase médecin</strong><small data-i18n="tile.phraseSub">Expliquer ma situation</small></button>
+    <button class="tile" data-go="traduire"><span class="ico">🌍</span><strong data-i18n="tile.translate">Traducteur</strong><small data-i18n="tile.translateSub">Écrire, dicter, écouter</small></button>
+    <button class="tile" data-go="mtc"><span class="ico">☯️</span><strong data-i18n="tile.mtc">MTC explorative</strong><small data-i18n="tile.mtcSub">Repères traditionnels</small></button>
+    <button class="tile" data-go="dossier"><span class="ico">📄</span><strong data-i18n="tile.file">Dossier PDF</strong><small data-i18n="tile.fileSub">Préparer une consultation</small></button>
+    <button class="tile" data-go="aide"><span class="ico">📍</span><strong data-i18n="tile.help">Aide & urgences</strong><small data-i18n="tile.helpSub">Pharmacie, médecin, hôpital</small></button>
+    <button class="tile" data-go="traduire" data-scroll="paywall"><span class="ico">🔓</span><strong data-i18n="tile.unlock">Débloquer le pack 5 €</strong><small data-i18n="tile.unlockSub">Cadre herbo + fiches + analyse</small></button>
+  </div>
+  <p class="footer" data-i18n="home.footer">Lya informe et oriente. Elle ne diagnostique pas, ne prescrit pas et ne remplace jamais les services d'urgence.</p>
+</section>
+
+<section id="phrase" class="panel">
+  <div class="hero">
+    <p class="eyebrow" data-i18n="phrase.eyebrow">Communication</p>
+    <h1 data-i18n="phrase.title">Phrase pour le médecin</h1>
+    <p class="notice" data-i18n="phrase.notice">Répondez aux questions utiles, puis obtenez une phrase claire dans les deux langues, l'une sous l'autre.</p>
+  </div>
+  <div class="card">
+    <label for="phrasePatientLang" data-i18n="phrase.patientLang">Ma langue</label>
+    <select id="phrasePatientLang"></select>
+    <label for="phraseDoctorLang" data-i18n="phrase.doctorLang">Langue du médecin</label>
+    <select id="phraseDoctorLang"></select>
+    <div id="phraseSections"></div>
+    <label for="phraseFree" data-i18n="phrase.free">Question personnelle (facultatif, une par ligne)</label>
+    <textarea id="phraseFree" rows="3" placeholder="Ex. : Depuis quand avez-vous cette toux ?"></textarea>
+    <div class="grid">
+      <button id="btnPhrase" class="primary" data-i18n="phrase.create">Créer ma phrase</button>
+      <button id="phraseSpeakPatient" class="secondary" data-i18n="phrase.speakPatient">🔊 Écouter ma langue</button>
+      <button id="phraseSpeakDoctor" class="secondary" data-i18n="phrase.speakDoctor">🔊 Écouter la traduction</button>
+    </div>
+    <div id="phraseStatus" class="notice"></div>
+    <div id="phraseResultat"></div>
+  </div>
+</section>
+
+<section id="traduire" class="panel">
+  <div class="hero">
+    <p class="eyebrow" data-i18n="tr.eyebrow">Traduction et voix</p>
+    <h1 data-i18n="tr.title">Traducteur</h1>
+    <p class="notice" data-i18n="tr.notice">Traduisez une phrase, écoutez-la ou dictez-la. 5 essais gratuits par jour. Débloquez l'illimité pour 5 €.</p>
+  </div>
+  <div class="card">
+    <div id="trQuota" class="result-box"></div>
+    <label for="srcLang" data-i18n="tr.src">Ma langue</label>
+    <select id="srcLang"></select>
+    <label for="dstLang" data-i18n="tr.dst">Langue souhaitée</label>
+    <select id="dstLang"></select>
+    <label for="sourceText" data-i18n="tr.text">Texte à traduire</label>
+    <textarea id="sourceText" rows="4" placeholder="Écrivez ou dictez votre phrase"></textarea>
+    <div class="grid">
+      <button id="translateButton" class="primary" data-i18n="tr.translate">Traduire</button>
+      <button id="speakSource" class="secondary" data-i18n="tr.speakSrc">🔊 Écouter ma phrase</button>
+      <button id="speakResult" class="secondary" data-i18n="tr.speakDst">🔊 Écouter la traduction</button>
+      <button id="copyTranslation" class="secondary" data-i18n="tr.copy">Copier la traduction</button>
+    </div>
+    <div id="translationResult" class="result-box"><p class="notice" data-i18n="tr.placeholder">La traduction apparaîtra ici.</p></div>
+    <p class="notice" data-i18n="tr.warning">La traduction automatique peut contenir des erreurs. En cas d'urgence, appelez directement les secours.</p>
+  </div>
+  <div class="card" id="paywallCard">
+    <h2 data-i18n="pay.title">Pack 5 € — déblocage unique</h2>
+    <table class="compare">
+      <thead><tr><th data-i18n="pay.feature">Fonctionnalité</th><th data-i18n="pay.free">Gratuit</th><th data-i18n="pay.paid">5 €</th></tr></thead>
+      <tbody>
+        <tr><td data-i18n="pay.q">Questionnaire MTC (23 q)</td><td>✅</td><td>✅</td></tr>
+        <tr><td data-i18n="pay.radar">Radar 5 éléments + Yin/Yang</td><td>✅</td><td>✅</td></tr>
+        <tr><td data-i18n="pay.summary">Bilan MTC résumé</td><td>✅</td><td>✅</td></tr>
+        <tr><td data-i18n="pay.tr">Traducteur</td><td data-i18n="pay.trFree">5/jour</td><td data-i18n="pay.trPaid">illimité</td></tr>
+        <tr><td data-i18n="pay.frame">Cadre herbo v1.1 intégral</td><td>❌</td><td>✅</td></tr>
+        <tr><td data-i18n="pay.plants">15 fiches de plantes</td><td>❌</td><td>✅</td></tr>
+        <tr><td data-i18n="pay.points">15 fiches de points</td><td>❌</td><td>✅</td></tr>
+        <tr><td data-i18n="pay.guide">Guide consultation</td><td>❌</td><td>✅</td></tr>
+        <tr><td data-i18n="pay.analysis">Analyse approfondie</td><td>❌</td><td>✅</td></tr>
+        <tr><td data-i18n="pay.pdf">Export PDF bilan MTC</td><td>❌</td><td>✅</td></tr>
+        <tr><td data-i18n="pay.updates">Mises à jour du cadre</td><td>❌</td><td>✅</td></tr>
+      </tbody>
+    </table>
+    <a id="stripeBtn" class="primary full" href="https://buy.stripe.com/REMPLACER_PAR_VOTRE_LIEN" target="_blank" rel="noopener" data-i18n="pay.btn">Débloquer pour 5 € (Stripe)</a>
+    <p class="notice" data-i18n="pay.after">Après paiement, Stripe vous redirige vers une page de succès. Le déblocage est local (stocké sur votre appareil).</p>
+    <div id="unlockStatus" class="notice"></div>
+  </div>
+</section>
+
+<section id="mtc" class="panel">
+  <div class="hero">
+    <p class="eyebrow" data-i18n="mtc.eyebrow">Espace MTC</p>
+    <h1 data-i18n="mtc.title">Exploration interactive de la MTC</h1>
+    <p class="notice" data-i18n="mtc.notice">Ce questionnaire explore des repères traditionnels et culturels. Il ne constitue pas un diagnostic, un traitement ou une recommandation médicale.</p>
+  </div>
+  <div class="card emergency">
+    <strong data-i18n="mtc.before">Avant de continuer</strong>
+    <p class="notice" data-i18n="mtc.beforeText">En cas de douleur thoracique, difficulté à respirer, perte de connaissance, saignement, confusion, pouls irrégulier ou idées suicidaires, consultez sans attendre ou appelez les urgences.</p>
+  </div>
+  <div class="card">
+    <h2 data-i18n="mtc.qTitle">Questionnaire MTC (23 questions)</h2>
+    <div id="questionsMtc"></div>
+    <button id="btnMtc" class="primary full" data-i18n="mtc.btn">Voir mes repères exploratoires</button>
+    <div id="mtcResultat"></div>
+  </div>
+  <div class="card" id="mtcVisual">
+    <h2 data-i18n="mtc.visualTitle">Visualisation</h2>
+    <div class="grid">
+      <div id="radarBox"><svg id="radar" viewBox="0 0 300 300" width="100%" height="300"></svg></div>
+      <div id="yinYangBox">
+        <p class="notice" data-i18n="mtc.yinYang">Équilibre Yin / Yang</p>
+        <div class="yy-bar"><div id="yyFill"></div></div>
+        <p class="notice"><span id="yyYin">Yin 50%</span> · <span id="yyYang">Yang 50%</span></p>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <h2 data-i18n="mtc.payTitle">Analyse approfondie & pack 5 €</h2>
+    <p class="notice" data-i18n="mtc.payNotice">L'analyse approfondie structurée (selon le cadre v1.1), les 15 fiches de plantes, les 15 fiches de points, le guide consultation et l'export PDF sont inclus dans le pack 5 €.</p>
+    <button id="btnAnalyse" class="primary full" data-i18n="mtc.analyseBtn">Générer mon analyse approfondie</button>
+    <div id="analyseResult"></div>
+  </div>
+  <div class="card" id="cadreCard">
+    <h2 data-i18n="cadre.title">Cadre d'analyse Lya — Herboristerie et acupuncture internationales v1.1</h2>
+    <div id="cadreLocked">
+      <p class="notice" data-i18n="cadre.locked">Contenu réservé au pack 5 €.</p>
+      <a class="primary full" href="https://buy.stripe.com/REMPLACER_PAR_VOTRE_LIEN" target="_blank" rel="noopener" data-i18n="cadre.unlock">Débloquer le cadre (5 €)</a>
+    </div>
+    <div id="cadreContent" hidden></div>
+  </div>
+  <div class="card">
+    <h2 data-i18n="mtc.refTitle">Repères traditionnels</h2>
+    <p class="notice" data-i18n="mtc.refText">Yin et Yang évoquent des dynamiques complémentaires. Le Qi décrit une notion traditionnelle de vitalité et de circulation. Les méridiens et les Cinq Mouvements sont des modèles symboliques, non des mesures médicales modernes.</p>
+    <p class="notice" data-i18n="mtc.refText2">Ces concepts ne permettent pas de déterminer un état de santé. Ne retardez jamais une consultation, un traitement prescrit ou un recours aux urgences.</p>
+  </div>
+</section>
+
+<section id="dossier" class="panel">
+  <div class="hero">
+    <p class="eyebrow" data-i18n="file.eyebrow">Information santé</p>
+    <h1 data-i18n="file.title">Dossier de consultation</h1>
+    <p class="notice" data-i18n="file.notice">Créez un dossier bilingue à télécharger et à montrer à un professionnel de santé.</p>
+  </div>
+  <div class="card">
+    <h2 data-i18n="file.bilingual">Dossier bilingue</h2>
+    <h3 data-i18n="file.q1">1. Où avez-vous mal ?</h3>
+    <div class="choice-grid" id="painRegions">
+      <label class="choice"><input type="checkbox" value="Tête"><span data-i18n="zone.head">Tête</span></label>
+      <label class="choice"><input type="checkbox" value="Cou / nuque"><span data-i18n="zone.neck">Cou / nuque</span></label>
+      <label class="choice"><input type="checkbox" value="Poitrine"><span data-i18n="zone.chest">Poitrine</span></label>
+      <label class="choice"><input type="checkbox" value="Ventre"><span data-i18n="zone.belly">Ventre</span></label>
+      <label class="choice"><input type="checkbox" value="Dos"><span data-i18n="zone.back">Dos</span></label>
+      <label class="choice"><input type="checkbox" value="Bras / main"><span data-i18n="zone.arm">Bras / main</span></label>
+      <label class="choice"><input type="checkbox" value="Jambe / pied"><span data-i18n="zone.leg">Jambe / pied</span></label>
+      <label class="choice"><input type="checkbox" value="Autre"><span data-i18n="zone.other">Autre</span></label>
+    </div>
+    <label for="painIntensity" data-i18n="file.intensity">Intensité de 0 à 10</label>
+    <select id="painIntensity"><option value="">—</option></select>
+    <label for="painDuration" data-i18n="file.duration">Depuis quand ?</label>
+    <select id="painDuration">
+      <option value="">—</option>
+      <option>Quelques minutes</option>
+      <option>Quelques heures</option>
+      <option>Depuis hier</option>
+      <option>Quelques jours</option>
+      <option>Plusieurs semaines</option>
+      <option>Plusieurs mois</option>
+    </select>
+    <label for="painType" data-i18n="file.type">Type de douleur</label>
+    <select id="painType">
+      <option value="">—</option>
+      <option>Brûlure</option>
+      <option>Piqûre / douleur aiguë</option>
+      <option>Battement / pulsation</option>
+      <option>Pression / serrement</option>
+      <option>Tiraillement</option>
+      <option>Engourdissement</option>
+      <option>Autre</option>
+    </select>
+    <label for="painWords" data-i18n="file.words">Vos mots exacts</label>
+    <textarea id="painWords" placeholder="Décrivez avec vos propres mots"></textarea>
+    <label for="patientLanguage" data-i18n="file.patientLang">Langue du patient</label>
+    <select id="patientLanguage"></select>
+    <label for="doctorLanguage" data-i18n="file.doctorLang">Langue du médecin</label>
+    <select id="doctorLanguage"></select>
+    <button id="makePainPdf" class="primary full" data-i18n="file.make">Créer et télécharger le dossier PDF</button>
+    <div id="painPdfStatus" class="notice"></div>
+    <div id="commentBox" hidden>
+      <p class="notice" data-i18n="file.commentText">Votre PDF est téléchargé. Vous pouvez noter et commenter cette consultation.</p>
+      <div class="grid">
+        <button id="btnRate" class="secondary" data-i18n="file.rate">⭐ Noter</button>
+        <button id="btnComment" class="secondary" data-i18n="file.comment">💬 Commenter</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="aide" class="panel">
+  <div class="hero">
+    <p class="eyebrow" data-i18n="help.eyebrow">Accès aux soins</p>
+    <h1 data-i18n="help.title">Trouver le bon interlocuteur</h1>
+    <p class="notice" data-i18n="help.notice">La géolocalisation est optionnelle et nécessite votre autorisation. Les horaires proviennent d'OpenStreetMap et peuvent être incomplets.</p>
+  </div>
+  <div class="card">
+    <button id="btnLocate" class="primary full" data-i18n="help.locate">Me localiser</button>
+    <div id="geoStatus" class="notice"></div>
+    <div id="geoError" class="notice error"></div>
+    <div class="grid">
+      <button class="secondary" data-type="pharmacy" data-i18n="help.pharm">Pharmacies proches</button>
+      <button class="secondary" data-type="doctor" data-i18n="help.doctor">Médecins proches</button>
+      <button class="secondary" data-type="hospital" data-i18n="help.hospital">Hôpitaux / urgences</button>
+    </div>
+    <div id="geoResults"></div>
+    <label for="service" data-i18n="help.service">Recherche par ville ou adresse</label>
+    <select id="service">
+      <option value="pharmacy" data-i18n="help.pharm1">Pharmacie</option>
+      <option value="doctor" data-i18n="help.doctor1">Médecin / centre de santé</option>
+      <option value="hospital" data-i18n="help.hospital1">Hôpital / urgences</option>
+    </select>
+    <input id="place" placeholder="Ex. Saint-Étienne">
+    <button id="searchPlace" class="primary full" data-i18n="help.search">Rechercher sur la carte</button>
+  </div>
+  <div class="card emergency">
+    <h2 data-i18n="help.emergency">Numéros d'urgence</h2>
+    <label for="country" data-i18n="help.country">Pays</label>
+    <select id="country">
+      <option value="FR">France</option><option value="SN">Sénégal</option><option value="MA">Maroc</option>
+      <option value="ML">Mali</option><option value="CI">Côte d'Ivoire</option><option value="CM">Cameroun</option>
+      <option value="TR">Turquie</option><option value="KE">Kenya</option><option value="TZ">Tanzanie</option>
+      <option value="INT">Autre international</option>
+    </select>
+    <div id="emergencyNumbers" class="notice"></div>
+  </div>
+</section>
+
+</main>
+<p class="footer" data-i18n="footer.legal">Prototype éducatif. Lya n'est pas un dispositif médical. Les contenus doivent être vérifiés et les traductions relues avant toute diffusion.</p>
+</div>
+
+
+  <script>
+"use strict";
+/* ============================================================
+   Lya — Bloc données : i18n + MTC
+   ============================================================ */
+
+const I18N = {
+fr:{
+ tagline:"Santé bien-être, dans votre langue",
+ "tab.home":"Accueil","tab.phrase":"Phrase médecin","tab.translate":"Traducteur","tab.mtc":"MTC","tab.file":"Dossier PDF","tab.help":"Aide & urgences",
+ "home.eyebrow":"Un espace pour vous","home.title":"Bonjour. Comment pouvons-nous vous aider ?",
+ "home.notice":"Lya vous aide à décrire une situation, préparer une phrase pour un professionnel et trouver des repères. Elle ne pose pas de diagnostic et ne remplace pas un professionnel de santé.",
+ "home.urgentTitle":"Besoin d'une aide urgente ?","home.urgentText":"En cas de douleur thoracique, difficulté à respirer, perte de connaissance, convulsions, saignement abondant, confusion ou idées suicidaires, appelez immédiatement les urgences.",
+ "home.urgentBtn":"Voir les consignes d'urgence","home.footer":"Lya informe et oriente. Elle ne diagnostique pas, ne prescrit pas et ne remplace jamais les services d'urgence.",
+ "tile.phrase":"Phrase médecin","tile.phraseSub":"Expliquer ma situation","tile.translate":"Traducteur","tile.translateSub":"Écrire, dicter, écouter",
+ "tile.mtc":"MTC explorative","tile.mtcSub":"Repères traditionnels","tile.file":"Dossier PDF","tile.fileSub":"Préparer une consultation",
+ "tile.help":"Aide & urgences","tile.helpSub":"Pharmacie, médecin, hôpital","tile.unlock":"Débloquer le pack 5 €","tile.unlockSub":"Cadre herbo + fiches + analyse",
+ "phrase.eyebrow":"Communication","phrase.title":"Phrase pour le médecin","phrase.notice":"Répondez aux questions utiles, puis obtenez une phrase claire dans les deux langues, l'une sous l'autre.",
+ "phrase.patientLang":"Ma langue","phrase.doctorLang":"Langue du médecin","phrase.free":"Question personnelle (facultatif, une par ligne)",
+ "phrase.create":"Créer ma phrase","phrase.speakPatient":"🔊 Écouter ma langue","phrase.speakDoctor":"🔊 Écouter la traduction",
+ "phrase.source":"Phrase source","phrase.translation":"Traduction",
+ "tr.eyebrow":"Traduction et voix","tr.title":"Traducteur","tr.notice":"Traduisez une phrase, écoutez-la ou dictez-la. 5 essais gratuits par jour. Débloquez l'illimité pour 5 €.",
+ "tr.src":"Ma langue","tr.dst":"Langue souhaitée","tr.text":"Texte à traduire","tr.translate":"Traduire","tr.speakSrc":"🔊 Écouter ma phrase","tr.speakDst":"🔊 Écouter la traduction",
+ "tr.placeholder":"La traduction apparaîtra ici.","tr.copy":"Copier la traduction","tr.warning":"La traduction automatique peut contenir des erreurs. En cas d'urgence, appelez directement les secours.",
+ "pay.title":"Pack 5 € — déblocage unique","pay.feature":"Fonctionnalité","pay.free":"Gratuit","pay.paid":"5 €",
+ "pay.q":"Questionnaire MTC (23 q)","pay.radar":"Radar 5 éléments + Yin/Yang","pay.summary":"Bilan MTC résumé","pay.tr":"Traducteur","pay.trFree":"5/jour","pay.trPaid":"illimité",
+ "pay.frame":"Cadre herbo v1.1 intégral","pay.plants":"15 fiches de plantes","pay.points":"15 fiches de points","pay.guide":"Guide consultation","pay.analysis":"Analyse approfondie","pay.pdf":"Export PDF bilan MTC","pay.updates":"Mises à jour du cadre",
+ "pay.btn":"Débloquer pour 5 € (Stripe)","pay.after":"Après paiement, Stripe vous redirige vers une page de succès. Le déblocage est local.",
+ "mtc.eyebrow":"Espace MTC","mtc.title":"Exploration interactive de la MTC","mtc.notice":"Ce questionnaire explore des repères traditionnels et culturels. Il ne constitue pas un diagnostic, un traitement ou une recommandation médicale.",
+ "mtc.before":"Avant de continuer","mtc.beforeText":"En cas de douleur thoracique, difficulté à respirer, perte de connaissance, saignement, confusion, pouls irrégulier ou idées suicidaires, consultez sans attendre ou appelez les urgences.",
+ "mtc.qTitle":"Questionnaire MTC (23 questions)","mtc.btn":"Voir mes repères exploratoires","mtc.visualTitle":"Visualisation","mtc.yinYang":"Équilibre Yin / Yang",
+ "mtc.payTitle":"Analyse approfondie & pack 5 €","mtc.payNotice":"L'analyse approfondie structurée (selon le cadre v1.1), les 15 fiches de plantes, les 15 fiches de points, le guide consultation et l'export PDF sont inclus dans le pack 5 €.",
+ "mtc.analyseBtn":"Générer mon analyse approfondie","mtc.refTitle":"Repères traditionnels",
+ "mtc.refText":"Yin et Yang évoquent des dynamiques complémentaires. Le Qi décrit une notion traditionnelle de vitalité et de circulation. Les méridiens et les Cinq Mouvements sont des modèles symboliques, non des mesures médicales modernes.",
+ "mtc.refText2":"Ces concepts ne permettent pas de déterminer un état de santé. Ne retardez jamais une consultation, un traitement prescrit ou un recours aux urgences.",
+ "cadre.title":"Cadre d'analyse Lya — Herboristerie et acupuncture internationales v1.1","cadre.locked":"Contenu réservé au pack 5 €.","cadre.unlock":"Débloquer le cadre (5 €)",
+ "file.eyebrow":"Information santé","file.title":"Dossier de consultation","file.notice":"Créez un dossier bilingue à télécharger et à montrer à un professionnel de santé.",
+ "file.bilingual":"Dossier bilingue","file.q1":"1. Où avez-vous mal ?","file.intensity":"Intensité de 0 à 10","file.duration":"Depuis quand ?","file.type":"Type de douleur","file.words":"Vos mots exacts",
+ "file.patientLang":"Langue du patient","file.doctorLang":"Langue du médecin","file.make":"Créer et télécharger le dossier PDF",
+ "file.commentText":"Votre PDF est téléchargé. Vous pouvez noter et commenter cette consultation.","file.rate":"⭐ Noter","file.comment":"💬 Commenter",
+ "help.eyebrow":"Accès aux soins","help.title":"Trouver le bon interlocuteur","help.notice":"La géolocalisation est optionnelle et nécessite votre autorisation. Les horaires proviennent d'OpenStreetMap et peuvent être incomplets.",
+ "help.locate":"Me localiser","help.pharm":"Pharmacies proches","help.doctor":"Médecins proches","help.hospital":"Hôpitaux / urgences","help.service":"Recherche par ville ou adresse",
+ "help.pharm1":"Pharmacie","help.doctor1":"Médecin / centre de santé","help.hospital1":"Hôpital / urgences","help.search":"Rechercher sur la carte","help.emergency":"Numéros d'urgence","help.country":"Pays",
+ "zone.head":"Tête","zone.neck":"Cou / nuque","zone.chest":"Poitrine","zone.belly":"Ventre","zone.back":"Dos","zone.arm":"Bras / main","zone.leg":"Jambe / pied","zone.other":"Autre",
+ "footer.legal":"Prototype éducatif. Lya n'est pas un dispositif médical. Les contenus doivent être vérifiés et les traductions relues avant toute diffusion.",
+ "sec.douleur":"Douleur","sec.fievre":"Fièvre et infection","sec.digestion":"Digestion","sec.respiration":"Respiration","sec.coeur":"Cœur et circulation","sec.neuro":"Neurologie","sec.grossesse":"Grossesse et gynécologie","sec.antecedents":"Antécédents","sec.allergies":"Allergies","sec.medicaments":"Médicaments","sec.mode":"Mode de vie","sec.urgences":"Urgences et sécurité",
+ "q.douleur.zone":"Où avez-vous mal ?","q.douleur.duree":"Depuis quand ?","q.douleur.intensite":"Intensité de 0 à 10","q.douleur.type":"Type de douleur","q.douleur.irradiation":"La douleur irradie-t-elle ?","q.douleur.aggrave":"Qu'est-ce qui l'aggrave ?","q.douleur.soulage":"Qu'est-ce qui la soulage ?","q.douleur.evol":"Évolution",
+ "q.fievre.temp":"Température mesurée (°C)","q.fievre.duree":"Depuis quand ?","q.fievre.frissons":"Frissons ?","q.fievre.sueurs":"Sueurs ?","q.fievre.toux":"Toux ?","q.fievre.gorge":"Mal de gorge ?","q.fievre.courbatures":"Courbatures ?","q.fievre.voyage":"Voyage récent ?",
+ "q.digestion.nausee":"Nausées ?","q.digestion.vomi":"Vomissements ?","q.digestion.diarrhee":"Diarrhée ?","q.digestion.constip":"Constipation ?","q.digestion.ballon":"Ballonnements ?","q.digestion.douleur":"Douleur abdominale ?","q.digestion.appetit":"Appétit ?","q.digestion.poids":"Perte de poids récente ?","q.digestion.sang":"Sang dans les selles ?",
+ "q.respiration.essouff":"Essoufflement ?","q.respiration.toux":"Toux ?","q.respiration.sifflement":"Sifflements ?","q.respiration.douleur":"Douleur thoracique ?","q.respiration.expectoration":"Expectorations ?","q.respiration.tabac":"Tabac ?","q.respiration.duree":"Depuis quand ?",
+ "q.coeur.douleur":"Douleur thoracique ?","q.coeur.palpitations":"Palpitations ?","q.coeur.malaise":"Malaise ?","q.coeur.jambes":"Jambes gonflées ?","q.coeur.essouff":"Essoufflement à l'effort ?","q.coeur.tension":"Tension artérielle connue ?","q.coeur.antec":"Antécédents cardiaques ?",
+ "q.neuro.cephalee":"Maux de tête ?","q.neuro.vertige":"Vertiges ?","q.neuro.faiblesse":"Faiblesse d'un côté ?","q.neuro.parole":"Trouble de la parole ?","q.neuro.sensib":"Troubles de la sensibilité ?","q.neuro.vision":"Troubles visuels ?","q.neuro.convuls":"Convulsions ?","q.neuro.mem":"Troubles de mémoire / confusion ?",
+ "q.grossesse.enceinte":"Êtes-vous enceinte ?","q.grossesse.allait":"Allaitement ?","q.grossesse.regles":"Règles ?","q.grossesse.douleur":"Douleur pelvienne ?","q.grossesse.perte":"Pertes vaginales ?","q.grossesse.contraception":"Contraception ?","q.grossesse.anteced":"Antécédents gynécologiques ?",
+ "q.antecedents.diabete":"Diabète ?","q.antecedents.hypertension":"Hypertension ?","q.antecedents.asthme":"Asthme ?","q.antecedents.cardio":"Maladie cardiaque ?","q.antecedents.cancer":"Cancer ?","q.antecedents.chirurgie":"Chirurgies ?","q.antecedents.famille":"Maladies familiales ?","q.antecedents.autre":"Autre maladie chronique ?",
+ "q.allergies.medic":"Allergie médicamenteuse ?","q.allergies.alim":"Allergie alimentaire ?","q.allergies.autre":"Autre allergie ?","q.allergies.reaction":"Type de réaction ?",
+ "q.medicaments.actuel":"Médicaments actuels ?","q.medicaments.dose":"Doses ?","q.medicaments.duree":"Depuis quand ?","q.medicaments.automed":"Automédication ?","q.medicaments.plantes":"Plantes / compléments ?","q.medicaments.effet":"Effets indésirables ?","q.medicaments.observance":"Observance ?",
+ "q.mode.tabac":"Tabac ?","q.mode.alcool":"Alcool ?","q.mode.activite":"Activité physique ?","q.mode.sommeil":"Sommeil ?","q.mode.stress":"Stress ?","q.mode.alim":"Alimentation ?",
+ "q.urgences.danger":"Êtes-vous en danger immédiat ?","q.urgences.suicide":"Idées suicidaires ?","q.urgences.violence":"Violence subie ?","q.urgences.isolement":"Isolement ?","q.urgences.logement":"Logement stable ?","q.urgences.aide":"Besoin d'aide sociale ?"
+},
+en:{
+ tagline:"Health & wellbeing, in your language",
+ "tab.home":"Home","tab.phrase":"Doctor phrase","tab.translate":"Translator","tab.mtc":"TCM","tab.file":"PDF file","tab.help":"Help & emergency",
+ "home.eyebrow":"A space for you","home.title":"Hello. How can we help you?",
+ "home.notice":"Lya helps you describe a situation, prepare a phrase for a professional and find guidance. It does not diagnose and does not replace a healthcare professional.",
+ "home.urgentTitle":"Need urgent help?","home.urgentText":"In case of chest pain, difficulty breathing, loss of consciousness, seizures, heavy bleeding, confusion or suicidal thoughts, call emergency services immediately.",
+ "home.urgentBtn":"See emergency instructions","home.footer":"Lya informs and guides. It does not diagnose, prescribe or replace emergency services.",
+ "tile.phrase":"Doctor phrase","tile.phraseSub":"Explain my situation","tile.translate":"Translator","tile.translateSub":"Write, dictate, listen",
+ "tile.mtc":"Explore TCM","tile.mtcSub":"Traditional landmarks","tile.file":"PDF file","tile.fileSub":"Prepare a consultation",
+ "tile.help":"Help & emergency","tile.helpSub":"Pharmacy, doctor, hospital","tile.unlock":"Unlock the €5 pack","tile.unlockSub":"Herbal frame + sheets + analysis",
+ "phrase.eyebrow":"Communication","phrase.title":"Phrase for the doctor","phrase.notice":"Answer the useful questions, then get a clear phrase in both languages, one below the other.",
+ "phrase.patientLang":"My language","phrase.doctorLang":"Doctor's language","phrase.free":"Personal question (optional, one per line)",
+ "phrase.create":"Create my phrase","phrase.speakPatient":"🔊 Listen in my language","phrase.speakDoctor":"🔊 Listen to translation",
+ "phrase.source":"Source phrase","phrase.translation":"Translation",
+ "tr.eyebrow":"Translation and voice","tr.title":"Translator","tr.notice":"Translate a phrase, listen to it or dictate it. 5 free tries per day. Unlock unlimited for €5.",
+ "tr.src":"My language","tr.dst":"Target language","tr.text":"Text to translate","tr.translate":"Translate","tr.speakSrc":"🔊 Listen to my phrase","tr.speakDst":"🔊 Listen to translation",
+ "tr.placeholder":"The translation will appear here.","tr.copy":"Copy translation","tr.warning":"Automatic translation may contain errors. In an emergency, call emergency services directly.",
+ "pay.title":"€5 pack — one-time unlock","pay.feature":"Feature","pay.free":"Free","pay.paid":"€5",
+ "pay.q":"TCM questionnaire (23 q)","pay.radar":"5-element radar + Yin/Yang","pay.summary":"TCM summary","pay.tr":"Translator","pay.trFree":"5/day","pay.trPaid":"unlimited",
+ "pay.frame":"Full herbal frame v1.1","pay.plants":"15 plant sheets","pay.points":"15 point sheets","pay.guide":"Consultation guide","pay.analysis":"In-depth analysis","pay.pdf":"TCM PDF export","pay.updates":"Frame updates",
+ "pay.btn":"Unlock for €5 (Stripe)","pay.after":"After payment, Stripe redirects you to a success page. Unlock is local.",
+ "mtc.eyebrow":"TCM space","mtc.title":"Interactive TCM exploration","mtc.notice":"This questionnaire explores traditional and cultural landmarks. It is not a diagnosis, treatment or medical recommendation.",
+ "mtc.before":"Before continuing","mtc.beforeText":"In case of chest pain, difficulty breathing, loss of consciousness, bleeding, confusion, irregular pulse or suicidal thoughts, seek care without delay or call emergency services.",
+ "mtc.qTitle":"TCM questionnaire (23 questions)","mtc.btn":"See my exploratory results","mtc.visualTitle":"Visualisation","mtc.yinYang":"Yin / Yang balance",
+ "mtc.payTitle":"In-depth analysis & €5 pack","mtc.payNotice":"The structured in-depth analysis (per frame v1.1), 15 plant sheets, 15 point sheets, the consultation guide and PDF export are included in the €5 pack.",
+ "mtc.analyseBtn":"Generate my in-depth analysis","mtc.refTitle":"Traditional landmarks",
+ "mtc.refText":"Yin and Yang evoke complementary dynamics. Qi describes a traditional notion of vitality and circulation. Meridians and the Five Movements are symbolic models, not modern medical measurements.",
+ "mtc.refText2":"These concepts cannot determine a health status. Never delay a consultation, a prescribed treatment or emergency care.",
+ "cadre.title":"Lya analysis frame — International herbalism and acupuncture v1.1","cadre.locked":"Content reserved for the €5 pack.","cadre.unlock":"Unlock the frame (€5)",
+ "file.eyebrow":"Health information","file.title":"Consultation file","file.notice":"Create a bilingual file to download and show to a healthcare professional.",
+ "file.bilingual":"Bilingual file","file.q1":"1. Where does it hurt?","file.intensity":"Intensity from 0 to 10","file.duration":"Since when?","file.type":"Type of pain","file.words":"Your exact words",
+ "file.patientLang":"Patient's language","file.doctorLang":"Doctor's language","file.make":"Create and download the PDF file",
+ "file.commentText":"Your PDF is downloaded. You can rate and comment on this consultation.","file.rate":"⭐ Rate","file.comment":"💬 Comment",
+ "help.eyebrow":"Access to care","help.title":"Find the right contact","help.notice":"Geolocation is optional and requires your permission. Opening hours come from OpenStreetMap and may be incomplete.",
+ "help.locate":"Locate me","help.pharm":"Nearby pharmacies","help.doctor":"Nearby doctors","help.hospital":"Hospitals / emergency","help.service":"Search by city or address",
+ "help.pharm1":"Pharmacy","help.doctor1":"Doctor / health centre","help.hospital1":"Hospital / emergency","help.search":"Search on the map","help.emergency":"Emergency numbers","help.country":"Country",
+ "zone.head":"Head","zone.neck":"Neck","zone.chest":"Chest","zone.belly":"Stomach","zone.back":"Back","zone.arm":"Arm / hand","zone.leg":"Leg / foot","zone.other":"Other",
+ "footer.legal":"Educational prototype. Lya is not a medical device. Content must be verified and translations proofread before distribution.",
+ "sec.douleur":"Pain","sec.fievre":"Fever and infection","sec.digestion":"Digestion","sec.respiration":"Breathing","sec.coeur":"Heart and circulation","sec.neuro":"Neurology","sec.grossesse":"Pregnancy and gynaecology","sec.antecedents":"Medical history","sec.allergies":"Allergies","sec.medicaments":"Medications","sec.mode":"Lifestyle","sec.urgences":"Emergency and safety",
+ "q.douleur.zone":"Where does it hurt?","q.douleur.duree":"Since when?","q.douleur.intensite":"Intensity from 0 to 10","q.douleur.type":"Type of pain","q.douleur.irradiation":"Does the pain radiate?","q.douleur.aggrave":"What makes it worse?","q.douleur.soulage":"What relieves it?","q.douleur.evol":"Evolution",
+ "q.fievre.temp":"Measured temperature (°C)","q.fievre.duree":"Since when?","q.fievre.frissons":"Chills?","q.fievre.sueurs":"Sweating?","q.fievre.toux":"Cough?","q.fievre.gorge":"Sore throat?","q.fievre.courbatures":"Aching muscles?","q.fievre.voyage":"Recent travel?",
+ "q.digestion.nausee":"Nausea?","q.digestion.vomi":"Vomiting?","q.digestion.diarrhee":"Diarrhoea?","q.digestion.constip":"Constipation?","q.digestion.ballon":"Bloating?","q.digestion.douleur":"Abdominal pain?","q.digestion.appetit":"Appetite?","q.digestion.poids":"Recent weight loss?","q.digestion.sang":"Blood in stools?",
+ "q.respiration.essouff":"Shortness of breath?","q.respiration.toux":"Cough?","q.respiration.sifflement":"Wheezing?","q.respiration.douleur":"Chest pain?","q.respiration.expectoration":"Sputum?","q.respiration.tabac":"Smoking?","q.respiration.duree":"Since when?",
+ "q.coeur.douleur":"Chest pain?","q.coeur.palpitations":"Palpitations?","q.coeur.malaise":"Fainting?","q.coeur.jambes":"Swollen legs?","q.coeur.essouff":"Shortness of breath on exertion?","q.coeur.tension":"Known blood pressure?","q.coeur.antec":"Cardiac history?",
+ "q.neuro.cephalee":"Headaches?","q.neuro.vertige":"Dizziness?","q.neuro.faiblesse":"Weakness on one side?","q.neuro.parole":"Speech difficulty?","q.neuro.sensib":"Sensory changes?","q.neuro.vision":"Visual changes?","q.neuro.convuls":"Seizures?","q.neuro.mem":"Memory / confusion?",
+ "q.grossesse.enceinte":"Are you pregnant?","q.grossesse.allait":"Breastfeeding?","q.grossesse.regles":"Periods?","q.grossesse.douleur":"Pelvic pain?","q.grossesse.perte":"Vaginal discharge?","q.grossesse.contraception":"Contraception?","q.grossesse.anteced":"Gynaecological history?",
+ "q.antecedents.diabete":"Diabetes?","q.antecedents.hypertension":"Hypertension?","q.antecedents.asthme":"Asthma?","q.antecedents.cardio":"Heart disease?","q.antecedents.cancer":"Cancer?","q.antecedents.chirurgie":"Surgeries?","q.antecedents.famille":"Family diseases?","q.antecedents.autre":"Other chronic disease?",
+ "q.allergies.medic":"Drug allergy?","q.allergies.alim":"Food allergy?","q.allergies.autre":"Other allergy?","q.allergies.reaction":"Reaction type?",
+ "q.medicaments.actuel":"Current medications?","q.medicaments.dose":"Doses?","q.medicaments.duree":"Since when?","q.medicaments.automed":"Self-medication?","q.medicaments.plantes":"Plants / supplements?","q.medicaments.effet":"Side effects?","q.medicaments.observance":"Adherence?",
+ "q.mode.tabac":"Smoking?","q.mode.alcool":"Alcohol?","q.mode.activite":"Physical activity?","q.mode.sommeil":"Sleep?","q.mode.stress":"Stress?","q.mode.alim":"Diet?",
+ "q.urgences.danger":"Are you in immediate danger?","q.urgences.suicide":"Suicidal thoughts?","q.urgences.violence":"Violence?","q.urgences.isolement":"Isolation?","q.urgences.logement":"Stable housing?","q.urgences.aide":"Social support needed?"
+},
+es:{
+ tagline:"Salud y bienestar, en tu idioma",
+ "tab.home":"Inicio","tab.phrase":"Frase médico","tab.translate":"Traductor","tab.mtc":"MTC","tab.file":"Dossier PDF","tab.help":"Ayuda y urgencias",
+ "home.eyebrow":"Un espacio para ti","home.title":"Hola. ¿Cómo podemos ayudarte?",
+ "home.notice":"Lya te ayuda a describir una situación, preparar una frase para un profesional y encontrar referencias. No diagnostica ni sustituye a un profesional de salud.",
+ "home.urgentTitle":"¿Necesitas ayuda urgente?","home.urgentText":"En caso de dolor torácico, dificultad para respirar, pérdida de conocimiento, convulsiones, sangrado abundante, confusión o ideas suicidas, llama inmediatamente a emergencias.",
+ "home.urgentBtn":"Ver instrucciones de emergencia","home.footer":"Lya informa y orienta. No diagnostica, no receta y nunca sustituye a los servicios de emergencia.",
+ "tile.phrase":"Frase médico","tile.phraseSub":"Explicar mi situación","tile.translate":"Traductor","tile.translateSub":"Escribir, dictar, escuchar",
+ "tile.mtc":"Explorar la MTC","tile.mtcSub":"Referencias tradicionales","tile.file":"Dossier PDF","tile.fileSub":"Preparar una consulta",
+ "tile.help":"Ayuda y urgencias","tile.helpSub":"Farmacia, médico, hospital","tile.unlock":"Desbloquear el pack 5 €","tile.unlockSub":"Marco herbo + fichas + análisis",
+ "phrase.eyebrow":"Comunicación","phrase.title":"Frase para el médico","phrase.notice":"Responde a las preguntas útiles y obtén una frase clara en los dos idiomas, una debajo de la otra.",
+ "phrase.patientLang":"Mi idioma","phrase.doctorLang":"Idioma del médico","phrase.free":"Pregunta personal (opcional, una por línea)",
+ "phrase.create":"Crear mi frase","phrase.speakPatient":"🔊 Escuchar en mi idioma","phrase.speakDoctor":"🔊 Escuchar la traducción",
+ "phrase.source":"Frase fuente","phrase.translation":"Traducción",
+ "tr.eyebrow":"Traducción y voz","tr.title":"Traductor","tr.notice":"Traduce una frase, escúchala o dÍctala. 5 intentos gratis al día. Desbloquea ilimitado por 5 €.",
+ "tr.src":"Mi idioma","tr.dst":"Idioma deseado","tr.text":"Texto a traducir","tr.translate":"Traducir","tr.speakSrc":"🔊 Escuchar mi frase","tr.speakDst":"🔊 Escuchar la traducción",
+ "tr.placeholder":"La traducción aparecerá aquí.","tr.copy":"Copiar traducción","tr.warning":"La traducción automática puede contener errores. En caso de urgencia, llama directamente a emergencias.",
+ "pay.title":"Pack 5 € — desbloqueo único","pay.feature":"Función","pay.free":"Gratis","pay.paid":"5 €",
+ "pay.q":"Cuestionario MTC (23 p)","pay.radar":"Radar 5 elementos + Yin/Yang","pay.summary":"Resumen MTC","pay.tr":"Traductor","pay.trFree":"5/día","pay.trPaid":"ilimitado",
+ "pay.frame":"Marco herbo v1.1 completo","pay.plants":"15 fichas de plantas","pay.points":"15 fichas de puntos","pay.guide":"Guía de consulta","pay.analysis":"Análisis en profundidad","pay.pdf":"Exportar PDF MTC","pay.updates":"Actualizaciones del marco",
+ "pay.btn":"Desbloquear por 5 € (Stripe)","pay.after":"Tras el pago, Stripe te redirige a una página de éxito. El desbloqueo es local.",
+ "mtc.eyebrow":"Espacio MTC","mtc.title":"Exploración interactiva de la MTC","mtc.notice":"Este cuestionario explora referencias tradicionales y culturales. No constituye un diagnóstico, tratamiento ni recomendación médica.",
+ "mtc.before":"Antes de continuar","mtc.beforeText":"En caso de dolor torácico, dificultad para respirar, pérdida de conocimiento, sangrado, confusión, pulso irregular o ideas suicidas, consulta sin demora o llama a emergencias.",
+ "mtc.qTitle":"Cuestionario MTC (23 preguntas)","mtc.btn":"Ver mis referencias exploratorias","mtc.visualTitle":"Visualización","mtc.yinYang":"Equilibrio Yin / Yang",
+ "mtc.payTitle":"Análisis en profundidad y pack 5 €","mtc.payNotice":"El análisis estructurado (según el marco v1.1), las 15 fichas de plantas, las 15 fichas de puntos, la guía de consulta y la exportación PDF están incluidos en el pack 5 €.",
+ "mtc.analyseBtn":"Generar mi análisis en profundidad","mtc.refTitle":"Referencias tradicionales",
+ "mtc.refText":"Yin y Yang evocan dinámicas complementarias. El Qi describe una noción tradicional de vitalidad y circulación. Los meridianos y los Cinco Movimientos son modelos simbólicos, no medidas médicas modernas.",
+ "mtc.refText2":"Estos conceptos no permiten determinar un estado de salud. Nunca retrase una consulta, un tratamiento prescrito o una urgencia.",
+ "cadre.title":"Marco de análisis Lya — Herboristería y acupuntura internacionales v1.1","cadre.locked":"Contenido reservado al pack 5 €.","cadre.unlock":"Desbloquear el marco (5 €)",
+ "file.eyebrow":"Información de salud","file.title":"Dossier de consulta","file.notice":"Crea un dossier bilingüe para descargar y mostrar a un profesional de salud.",
+ "file.bilingual":"Dossier bilingüe","file.q1":"1. ¿Dónde le duele?","file.intensity":"Intensidad de 0 a 10","file.duration":"¿Desde cuándo?","file.type":"Tipo de dolor","file.words":"Sus palabras exactas",
+ "file.patientLang":"Idioma del paciente","file.doctorLang":"Idioma del médico","file.make":"Crear y descargar el dossier PDF",
+ "file.commentText":"Su PDF está descargado. Puede valorar y comentar esta consulta.","file.rate":"⭐ Valorar","file.comment":"💬 Comentar",
+ "help.eyebrow":"Acceso a la atención","help.title":"Encontrar al interlocutor adecuado","help.notice":"La geolocalización es opcional y requiere su permiso. Los horarios provienen de OpenStreetMap y pueden estar incompletos.",
+ "help.locate":"Localizarme","help.pharm":"Farmacias cercanas","help.doctor":"Médicos cercanos","help.hospital":"Hospitales / urgencias","help.service":"Buscar por ciudad o dirección",
+ "help.pharm1":"Farmacia","help.doctor1":"Médico / centro de salud","help.hospital1":"Hospital / urgencias","help.search":"Buscar en el mapa","help.emergency":"Números de emergencia","help.country":"País",
+ "zone.head":"Cabeza","zone.neck":"Cuello","zone.chest":"Pecho","zone.belly":"Vientre","zone.back":"Espalda","zone.arm":"Brazo / mano","zone.leg":"Pierna / pie","zone.other":"Otro",
+ "footer.legal":"Prototipo educativo. Lya no es un dispositivo médico. Los contenidos deben verificarse y las traducciones revisarse antes de su difusión.",
+ "sec.douleur":"Dolor","sec.fievre":"Fiebre e infección","sec.digestion":"Digestión","sec.respiration":"Respiración","sec.coeur":"Corazón y circulación","sec.neuro":"Neurología","sec.grossesse":"Embarazo y ginecología","sec.antecedents":"Antecedentes","sec.allergies":"Alergias","sec.medicaments":"Medicamentos","sec.mode":"Estilo de vida","sec.urgences":"Urgencias y seguridad",
+ "q.douleur.zone":"¿Dónde le duele?","q.douleur.duree":"¿Desde cuándo?","q.douleur.intensite":"Intensidad de 0 a 10","q.douleur.type":"Tipo de dolor","q.douleur.irradiation":"¿El dolor irradia?","q.douleur.aggrave":"¿Qué lo empeora?","q.douleur.soulage":"¿Qué lo alivia?","q.douleur.evol":"Evolución",
+ "q.fievre.temp":"Temperatura medida (°C)","q.fievre.duree":"¿Desde cuándo?","q.fievre.frissons":"¿Escalofríos?","q.fievre.sueurs":"¿Sudoración?","q.fievre.toux":"¿Tos?","q.fievre.gorge":"¿Dolor de garganta?","q.fievre.courbatures":"¿Dolores musculares?","q.fievre.voyage":"¿Viaje reciente?",
+ "q.digestion.nausee":"¿Náuseas?","q.digestion.vomi":"¿Vómitos?","q.digestion.diarrhee":"¿Diarrea?","q.digestion.constip":"¿Estreñimiento?","q.digestion.ballon":"¿Hinchazón?","q.digestion.douleur":"¿Dolor abdominal?","q.digestion.appetit":"¿Apetito?","q.digestion.poids":"¿Pérdida de peso reciente?","q.digestion.sang":"¿Sangre en las heces?",
+ "q.respiration.essouff":"¿Dificultad para respirar?","q.respiration.toux":"¿Tos?","q.respiration.sifflement":"¿Sibilancias?","q.respiration.douleur":"¿Dolor torácico?","q.respiration.expectoration":"¿Esputos?","q.respiration.tabac":"¿Tabaco?","q.respiration.duree":"¿Desde cuándo?",
+ "q.coeur.douleur":"¿Dolor torácico?","q.coeur.palpitations":"¿Palpitaciones?","q.coeur.malaise":"¿Desmayo?","q.coeur.jambes":"¿Piernas hinchadas?","q.coeur.essouff":"¿Dificultad para respirar al esfuerzo?","q.coeur.tension":"¿Tensión arterial conocida?","q.coeur.antec":"¿Antecedentes cardíacos?",
+ "q.neuro.cephalee":"¿Dolores de cabeza?","q.neuro.vertige":"¿Vértigo?","q.neuro.faiblesse":"¿Debilidad de un lado?","q.neuro.parole":"¿Dificultad para hablar?","q.neuro.sensib":"¿Alteraciones sensoriales?","q.neuro.vision":"¿Alteraciones visuales?","q.neuro.convuls":"¿Convulsiones?","q.neuro.mem":"¿Memoria / confusión?",
+ "q.grossesse.enceinte":"¿Está embarazada?","q.grossesse.allait":"¿Lactancia?","q.grossesse.regles":"¿Menstruación?","q.grossesse.douleur":"¿Dolor pélvico?","q.grossesse.perte":"¿Flujo vaginal?","q.grossesse.contraception":"¿Anticoncepción?","q.grossesse.anteced":"¿Antecedentes ginecológicos?",
+ "q.antecedents.diabete":"¿Diabetes?","q.antecedents.hypertension":"¿Hipertensión?","q.antecedents.asthme":"¿Asma?","q.antecedents.cardio":"¿Enfermedad cardíaca?","q.antecedents.cancer":"¿Cáncer?","q.antecedents.chirurgie":"¿Cirugías?","q.antecedents.famille":"¿Enfermedades familiares?","q.antecedents.autre":"¿Otra enfermedad crónica?",
+ "q.allergies.medic":"¿Alergia a medicamentos?","q.allergies.alim":"¿Alergia alimentaria?","q.allergies.autre":"¿Otra alergia?","q.allergies.reaction":"¿Tipo de reacción?",
+ "q.medicaments.actuel":"¿Medicamentos actuales?","q.medicaments.dose":"¿Dosis?","q.medicaments.duree":"¿Desde cuándo?","q.medicaments.automed":"¿Automedicación?","q.medicaments.plantes":"¿Plantas / complementos?","q.medicaments.effet":"¿Efectos secundarios?","q.medicaments.observance":"¿Adherencia?",
+ "q.mode.tabac":"¿Tabaco?","q.mode.alcool":"¿Alcohol?","q.mode.activite":"¿Actividad física?","q.mode.sommeil":"¿Sueño?","q.mode.stress":"¿Estrés?","q.mode.alim":"¿Alimentación?",
+ "q.urgences.danger":"¿Está en peligro inmediato?","q.urgences.suicide":"¿Ideas suicidas?","q.urgences.violence":"¿Violencia?","q.urgences.isolement":"¿Aislamiento?","q.urgences.logement":"¿Vivienda estable?","q.urgences.aide":"¿Necesita ayuda social?"
+},
+ar:{
+ tagline:"الصحة والعافية بلغتك",
+ "tab.home":"الرئيسية","tab.phrase":"عبارة للطبيب","tab.translate":"المترجم","tab.mtc":"الطب الصيني","tab.file":"ملف PDF","tab.help":"مساعدة وطوارئ",
+ "home.eyebrow":"مساحة لك","home.title":"مرحبًا. كيف يمكننا مساعدتك؟",
+ "home.notice":"تساعدك ليا على وصف حالتك وتحضير عبارة لمختص وإيجاد إرشادات. لا تشخّص ولا تحل محل مختص صحي.",
+ "home.urgentTitle":"هل تحتاج مساعدة عاجلة؟","home.urgentText":"في حالة ألم في الصدر، صعوبة في التنفس، فقدان الوعي، تشنجات، نزيف غزير، ارتباك أو أفكار انتحارية، اتصل فورًا بالطوارئ.",
+ "home.urgentBtn":"عرض إرشادات الطوارئ","home.footer":"ليا تعلّم وتوجّه. لا تشخّص ولا تصف أدوية ولا تحل محل خدمات الطوارئ.",
+ "tile.phrase":"عبارة للطبيب","tile.phraseSub":"شرح حالتي","tile.translate":"المترجم","tile.translateSub":"كتابة، إملاء، استماع",
+ "tile.mtc":"استكشاف الطب الصيني","tile.mtcSub":"مفاهيم تقليدية","tile.file":"ملف PDF","tile.fileSub":"التحضير لاستشارة",
+ "tile.help":"مساعدة وطوارئ","tile.helpSub":"صيدلية، طبيب، مستشفى","tile.unlock":"فتح حزمة 5 €","tile.unlockSub":"إطار الأعشاب + بطاقات + تحليل",
+ "phrase.eyebrow":"التواصل","phrase.title":"عبارة للطبيب","phrase.notice":"أجب عن الأسئلة المفيدة، ثم احصل على عبارة واضحة باللغتين، واحدة تحت الأخرى.",
+ "phrase.patientLang":"لغتي","phrase.doctorLang":"لغة الطبيب","phrase.free":"سؤال شخصي (اختياري، سؤال في كل سطر)",
+ "phrase.create":"إنشاء عبارتي","phrase.speakPatient":"🔊 الاستماع بلغتي","phrase.speakDoctor":"🔊 الاستماع إلى الترجمة",
+ "phrase.source":"العبارة المصدر","phrase.translation":"الترجمة",
+ "tr.eyebrow":"الترجمة والصوت","tr.title":"المترجم","tr.notice":"ترجم عبارة واستمع إليها أو أملاها. 5 محاولات مجانية يوميًا. افتح غير المحدود مقابل 5 €.",
+ "tr.src":"لغتي","tr.dst":"اللغة المطلوبة","tr.text":"النص المراد ترجمته","tr.translate":"ترجم","tr.speakSrc":"🔊 الاستماع إلى عبارتي","tr.speakDst":"🔊 الاستماع إلى الترجمة",
+ "tr.placeholder":"ستظهر الترجمة هنا.","tr.copy":"نسخ الترجمة","tr.warning":"قد تحتوي الترجمة الآلية على أخطاء. في حالة الطوارئ اتصل مباشرة بالطوارئ.",
+ "pay.title":"حزمة 5 € — فتح لمرة واحدة","pay.feature":"الوظيفة","pay.free":"مجاني","pay.paid":"5 €",
+ "pay.q":"استبيان الطب الصيني (23 س)","pay.radar":"رادار العناصر الخمسة + Yin/Yang","pay.summary":"ملخص الطب الصيني","pay.tr":"المترجم","pay.trFree":"5/يوم","pay.trPaid":"غير محدود",
+ "pay.frame":"إطار الأعشاب v1.1 الكامل","pay.plants":"15 بطاقة نبات","pay.points":"15 بطاقة نقطة","pay.guide":"دليل الاستشارة","pay.analysis":"تحليل معمّق","pay.pdf":"تصدير PDF للطب الصيني","pay.updates":"تحديثات الإطار",
+ "pay.btn":"افتح مقابل 5 € (Stripe)","pay.after":"بعد الدفع، يعيدك Stripe إلى صفحة نجاح. الفتح محلي.",
+ "mtc.eyebrow":"مساحة الطب الصيني","mtc.title":"استكشاف تفاعلي للطب الصيني","mtc.notice":"يستكشف هذا الاستبيان مفاهيم تقليدية وثقافية. لا يشكّل تشخيصًا أو علاجًا أو توصية طبية.",
+ "mtc.before":"قبل المتابعة","mtc.beforeText":"في حالة ألم في الصدر، صعوبة في التنفس، فقدان الوعي، نزيف، ارتباك، نبض غير منتظم أو أفكار انتحارية، استشر دون تأخير أو اتصل بالطوارئ.",
+ "mtc.qTitle":"استبيان الطب الصيني (23 سؤالًا)","mtc.btn":"عرض نتائجي الاستكشافية","mtc.visualTitle":"تصوّر","mtc.yinYang":"توازن Yin / Yang",
+ "mtc.payTitle":"تحليل معمّق وحزمة 5 €","mtc.payNotice":"التحليل المنظم (وفق الإطار v1.1) و15 بطاقة نبات و15 بطاقة نقطة ودليل الاستشارة وتصدير PDF مشمولة في حزمة 5 €.",
+ "mtc.analyseBtn":"إنشاء تحليلي المعمّق","mtc.refTitle":"مفاهيم تقليدية",
+ "mtc.refText":"يشير Yin وYang إلى ديناميات متكاملة. يصف Qi مفهومًا تقليديًا للحيوية والدورة. خطوط الطول والحركات الخمس نماذج رمزية وليست قياسات طبية حديثة.",
+ "mtc.refText2":"هذه المفاهيم لا تحدد حالة صحية. لا تؤخر أبدًا استشارة أو علاجًا موصوفًا أو طوارئ.",
+ "cadre.title":"إطار تحليل ليا — الأعشاب والوخز بالإبر الدوليان v1.1","cadre.locked":"محتوى محجوز لحزمة 5 €.","cadre.unlock":"افتح الإطار (5 €)",
+ "file.eyebrow":"معلومات صحية","file.title":"ملف الاستشارة","file.notice":"أنشئ ملفًا ثنائي اللغة لتنزيله وعرضه على مختص صحي.",
+ "file.bilingual":"ملف ثنائي اللغة","file.q1":"1. أين تشعر بالألم؟","file.intensity":"الشدة من 0 إلى 10","file.duration":"منذ متى؟","file.type":"نوع الألم","file.words":"كلماتك بالضبط",
+ "file.patientLang":"لغة المريض","file.doctorLang":"لغة الطبيب","file.make":"إنشاء وتنزيل ملف PDF",
+ "file.commentText":"تم تنزيل ملف PDF. يمكنك تقييم هذه الاستشارة والتعليق عليها.","file.rate":"⭐ تقييم","file.comment":"💬 تعليق",
+ "help.eyebrow":"الوصول إلى الرعاية","help.title":"اعثر على الجهة المناسبة","help.notice":"تحديد الموقع اختياري ويتطلب إذنك. تأتي المواعيد من OpenStreetMap وقد تكون غير مكتملة.",
+ "help.locate":"حدد موقعي","help.pharm":"صيدليات قريبة","help.doctor":"أطباء قريبون","help.hospital":"مستشفيات / طوارئ","help.service":"البحث بالمدينة أو العنوان",
+ "help.pharm1":"صيدلية","help.doctor1":"طبيب / مركز صحي","help.hospital1":"مستشفى / طوارئ","help.search":"البحث على الخريطة","help.emergency":"أرقام الطوارئ","help.country":"البلد",
+ "zone.head":"الرأس","zone.neck":"الرقبة","zone.chest":"الصدر","zone.belly":"البطن","zone.back":"الظهر","zone.arm":"الذراع / اليد","zone.leg":"الساق / القدم","zone.other":"أخرى",
+ "footer.legal":"نموذج تعليمي. ليا ليست جهازًا طبيًا. يجب التحقق من المحتويات ومراجعة الترجمات قبل أي نشر.",
+ "sec.douleur":"الألم","sec.fievre":"الحمى والعدوى","sec.digestion":"الهضم","sec.respiration":"التنفس","sec.coeur":"القلب والدورة الدموية","sec.neuro":"الأعصاب","sec.grossesse":"الحمل وأمراض النساء","sec.antecedents":"التاريخ الطبي","sec.allergies":"الحساسية","sec.medicaments":"الأدوية","sec.mode":"نمط الحياة","sec.urgences":"الطوارئ والسلامة",
+ "q.douleur.zone":"أين تشعر بالألم؟","q.douleur.duree":"منذ متى؟","q.douleur.intensite":"الشدة من 0 إلى 10","q.douleur.type":"نوع الألم","q.douleur.irradiation":"هل ينتشر الألم؟","q.douleur.aggrave":"ما الذي يزيده؟","q.douleur.soulage":"ما الذي يخففه؟","q.douleur.evol":"التطور",
+ "q.fievre.temp":"درجة الحرارة المقاسة (°م)","q.fievre.duree":"منذ متى؟","q.fievre.frissons":"قشعريرة؟","q.fievre.sueurs":"تعرق؟","q.fievre.toux":"سعال؟","q.fievre.gorge":"التهاب الحلق؟","q.fievre.courbatures":"آلام عضلية؟","q.fievre.voyage":"سفر حديث؟",
+ "q.digestion.nausee":"غثيان؟","q.digestion.vomi":"قيء؟","q.digestion.diarrhee":"إسهال؟","q.digestion.constip":"إمساك؟","q.digestion.ballon":"انتفاخ؟","q.digestion.douleur":"ألم في البطن؟","q.digestion.appetit":"الشهية؟","q.digestion.poids":"فقدان وزن حديث؟","q.digestion.sang":"دم في البراز؟",
+ "q.respiration.essouff":"ضيق نفس؟","q.respiration.toux":"سعال؟","q.respiration.sifflement":"صفير؟","q.respiration.douleur":"ألم في الصدر؟","q.respiration.expectoration":"بلغم؟","q.respiration.tabac":"تدخين؟","q.respiration.duree":"منذ متى؟",
+ "q.coeur.douleur":"ألم في الصدر؟","q.coeur.palpitations":"خفقان؟","q.coeur.malaise":"إغماء؟","q.coeur.jambes":"تورم الساقين؟","q.coeur.essouff":"ضيق نفس عند الجهد؟","q.coeur.tension":"ضغط الدم؟","q.coeur.antec":"تاريخ قلبي؟",
+ "q.neuro.cephalee":"صداع؟","q.neuro.vertige":"دوخة؟","q.neuro.faiblesse":"ضعف في جانب واحد؟","q.neuro.parole":"صعوبة في الكلام؟","q.neuro.sensib":"تغيرات حسية؟","q.neuro.vision":"تغيرات بصرية؟","q.neuro.convuls":"تشنجات؟","q.neuro.mem":"ذاكرة / ارتباك؟",
+ "q.grossesse.enceinte":"هل أنت حامل؟","q.grossesse.allait":"هل ترضعين؟","q.grossesse.regles":"الحيض؟","q.grossesse.douleur":"ألم في الحوض؟","q.grossesse.perte":"إفرازات مهبلية؟","q.grossesse.contraception":"وسائل منع الحمل؟","q.grossesse.anteced":"تاريخ نسائي؟",
+ "q.antecedents.diabete":"سكري؟","q.antecedents.hypertension":"ارتفاع ضغط الدم؟","q.antecedents.asthme":"ربو؟","q.antecedents.cardio":"مرض قلبي؟","q.antecedents.cancer":"سرطان؟","q.antecedents.chirurgie":"عمليات جراحية؟","q.antecedents.famille":"أمراض عائلية؟","q.antecedents.autre":"مرض مزمن آخر؟",
+ "q.allergies.medic":"حساسية دوائية؟","q.allergies.alim":"حساسية غذائية؟","q.allergies.autre":"حساسية أخرى؟","q.allergies.reaction":"نوع التفاعل؟",
+ "q.medicaments.actuel":"أدوية حالية؟","q.medicaments.dose":"الجرعات؟","q.medicaments.duree":"منذ متى؟","q.medicaments.automed":"علاج ذاتي؟","q.medicaments.plantes":"أعشاب / مكملات؟","q.medicaments.effet":"آثار جانبية؟","q.medicaments.observance":"الالتزام؟",
+ "q.mode.tabac":"تدخين؟","q.mode.alcool":"كحول؟","q.mode.activite":"نشاط بدني؟","q.mode.sommeil":"النوم؟","q.mode.stress":"التوتر؟","q.mode.alim":"التغذية؟",
+ "q.urgences.danger":"هل أنت في خطر فوري؟","q.urgences.suicide":"أفكار انتحارية؟","q.urgences.violence":"عنف؟","q.urgences.isolement":"عزلة؟","q.urgences.logement":"سكن مستقر؟","q.urgences.aide":"مساعدة اجتماعية؟"
+},
+ary:{
+ tagline:"الصحة والعافية، بلغتك",
+ "tab.home":"الرئيسية","tab.phrase":"جملة للطبيب","tab.translate":"المترجم","tab.mtc":"الطب الصيني","tab.file":"ملف PDF","tab.help":"مساعدة واستعجال",
+ "home.eyebrow":"مساحة ليك","home.title":"سلام. كيفاش نقدرو نعاونوك؟",
+ "home.notice":"ليا كتعاونك توصف حالتك وتحضّر جملة لمختص وتلقى إرشادات. ما كتشخّصش وما كتعوّضش مختص صحي.",
+ "home.urgentTitle":"محتاج مساعدة مستعجلة؟","home.urgentText":"إلا كان وجع فالصدر، صعوبة فالتنفس، غيبوبة، تشنجات، نزيف بزاف، تشويش ولا أفكار الانتحار، عيّط دغيا للاستعجال.",
+ "home.urgentBtn":"شوف تعليمات الاستعجال","home.footer":"ليا كتعلّم وكتوجّه. ما كتشخّصش، ما كتوصفش الدوا، وعمرها ما كتعوّض خدمات الاستعجال.",
+ "tile.phrase":"جملة للطبيب","tile.phraseSub":"نشرح حالتي","tile.translate":"المترجم","tile.translateSub":"كتابة، إملاء، سمع",
+ "tile.mtc":"اكتاشف الطب الصيني","tile.mtcSub":"معلومات تقليدية","tile.file":"ملف PDF","tile.fileSub":"نحضّر للفحص عند الطبيب",
+ "tile.help":"مساعدة واستعجال","tile.helpSub":"الصيدلية، الطبيب، السبيطار","tile.unlock":"فتح حزمة 5 €","tile.unlockSub":"إطار الأعشاب + بطاقات + تحليل",
+ "phrase.eyebrow":"التواصل","phrase.title":"جملة للطبيب","phrase.notice":"جاوب على الأسئلة المفيدة، ومن بعد خد جملة واضحة بالجوج لغات، وحدة تحت الأخرى.",
+ "phrase.patientLang":"لغتي","phrase.doctorLang":"لغة الطبيب","phrase.free":"سؤال شخصي (اختياري، سؤال فكل سطر)",
+ "phrase.create":"دير ليا الجملة","phrase.speakPatient":"🔊 سمع بلغتي","phrase.speakDoctor":"🔊 سمع الترجمة",
+ "phrase.source":"الجملة المصدر","phrase.translation":"الترجمة",
+ "tr.eyebrow":"الترجمة والصوت","tr.title":"المترجم","tr.notice":"ترجم جملة، سمعها ولا أملاها. 5 محاولات مجانية فالنهار. افتح اللامحدود ب 5 €.",
+ "tr.src":"لغتي","tr.dst":"اللغة اللي بغيتي","tr.text":"النص اللي غادي تترجم","tr.translate":"ترجم","tr.speakSrc":"🔊 سمع الجملة ديالي","tr.speakDst":"🔊 سمع الترجمة",
+ "tr.placeholder":"الترجمة غادي تبان هنا.","tr.copy":"نسخ الترجمة","tr.warning":"الترجمة الآلية يمكن يكون فيها أخطاء. إلا كان استعجال، عيّط مباشرة للاستعجال.",
+ "pay.title":"حزمة 5 € — فتح مرة وحدة","pay.feature":"الوظيفة","pay.free":"مجاني","pay.paid":"5 €",
+ "pay.q":"استبيان الطب الصيني (23 س)","pay.radar":"رادار العناصر الخمسة + Yin/Yang","pay.summary":"ملخص الطب الصيني","pay.tr":"المترجم","pay.trFree":"5/نهار","pay.trPaid":"لامحدود",
+ "pay.frame":"إطار الأعشاب v1.1 الكامل","pay.plants":"15 بطاقة نبات","pay.points":"15 بطاقة نقطة","pay.guide":"دليل الاستشارة","pay.analysis":"تحليل معمّق","pay.pdf":"تصدير PDF للطب الصيني","pay.updates":"تحديثات الإطار",
+ "pay.btn":"افتح ب 5 € (Stripe)","pay.after":"من بعد الدفع، Stripe كيرجعك لصفحة نجاح. الفتح محلي.",
+ "mtc.eyebrow":"مساحة الطب الصيني","mtc.title":"استكشاف تفاعلي للطب الصيني","mtc.notice":"هاد الاستبيان كيستكشف مفاهيم تقليدية وثقافية. ماشي تشخيص، علاج ولا توصية طبية.",
+ "mtc.before":"قبل ما نكملو","mtc.beforeText":"إلا كان وجع فالصدر، صعوبة فالتنفس، غيبوبة، نزيف، تشويش، نبض ماشي منتظم ولا أفكار الانتحار، استشر بلا تأخير ولا عيّط للاستعجال.",
+ "mtc.qTitle":"استبيان الطب الصيني (23 سؤال)","mtc.btn":"شوف النتائج ديالي","mtc.visualTitle":"تصوّر","mtc.yinYang":"توازن Yin / Yang",
+ "mtc.payTitle":"تحليل معمّق وحزمة 5 €","mtc.payNotice":"التحليل المنظم (وفق الإطار v1.1) و15 بطاقة نبات و15 بطاقة نقطة ودليل الاستشارة وتصدير PDF مشمولين فحزمة 5 €.",
+ "mtc.analyseBtn":"دير تحليلي المعمّق","mtc.refTitle":"معلومات تقليدية",
+ "mtc.refText":"Yin وYang كيشيرو لديناميات متكاملة. Qi كيوصف مفهوم تقليدي للحيوية والدورة. خطوط الطول والحركات الخمس نماذج رمزية وماشي قياسات طبية حديثة.",
+ "mtc.refText2":"هاد المفاهيم ما كتحددش حالة صحية. ما تأخرش عمرك استشارة، علاج موصوف ولا استعجال.",
+ "cadre.title":"إطار تحليل ليا — الأعشاب والوخز بالإبر الدوليين v1.1","cadre.locked":"محتوى محجوز لحزمة 5 €.","cadre.unlock":"افتح الإطار (5 €)",
+ "file.eyebrow":"معلومات صحية","file.title":"ملف الاستشارة","file.notice":"دير ملف بلغتين باش تنزلو وتعرضو على مختص صحي.",
+ "file.bilingual":"ملف بلغتين","file.q1":"1. فين كيوجعك؟","file.intensity":"الشدة من 0 ل 10","file.duration":"من إمتى؟","file.type":"نوع الوجع","file.words":"كلامك بالضبط",
+ "file.patientLang":"لغة المريض","file.doctorLang":"لغة الطبيب","file.make":"دير ونزّل ملف PDF",
+ "file.commentText":"ملف PDF تنزّل. يمكن تقيّم هاد الاستشارة وتعلّق عليها.","file.rate":"⭐ تقييم","file.comment":"💬 تعليق",
+ "help.eyebrow":"الوصول للعلاج","help.title":"لقا الجهة المناسبة","help.notice":"تحديد الموقع اختياري وكيحتاج الإذن ديالك. المواعيد كتجي من OpenStreetMap ويمكن تكون ناقصة.",
+ "help.locate":"حدد فين أنا","help.pharm":"الصيدليات القريبة","help.doctor":"الأطباء القريبين","help.hospital":"السبيطارات / الاستعجالات","help.service":"قلب بالمدينة ولا العنوان",
+ "help.pharm1":"صيدلية","help.doctor1":"طبيب / مركز صحي","help.hospital1":"سبيطار / استعجال","help.search":"قلب فالخريطة","help.emergency":"نمرات الاستعجال","help.country":"البلاد",
+ "zone.head":"الراس","zone.neck":"الرقبة","zone.chest":"الصدر","zone.belly":"الكرش","zone.back":"الضهر","zone.arm":"الدراع / اليد","zone.leg":"الرجل / القدم","zone.other":"آخر",
+ "footer.legal":"نموذج تعليمي. ليا ماشي جهاز طبي. المحتويات خاصها تتأكد والترجمات تتقرا قبل أي نشر.",
+ "sec.douleur":"الوجع","sec.fievre":"السخانة والعدوى","sec.digestion":"الهضم","sec.respiration":"التنفس","sec.coeur":"القلب والدورة","sec.neuro":"الأعصاب","sec.grossesse":"الحمل والنساء","sec.antecedents":"التاريخ الطبي","sec.allergies":"الحساسية","sec.medicaments":"الأدوية","sec.mode":"نمط الحياة","sec.urgences":"الاستعجال والسلامة",
+ "q.douleur.zone":"فين كيوجعك؟","q.douleur.duree":"من إمتى؟","q.douleur.intensite":"الشدة من 0 ل 10","q.douleur.type":"نوع الوجع","q.douleur.irradiation":"واش الوجع كينتشر؟","q.douleur.aggrave":"شنو اللي كيزيدو؟","q.douleur.soulage":"شنو اللي كينقصو؟","q.douleur.evol":"التطور",
+ "q.fievre.temp":"السخانة المقاسة (°م)","q.fievre.duree":"من إمتى؟","q.fievre.frissons":"رعشة؟","q.fievre.sueurs":"تعرق؟","q.fievre.toux":"كحة؟","q.fievre.gorge":"وجع فالحلق؟","q.fievre.courbatures":"وجع فالعضلات؟","q.fievre.voyage":"سفر قريب؟",
+ "q.digestion.nausee":"غثيان؟","q.digestion.vomi":"تقيؤ؟","q.digestion.diarrhee":"إسهال؟","q.digestion.constip":"إمساك؟","q.digestion.ballon":"انتفاخ؟","q.digestion.douleur":"وجع فالكرش؟","q.digestion.appetit":"الشهية؟","q.digestion.poids":"نقصان الوزن؟","q.digestion.sang":"دم فالغايط؟",
+ "q.respiration.essouff":"ضيق النفس؟","q.respiration.toux":"كحة؟","q.respiration.sifflement":"صفير؟","q.respiration.douleur":"وجع فالصدر؟","q.respiration.expectoration":"بلغم؟","q.respiration.tabac":"تدخين؟","q.respiration.duree":"من إمتى؟",
+ "q.coeur.douleur":"وجع فالصدر؟","q.coeur.palpitations":"خفقان؟","q.coeur.malaise":"إغماء؟","q.coeur.jambes":"تورم فالرجلين؟","q.coeur.essouff":"ضيق النفس مع المجهود؟","q.coeur.tension":"ضغط الدم؟","q.coeur.antec":"تاريخ قلبي؟",
+ "q.neuro.cephalee":"صداع؟","q.neuro.vertige":"دوخة؟","q.neuro.faiblesse":"ضعف فجنب واحد؟","q.neuro.parole":"صعوبة فالهضرة؟","q.neuro.sensib":"تغيرات حسية؟","q.neuro.vision":"تغيرات فالنظر؟","q.neuro.convuls":"تشنجات؟","q.neuro.mem":"الذاكرة / التشويش؟",
+ "q.grossesse.enceinte":"واش نتا حامل؟","q.grossesse.allait":"واش كترضعي؟","q.grossesse.regles":"الحيض؟","q.grossesse.douleur":"وجع فالحوض؟","q.grossesse.perte":"إفرازات مهبلية؟","q.grossesse.contraception":"منع الحمل؟","q.grossesse.anteced":"تاريخ نسائي؟",
+ "q.antecedents.diabete":"السكري؟","q.antecedents.hypertension":"ضغط الدم العالي؟","q.antecedents.asthme":"الربو؟","q.antecedents.cardio":"مرض فالقلب؟","q.antecedents.cancer":"السرطان؟","q.antecedents.chirurgie":"عمليات؟","q.antecedents.famille":"أمراض فالfamilia؟","q.antecedents.autre":"مرض مزمن آخر؟",
+ "q.allergies.medic":"حساسية من الدوا؟","q.allergies.alim":"حساسية من الماكلة؟","q.allergies.autre":"حساسية أخرى؟","q.allergies.reaction":"نوع التفاعل؟",
+ "q.medicaments.actuel":"أدوية دابا؟","q.medicaments.dose":"الجرعات؟","q.medicaments.duree":"من إمتى؟","q.medicaments.automed":"علاج ذاتي؟","q.medicaments.plantes":"أعشاب / مكملات؟","q.medicaments.effet":"آثار جانبية؟","q.medicaments.observance":"الالتزام؟",
+ "q.mode.tabac":"تدخين؟","q.mode.alcool":"الكحول؟","q.mode.activite":"النشاط البدني؟","q.mode.sommeil":"النعاس؟","q.mode.stress":"الستريس؟","q.mode.alim":"الماكلة؟",
+ "q.urgences.danger":"واش نتا فخطر دابا؟","q.urgences.suicide":"أفكار الانتحار؟","q.urgences.violence":"العنف؟","q.urgences.isolement":"العزلة؟","q.urgences.logement":"سكن مستقر؟","q.urgences.aide":"مساعدة اجتماعية؟"
+},
+zh:{
+ tagline:"用您的语言了解健康",
+ "tab.home":"首页","tab.phrase":"医生用语","tab.translate":"翻译","tab.mtc":"中医","tab.file":"PDF 档案","tab.help":"帮助与急诊",
+ "home.eyebrow":"属于您的空间","home.title":"您好,我们能帮您什么?",
+ "home.notice":"Lya 帮助您描述情况、准备对专业人员说的话并找到指引。它不做诊断,也不能取代医疗专业人员。",
+ "home.urgentTitle":"需要紧急帮助吗?","home.urgentText":"如出现胸痛、呼吸困难、意识丧失、抽搐、大量出血、意识混乱或有自杀念头,请立即拨打急救电话。",
+ "home.urgentBtn":"查看紧急指引","home.footer":"Lya 提供信息和指引。它不做诊断、不开处方,也不能取代急救服务。",
+ "tile.phrase":"医生用语","tile.phraseSub":"说明我的情况","tile.translate":"翻译","tile.translateSub":"书写、语音输入、收听",
+ "tile.mtc":"探索中医","tile.mtcSub":"传统知识","tile.file":"PDF 档案","tile.fileSub":"准备就诊",
+ "tile.help":"帮助与急诊","tile.helpSub":"药房、医生、医院","tile.unlock":"解锁 5 € 套餐","tile.unlockSub":"草药框架 + 卡片 + 分析",
+ "phrase.eyebrow":"沟通","phrase.title":"对医生说的话","phrase.notice":"回答有用的问题,然后获得两种语言的清晰句子,一句在另一句下面。",
+ "phrase.patientLang":"我的语言","phrase.doctorLang":"医生的语言","phrase.free":"个人问题(可选,每行一个)",
+ "phrase.create":"生成我的句子","phrase.speakPatient":"🔊 用我的语言收听","phrase.speakDoctor":"🔊 收听翻译",
+ "phrase.source":"源句","phrase.translation":"翻译",
+ "tr.eyebrow":"翻译与语音","tr.title":"翻译","tr.notice":"翻译句子、收听或语音输入。每天 5 次免费。5 € 解锁无限。",
+ "tr.src":"我的语言","tr.dst":"目标语言","tr.text":"待翻译文本","tr.translate":"翻译","tr.speakSrc":"🔊 收听我的句子","tr.speakDst":"🔊 收听翻译",
+ "tr.placeholder":"翻译将显示在这里。","tr.copy":"复制翻译","tr.warning":"自动翻译可能有误。紧急情况下请直接拨打急救电话。",
+ "pay.title":"5 € 套餐 — 一次性解锁","pay.feature":"功能","pay.free":"免费","pay.paid":"5 €",
+ "pay.q":"中医问卷(23 题)","pay.radar":"五行雷达 + 阴阳","pay.summary":"中医摘要","pay.tr":"翻译","pay.trFree":"5/天","pay.trPaid":"无限",
+ "pay.frame":"完整草药框架 v1.1","pay.plants":"15 张植物卡片","pay.points":"15 张穴位卡片","pay.guide":"就诊指南","pay.analysis":"深入分析","pay.pdf":"中医 PDF 导出","pay.updates":"框架更新",
+ "pay.btn":"5 € 解锁(Stripe)","pay.after":"付款后,Stripe 会将您重定向到成功页面。解锁保存在本地。",
+ "mtc.eyebrow":"中医空间","mtc.title":"中医互动探索","mtc.notice":"本问卷探索传统与文化知识。它不是诊断、治疗或医疗建议。",
+ "mtc.before":"继续之前","mtc.beforeText":"如出现胸痛、呼吸困难、意识丧失、出血、意识混乱、脉搏不规则或有自杀念头,请立即就医或拨打急救电话。",
+ "mtc.qTitle":"中医问卷(23 题)","mtc.btn":"查看我的探索结果","mtc.visualTitle":"可视化","mtc.yinYang":"阴阳平衡",
+ "mtc.payTitle":"深入分析与 5 € 套餐","mtc.payNotice":"结构化深入分析(依据框架 v1.1)、15 张植物卡片、15 张穴位卡片、就诊指南和 PDF 导出均包含在 5 € 套餐中。",
+ "mtc.analyseBtn":"生成我的深入分析","mtc.refTitle":"传统知识",
+ "mtc.refText":"阴阳代表互补的动态。气描述传统的活力与循环概念。经络与五行是象征模型,不是现代医学测量。",
+ "mtc.refText2":"这些概念不能确定健康状况。切勿延误就诊、处方治疗或急救。",
+ "cadre.title":"Lya 分析框架 — 国际草药与针灸 v1.1","cadre.locked":"内容仅限 5 € 套餐。","cadre.unlock":"解锁框架(5 €)",
+ "file.eyebrow":"健康信息","file.title":"就诊档案","file.notice":"创建双语档案,下载后出示给医疗专业人员。",
+ "file.bilingual":"双语档案","file.q1":"1. 哪里疼?","file.intensity":"强度 0 到 10","file.duration":"从什么时候开始?","file.type":"疼痛类型","file.words":"您的原话",
+ "file.patientLang":"患者的语言","file.doctorLang":"医生的语言","file.make":"创建并下载 PDF 档案",
+ "file.commentText":"您的 PDF 已下载。您可以评价并评论本次就诊。","file.rate":"⭐ 评价","file.comment":"💬 评论",
+ "help.eyebrow":"获得医疗服务","help.title":"找到合适的求助对象","help.notice":"定位是可选的,需要您的许可。营业时间来自 OpenStreetMap,可能不完整。",
+ "help.locate":"定位我","help.pharm":"附近药房","help.doctor":"附近医生","help.hospital":"医院/急诊","help.service":"按城市或地址搜索",
+ "help.pharm1":"药房","help.doctor1":"医生/健康中心","help.hospital1":"医院/急诊","help.search":"在地图上搜索","help.emergency":"紧急电话","help.country":"国家",
+ "zone.head":"头","zone.neck":"颈部","zone.chest":"胸部","zone.belly":"腹部","zone.back":"背部","zone.arm":"手臂/手","zone.leg":"腿/脚","zone.other":"其他",
+ "footer.legal":"教育原型。Lya 不是医疗器械。内容须经核实,翻译须经校对后方可发布。",
+ "sec.douleur":"疼痛","sec.fievre":"发热与感染","sec.digestion":"消化","sec.respiration":"呼吸","sec.coeur":"心脏与循环","sec.neuro":"神经","sec.grossesse":"妊娠与妇科","sec.antecedents":"病史","sec.allergies":"过敏","sec.medicaments":"药物","sec.mode":"生活方式","sec.urgences":"急诊与安全",
+ "q.douleur.zone":"哪里疼?","q.douleur.duree":"从什么时候开始?","q.douleur.intensite":"强度 0 到 10","q.douleur.type":"疼痛类型","q.douleur.irradiation":"疼痛会放射吗?","q.douleur.aggrave":"什么会加重?","q.douleur.soulage":"什么会缓解?","q.douleur.evol":"演变",
+ "q.fievre.temp":"测量的体温(°C)","q.fievre.duree":"从什么时候开始?","q.fievre.frissons":"寒战?","q.fievre.sueurs":"出汗?","q.fievre.toux":"咳嗽?","q.fievre.gorge":"喉咙痛?","q.fievre.courbatures":"肌肉酸痛?","q.fievre.voyage":"近期旅行?",
+ "q.digestion.nausee":"恶心?","q.digestion.vomi":"呕吐?","q.digestion.diarrhee":"腹泻?","q.digestion.constip":"便秘?","q.digestion.ballon":"腹胀?","q.digestion.douleur":"腹痛?","q.digestion.appetit":"食欲?","q.digestion.poids":"近期体重下降?","q.digestion.sang":"大便带血?",
+ "q.respiration.essouff":"气短?","q.respiration.toux":"咳嗽?","q.respiration.sifflement":"喘息?","q.respiration.douleur":"胸痛?","q.respiration.expectoration":"痰?","q.respiration.tabac":"吸烟?","q.respiration.duree":"从什么时候开始?",
+ "q.coeur.douleur":"胸痛?","q.coeur.palpitations":"心悸?","q.coeur.malaise":"晕厥?","q.coeur.jambes":"腿肿?","q.coeur.essouff":"活动时气短?","q.coeur.tension":"已知血压?","q.coeur.antec":"心脏病史?",
+ "q.neuro.cephalee":"头痛?","q.neuro.vertige":"头晕?","q.neuro.faiblesse":"单侧无力?","q.neuro.parole":"言语困难?","q.neuro.sensib":"感觉变化?","q.neuro.vision":"视觉变化?","q.neuro.convuls":"抽搐?","q.neuro.mem":"记忆/意识混乱?",
+ "q.grossesse.enceinte":"您怀孕了吗?","q.grossesse.allait":"哺乳?","q.grossesse.regles":"月经?","q.grossesse.douleur":"盆腔痛?","q.grossesse.perte":"阴道分泌物?","q.grossesse.contraception":"避孕?","q.grossesse.anteced":"妇科病史?",
+ "q.antecedents.diabete":"糖尿病?","q.antecedents.hypertension":"高血压?","q.antecedents.asthme":"哮喘?","q.antecedents.cardio":"心脏病?","q.antecedents.cancer":"癌症?","q.antecedents.chirurgie":"手术?","q.antecedents.famille":"家族疾病?","q.antecedents.autre":"其他慢性病?",
+ "q.allergies.medic":"药物过敏?","q.allergies.alim":"食物过敏?","q.allergies.autre":"其他过敏?","q.allergies.reaction":"反应类型?",
+ "q.medicaments.actuel":"当前药物?","q.medicaments.dose":"剂量?","q.medicaments.duree":"从什么时候开始?","q.medicaments.automed":"自行用药?","q.medicaments.plantes":"草药/补充剂?","q.medicaments.effet":"副作用?","q.medicaments.observance":"依从性?",
+ "q.mode.tabac":"吸烟?","q.mode.alcool":"酒精?","q.mode.activite":"体育活动?","q.mode.sommeil":"睡眠?","q.mode.stress":"压力?","q.mode.alim":"饮食?",
+ "q.urgences.danger":"您处于紧急危险中吗?","q.urgences.suicide":"自杀念头?","q.urgences.violence":"暴力?","q.urgences.isolement":"孤立?","q.urgences.logement":"住房稳定?","q.urgences.aide":"需要社会帮助?"
+},
+tr:{
+ tagline:"Sağlık ve iyi oluş, kendi dilinizde",
+ "tab.home":"Ana sayfa","tab.phrase":"Doktor cümlesi","tab.translate":"Çeviri","tab.mtc":"TÇT","tab.file":"PDF dosyası","tab.help":"Yardım ve acil",
+ "home.eyebrow":"Size özel bir alan","home.title":"Merhaba. Size nasıl yardımcı olabiliriz?",
+ "home.notice":"Lya durumunuzu tanımlamanıza, bir uzmana cümle hazırlamanıza ve yönlendirme bulmanıza yardımcı olur. Teşhis koymaz ve bir sağlık uzmanının yerini almaz.",
+ "home.urgentTitle":"Acil yardıma mı ihtiyacınız var?","home.urgentText":"Göğüs ağrısı, nefes darlığı, bilinç kaybı, nöbet, aşırı kanama, kafa karışıklığı veya intihar düşünceleri varsa hemen acil servisi arayın.",
+ "home.urgentBtn":"Acil durum talimatlarını gör","home.footer":"Lya bilgi verir ve yönlendirir. Teşhis koymaz, reçete yazmaz ve acil servislerin yerini almaz.",
+ "tile.phrase":"Doktor cümlesi","tile.phraseSub":"Durumumu anlat","tile.translate":"Çeviri","tile.translateSub":"Yaz, sesle yaz, dinle",
+ "tile.mtc":"TÇT'yi keşfet","tile.mtcSub":"Geleneksel bilgiler","tile.file":"PDF dosyası","tile.fileSub":"Muayeneye hazırlan",
+ "tile.help":"Yardım ve acil","tile.helpSub":"Eczane, doktor, hastane","tile.unlock":"5 € paketini aç","tile.unlockSub":"Bitki çerçevesi + kartlar + analiz",
+ "phrase.eyebrow":"İletişim","phrase.title":"Doktor için cümle","phrase.notice":"Yararlı soruları yanıtlayın, ardından iki dilde net bir cümle alın, biri diğerinin altında.",
+ "phrase.patientLang":"Benim dilim","phrase.doctorLang":"Doktorun dili","phrase.free":"Kişisel soru (isteğe bağlı, her satırda bir tane)",
+ "phrase.create":"Cümlemi oluştur","phrase.speakPatient":"🔊 Dilimde dinle","phrase.speakDoctor":"🔊 Çeviriyi dinle",
+ "phrase.source":"Kaynak cümle","phrase.translation":"Çeviri",
+ "tr.eyebrow":"Çeviri ve ses","tr.title":"Çeviri","tr.notice":"Bir cümleyi çevirin, dinleyin veya sesle yazın. Günde 5 ücretsiz deneme. 5 € ile sınırsız açın.",
+ "tr.src":"Benim dilim","tr.dst":"Hedef dil","tr.text":"Çevrilecek metin","tr.translate":"Çevir","tr.speakSrc":"🔊 Cümlemi dinle","tr.speakDst":"🔊 Çeviriyi dinle",
+ "tr.placeholder":"Çeviri burada görünecek.","tr.copy":"Çeviriyi kopyala","tr.warning":"Otomatik çeviri hata içerebilir. Acil durumda doğrudan acil servisi arayın.",
+ "pay.title":"5 € paketi — tek seferlik açma","pay.feature":"Özellik","pay.free":"Ücretsiz","pay.paid":"5 €",
+ "pay.q":"TÇT anketi (23 s)","pay.radar":"5 element radarı + Yin/Yang","pay.summary":"TÇT özeti","pay.tr":"Çeviri","pay.trFree":"5/gün","pay.trPaid":"sınırsız",
+ "pay.frame":"Tam bitki çerçevesi v1.1","pay.plants":"15 bitki kartı","pay.points":"15 nokta kartı","pay.guide":"Muayene rehberi","pay.analysis":"Derinlemesine analiz","pay.pdf":"TÇT PDF dışa aktarma","pay.updates":"Çerçeve güncellemeleri",
+ "pay.btn":"5 € ile aç (Stripe)","pay.after":"Ödeme sonrası Stripe sizi başarı sayfasına yönlendirir. Açma yereldir.",
+ "mtc.eyebrow":"TÇT alanı","mtc.title":"Etkileşimli TÇT keşfi","mtc.notice":"Bu anket geleneksel ve kültürel bilgileri keşfeder. Teşhis, tedavi veya tıbbi öneri değildir.",
+ "mtc.before":"Devam etmeden önce","mtc.beforeText":"Göğüs ağrısı, nefes darlığı, bilinç kaybı, kanama, kafa karışıklığı, düzensiz nabız veya intihar düşünceleri varsa gecikmeden başvurun veya acil servisi arayın.",
+ "mtc.qTitle":"TÇT anketi (23 soru)","mtc.btn":"Keşif sonuçlarımı gör","mtc.visualTitle":"Görselleştirme","mtc.yinYang":"Yin / Yang dengesi",
+ "mtc.payTitle":"Derinlemesine analiz ve 5 € paketi","mtc.payNotice":"Yapılandırılmış derinlemesine analiz (v1.1 çerçevesine göre), 15 bitki kartı, 15 nokta kartı, muayene rehberi ve PDF dışa aktarma 5 € paketine dahildir.",
+ "mtc.analyseBtn":"Derinlemesine analizimi oluştur","mtc.refTitle":"Geleneksel bilgiler",
+ "mtc.refText":"Yin ve Yang tamamlayıcı dinamikleri ifade eder. Qi, geleneksel bir canlılık ve dolaşım kavramıdır. Meridyenler ve Beş Hareket sembolik modellerdir, modern tıbbi ölçümler değildir.",
+ "mtc.refText2":"Bu kavramlar sağlık durumunu belirleyemez. Bir muayeneyi, reçeteli tedaviyi veya acil bakımı asla geciktirmeyin.",
+ "cadre.title":"Lya analiz çerçevesi — Uluslararası bitkisel ve akupunktur v1.1","cadre.locked":"İçerik 5 € paketine ayrılmıştır.","cadre.unlock":"Çerçeveyi aç (5 €)",
+ "file.eyebrow":"Sağlık bilgisi","file.title":"Muayene dosyası","file.notice":"İndirip bir sağlık uzmanına göstermek için iki dilli bir dosya oluşturun.",
+ "file.bilingual":"İki dilli dosya","file.q1":"1. Neresi ağrıyor?","file.intensity":"0'dan 10'a şiddet","file.duration":"Ne zamandan beri?","file.type":"Ağrı türü","file.words":"Tam ifadeleriniz",
+ "file.patientLang":"Hastanın dili","file.doctorLang":"Doktorun dili","file.make":"PDF dosyasını oluştur ve indir",
+ "file.commentText":"PDF'niz indirildi. Bu muayeneyi değerlendirebilir ve yorumlayabilirsiniz.","file.rate":"⭐ Değerlendir","file.comment":"💬 Yorum yap",
+ "help.eyebrow":"Sağlığa erişim","help.title":"Doğru kişiyi bul","help.notice":"Konum isteğe bağlıdır ve izninizi gerektirir. Çalışma saatleri OpenStreetMap'ten gelir ve eksik olabilir.",
+ "help.locate":"Beni konumlandır","help.pharm":"Yakındaki eczaneler","help.doctor":"Yakındaki doktorlar","help.hospital":"Hastaneler / acil","help.service":"Şehir veya adrese göre ara",
+ "help.pharm1":"Eczane","help.doctor1":"Doktor / sağlık merkezi","help.hospital1":"Hastane / acil","help.search":"Haritada ara","help.emergency":"Acil numaralar","help.country":"Ülke",
+ "zone.head":"Baş","zone.neck":"Boyun","zone.chest":"Göğüs","zone.belly":"Karın","zone.back":"Sırt","zone.arm":"Kol / el","zone.leg":"Bacak / ayak","zone.other":"Diğer",
+ "footer.legal":"Eğitim amaçlı prototip. Lya tıbbi bir cihaz değildir. İçerik doğrulanmalı ve çeviriler yayından önce gözden geçirilmelidir.",
+ "sec.douleur":"Ağrı","sec.fievre":"Ateş ve enfeksiyon","sec.digestion":"Sindirim","sec.respiration":"Solunum","sec.coeur":"Kalp ve dolaşım","sec.neuro":"Nöroloji","sec.grossesse":"Hamilelik ve jinekoloji","sec.antecedents":"Tıbbi geçmiş","sec.allergies":"Alerjiler","sec.medicaments":"İlaçlar","sec.mode":"Yaşam tarzı","sec.urgences":"Acil ve güvenlik",
+ "q.douleur.zone":"Neresi ağrıyor?","q.douleur.duree":"Ne zamandan beri?","q.douleur.intensite":"0'dan 10'a şiddet","q.douleur.type":"Ağrı türü","q.douleur.irradiation":"Ağrı yayılıyor mu?","q.douleur.aggrave":"Neyle kötüleşiyor?","q.douleur.soulage":"Neyle hafifliyor?","q.douleur.evol":"Gelişim",
+ "q.fievre.temp":"Ölçülen sıcaklık (°C)","q.fievre.duree":"Ne zamandan beri?","q.fievre.frissons":"Titreme?","q.fievre.sueurs":"Terleme?","q.fievre.toux":"Öksürük?","q.fievre.gorge":"Boğaz ağrısı?","q.fievre.courbatures":"Kas ağrısı?","q.fievre.voyage":"Yakın zamanda seyahat?",
+ "q.digestion.nausee":"Bulantı?","q.digestion.vomi":"Kusma?","q.digestion.diarrhee":"İshal?","q.digestion.constip":"Kabızlık?","q.digestion.ballon":"Şişkinlik?","q.digestion.douleur":"Karın ağrısı?","q.digestion.appetit":"İştah?","q.digestion.poids":"Yakın zamanda kilo kaybı?","q.digestion.sang":"Dışkıda kan?",
+ "q.respiration.essouff":"Nefes darlığı?","q.respiration.toux":"Öksürük?","q.respiration.sifflement":"Hırıltı?","q.respiration.douleur":"Göğüs ağrısı?","q.respiration.expectoration":"Balgam?","q.respiration.tabac":"Sigara?","q.respiration.duree":"Ne zamandan beri?",
+ "q.coeur.douleur":"Göğüs ağrısı?","q.coeur.palpitations":"Çarpıntı?","q.coeur.malaise":"Bayılma?","q.coeur.jambes":"Bacak şişmesi?","q.coeur.essouff":"Eforla nefes darlığı?","q.coeur.tension":"Bilinen tansiyon?","q.coeur.antec":"Kalp geçmişi?",
+ "q.neuro.cephalee":"Baş ağrısı?","q.neuro.vertige":"Baş dönmesi?","q.neuro.faiblesse":"Tek taraflı güçsüzlük?","q.neuro.parole":"Konuşma güçlüğü?","q.neuro.sensib":"Duyusal değişiklikler?","q.neuro.vision":"Görsel değişiklikler?","q.neuro.convuls":"Nöbet?","q.neuro.mem":"Hafıza / kafa karışıklığı?",
+ "q.grossesse.enceinte":"Hamile misiniz?","q.grossesse.allait":"Emziriyor musunuz?","q.grossesse.regles":"Adet?","q.grossesse.douleur":"Pelvik ağrı?","q.grossesse.perte":"Vajinal akıntı?","q.grossesse.contraception":"Doğum kontrolü?","q.grossesse.anteced":"Jinekolojik geçmiş?",
+ "q.antecedents.diabete":"Diyabet?","q.antecedents.hypertension":"Hipertansiyon?","q.antecedents.asthme":"Astım?","q.antecedents.cardio":"Kalp hastalığı?","q.antecedents.cancer":"Kanser?","q.antecedents.chirurgie":"Ameliyatlar?","q.antecedents.famille":"Aile hastalıkları?","q.antecedents.autre":"Diğer kronik hastalık?",
+ "q.allergies.medic":"İlaç alerjisi?","q.allergies.alim":"Gıda alerjisi?","q.allergies.autre":"Diğer alerji?","q.allergies.reaction":"Reaksiyon türü?",
+ "q.medicaments.actuel":"Mevcut ilaçlar?","q.medicaments.dose":"Dozlar?","q.medicaments.duree":"Ne zamandan beri?","q.medicaments.automed":"Kendi kendine ilaç?","q.medicaments.plantes":"Bitkiler / takviyeler?","q.medicaments.effet":"Yan etkiler?","q.medicaments.observance":"Uyum?",
+ "q.mode.tabac":"Sigara?","q.mode.alcool":"Alkol?","q.mode.activite":"Fiziksel aktivite?","q.mode.sommeil":"Uyku?","q.mode.stress":"Stres?","q.mode.alim":"Beslenme?",
+ "q.urgences.danger":"Acil tehlike altında mısınız?","q.urgences.suicide":"İntihar düşünceleri?","q.urgences.violence":"Şiddet?","q.urgences.isolement":"İzolasyon?","q.urgences.logement":"İstikrarlı barınma?","q.urgences.aide":"Sosyal yardım gerekli?"
+},
+sw:{
+ tagline:"Afya na ustawi, kwa lugha yako",
+ "tab.home":"Mwanzo","tab.phrase":"Sentensi ya daktari","tab.translate":"Mfasiri","tab.mtc":"Tiba ya Kichina","tab.file":"Faili ya PDF","tab.help":"Msaada na dharura",
+ "home.eyebrow":"Nafasi kwa ajili yako","home.title":"Habari. Tunawezaje kukusaidia?",
+ "home.notice":"Lya inakusaidia kueleza hali yako, kuandaa sentensi kwa mtaalamu na kupata mwongozo. Haigundui ugonjwa wala kuchukua nafasi ya mtaalamu wa afya.",
+ "home.urgentTitle":"Unahitaji msaada wa haraka?","home.urgentText":"Ikiwa una maumivu ya kifua, shida ya kupumua, kupoteza fahamu, degedege, kutokwa na damu nyingi, kuchanganyikiwa au mawazo ya kujiua, piga simu ya dharura mara moja.",
+ "home.urgentBtn":"Tazama maelekezo ya dharura","home.footer":"Lya hutoa taarifa na mwongozo. Haigundui ugonjwa, haitoi dawa wala kuchukua nafasi ya huduma za dharura.",
+ "tile.phrase":"Sentensi ya daktari","tile.phraseSub":"Eleza hali yangu","tile.translate":"Mfasiri","tile.translateSub":"Andika, dikiti, sikiliza",
+ "tile.mtc":"Gundua Tiba ya Kichina","tile.mtcSub":"Misingi ya jadi","tile.file":"Faili ya PDF","tile.fileSub":"Jiandae kwa ushauri wa daktari",
+ "tile.help":"Msaada na dharura","tile.helpSub":"Duka la dawa, daktari, hospitali","tile.unlock":"Fungua kifurushi cha 5 €","tile.unlockSub":"Mfumo wa mimea + kadi + uchambuzi",
+ "phrase.eyebrow":"Mawasiliano","phrase.title":"Sentensi kwa daktari","phrase.notice":"Jibu maswali muhimu, kisha pata sentensi wazi katika lugha mbili, moja chini ya nyingine.",
+ "phrase.patientLang":"Lugha yangu","phrase.doctorLang":"Lugha ya daktari","phrase.free":"Swali la kibinafsi (hiari, moja kwa kila mstari)",
+ "phrase.create":"Tengeneza sentensi yangu","phrase.speakPatient":"🔊 Sikiliza kwa lugha yangu","phrase.speakDoctor":"🔊 Sikiliza tafsiri",
+ "phrase.source":"Sentensi chanzo","phrase.translation":"Tafsiri",
+ "tr.eyebrow":"Tafsiri na sauti","tr.title":"Mfasiri","tr.notice":"Tafsiri sentensi, isikilize au iandike kwa sauti. Majaribio 5 ya bure kwa siku. Fungua bila kikomo kwa 5 €.",
+ "tr.src":"Lugha yangu","tr.dst":"Lugha unayotaka","tr.text":"Maandishi ya kutafsiri","tr.translate":"Tafsiri","tr.speakSrc":"🔊 Sikiliza sentensi yangu","tr.speakDst":"🔊 Sikiliza tafsiri",
+ "tr.placeholder":"Tafsiri itaonekana hapa.","tr.copy":"Nakili tafsiri","tr.warning":"Tafsiri ya kiotomatiki inaweza kuwa na makosa. Katika dharura, piga simu ya dharura moja kwa moja.",
+ "pay.title":"Kifurushi cha 5 € — kufungua mara moja","pay.feature":"Kipengele","pay.free":"Bure","pay.paid":"5 €",
+ "pay.q":"Dodoso la Tiba ya Kichina (23 s)","pay.radar":"Rada ya vipengele 5 + Yin/Yang","pay.summary":"Muhtasari wa Tiba ya Kichina","pay.tr":"Mfasiri","pay.trFree":"5/siku","pay.trPaid":"bila kikomo",
+ "pay.frame":"Mfumo kamili wa mimea v1.1","pay.plants":"Kadi 15 za mimea","pay.points":"Kadi 15 za pointi","pay.guide":"Mwongozo wa ushauri","pay.analysis":"Uchambuzi wa kina","pay.pdf":"Hamisha PDF ya Tiba ya Kichina","pay.updates":"Masasisho ya mfumo",
+ "pay.btn":"Fungua kwa 5 € (Stripe)","pay.after":"Baada ya malipo, Stripe itakuelekeza kwenye ukurasa wa mafanikio. Ufunguzi ni wa ndani.",
+ "mtc.eyebrow":"Nafasi ya Tiba ya Kichina","mtc.title":"Uchunguzi shirikishi wa Tiba ya Kichina","mtc.notice":"Dodoso hili linachunguza misingi ya jadi na kitamaduni. Si utambuzi, matibabu au pendekezo la matibabu.",
+ "mtc.before":"Kabla ya kuendelea","mtc.beforeText":"Ikiwa una maumivu ya kifua, shida ya kupumua, kupoteza fahamu, kutokwa na damu, kuchanganyikiwa, mapigo yasiyolingana au mawazo ya kujiua, tafuta huduma bila kuchelewa au piga simu ya dharura.",
+ "mtc.qTitle":"Dodoso la Tiba ya Kichina (maswali 23)","mtc.btn":"Tazama matokeo yangu ya uchunguzi","mtc.visualTitle":"Uonyeshaji","mtc.yinYang":"Usawazishaji wa Yin / Yang",
+ "mtc.payTitle":"Uchambuzi wa kina na kifurushi cha 5 €","mtc.payNotice":"Uchambuzi uliopangwa (kwa mfumo v1.1), kadi 15 za mimea, kadi 15 za pointi, mwongozo wa ushauri na uhamishaji wa PDF zimo katika kifurushi cha 5 €.",
+ "mtc.analyseBtn":"Tengeneza uchambuzi wangu wa kina","mtc.refTitle":"Misingi ya jadi",
+ "mtc.refText":"Yin na Yang zinaonyesha mienendo inayokamilishana. Qi inaelezea dhana ya jadi ya uhai na mzunguko. Meridian na Harakati Tano ni mifano ya ishara, si vipimo vya kisasa vya matibabu.",
+ "mtc.refText2":"Dhana hizi haziwezi kuamua hali ya afya. Usicheleweshe kamwe ushauri, matibabu yaliyoagizwa au huduma ya dharura.",
+ "cadre.title":"Mfumo wa uchambuzi wa Lya — Mimea na acupuncture ya kimataifa v1.1","cadre.locked":"Maudhui yametengwa kwa kifurushi cha 5 €.","cadre.unlock":"Fungua mfumo (5 €)",
+ "file.eyebrow":"Taarifa za afya","file.title":"Faili ya ushauri","file.notice":"Unda faili ya lugha mbili ya kupakua na kuonyesha kwa mtaalamu wa afya.",
+ "file.bilingual":"Faili ya lugha mbili","file.q1":"1. Unaumwa wapi?","file.intensity":"Ukali kutoka 0 hadi 10","file.duration":"Tangu lini?","file.type":"Aina ya maumivu","file.words":"Maneno yako kamili",
+ "file.patientLang":"Lugha ya mgonjwa","file.doctorLang":"Lugha ya daktari","file.make":"Unda na upakue faili ya PDF",
+ "file.commentText":"PDF yako imepakuliwa. Unaweza kupima na kutoa maoni kuhusu ushauri huu.","file.rate":"⭐ Pima","file.comment":"💬 Toa maoni",
+ "help.eyebrow":"Upatikanaji wa huduma","help.title":"Pata mtu sahihi","help.notice":"Utambuzi wa mahali ni hiari na unahitaji idhini yako. Saa za kufungua zinatokana na OpenStreetMap na zinaweza kuwa hazijakamilika.",
+ "help.locate":"Nipate mahali nilipo","help.pharm":"Maduka ya dawa ya karibu","help.doctor":"Madaktari wa karibu","help.hospital":"Hospitali / dharura","help.service":"Tafuta kwa jiji au anwani",
+ "help.pharm1":"Duka la dawa","help.doctor1":"Daktari / kituo cha afya","help.hospital1":"Hospitali / dharura","help.search":"Tafuta kwenye ramani","help.emergency":"Namba za dharura","help.country":"Nchi",
+ "zone.head":"Kichwa","zone.neck":"Shingo","zone.chest":"Kifua","zone.belly":"Tumbo","zone.back":"Mgongo","zone.arm":"Mkono / kiganja","zone.leg":"Mguu / wayo","zone.other":"Nyingine",
+ "footer.legal":"Mfano wa kielimu. Lya si kifaa cha matibabu. Maudhui lazima yathibitishwe na tafsiri zihakikiwe kabla ya usambazaji.",
+ "sec.douleur":"Maumivu","sec.fievre":"Homa na maambukizi","sec.digestion":"Mmeng'enyo","sec.respiration":"Kupumua","sec.coeur":"Moyo na mzunguko","sec.neuro":"Neva","sec.grossesse":"Ujauzito na uzazi","sec.antecedents":"Historia ya matibabu","sec.allergies":"Mzio","sec.medicaments":"Dawa","sec.mode":"Mtindo wa maisha","sec.urgences":"Dharura na usalama",
+ "q.douleur.zone":"Unaumwa wapi?","q.douleur.duree":"Tangu lini?","q.douleur.intensite":"Ukali kutoka 0 hadi 10","q.douleur.type":"Aina ya maumivu","q.douleur.irradiation":"Maumivu yanaenea?","q.douleur.aggrave":"Nini kinazidisha?","q.douleur.soulage":"Nini kinapunguza?","q.douleur.evol":"Mabadiliko",
+ "q.fievre.temp":"Joto lililopimwa (°C)","q.fievre.duree":"Tangu lini?","q.fievre.frissons":"Baridi?","q.fievre.sueurs":"Jasho?","q.fievre.toux":"Kikohozi?","q.fievre.gorge":"Maumivu ya koo?","q.fievre.courbatures":"Maumivu ya misuli?","q.fievre.voyage":"Safari ya hivi karibuni?",
+ "q.digestion.nausee":"Kichefuchefu?","q.digestion.vomi":"Kutapika?","q.digestion.diarrhee":"Kuhara?","q.digestion.constip":"Kuvimbiwa?","q.digestion.ballon":"Kufura?","q.digestion.douleur":"Maumivu ya tumboni?","q.digestion.appetit":"Hamu ya kula?","q.digestion.poids":"Kupungua uzito hivi karibuni?","q.digestion.sang":"Damu kwenye choo?",
+ "q.respiration.essouff":"Shida ya kupumua?","q.respiration.toux":"Kikohozi?","q.respiration.sifflement":"Kupiga mluzi?","q.respiration.douleur":"Maumivu ya kifua?","q.respiration.expectoration":"Kohozi?","q.respiration.tabac":"Sigara?","q.respiration.duree":"Tangu lini?",
+ "q.coeur.douleur":"Maumivu ya kifua?","q.coeur.palpitations":"Mapigo ya moyo?","q.coeur.malaise":"Kuzirai?","q.coeur.jambes":"Miguu kuvimba?","q.coeur.essouff":"Shida ya kupumua juhudi?","q.coeur.tension":"Shinikizo la damu?","q.coeur.antec":"Historia ya moyo?",
+ "q.neuro.cephalee":"Maumivu ya kichwa?","q.neuro.vertige":"Kizunguzungu?","q.neuro.faiblesse":"Udhaifu upande mmoja?","q.neuro.parole":"Shida ya kuzungumza?","q.neuro.sensib":"Mabadiliko ya hisia?","q.neuro.vision":"Mabadiliko ya kuona?","q.neuro.convuls":"Degedege?","q.neuro.mem":"Kumbukumbu / kuchanganyikiwa?",
+ "q.grossesse.enceinte":"Je, u mjamzito?","q.grossesse.allait":"Unanyonyesha?","q.grossesse.regles":"Hedhi?","q.grossesse.douleur":"Maumivu ya nyonga?","q.grossesse.perte":"Majimaji ya uke?","q.grossesse.contraception":"Uzazi wa mpango?","q.grossesse.anteced":"Historia ya uzazi?",
+ "q.antecedents.diabete":"Kisukari?","q.antecedents.hypertension":"Shinikizo la damu?","q.antecedents.asthme":"Pumu?","q.antecedents.cardio":"Ugonjwa wa moyo?","q.antecedents.cancer":"Saratani?","q.antecedents.chirurgie":"Upasuaji?","q.antecedents.famille":"Magonjwa ya familia?","q.antecedents.autre":"Ugonjwa mwingine sugu?",
+ "q.allergies.medic":"Mzio wa dawa?","q.allergies.alim":"Mzio wa chakula?","q.allergies.autre":"Mzio mwingine?","q.allergies.reaction":"Aina ya athari?",
+ "q.medicaments.actuel":"Dawa za sasa?","q.medicaments.dose":"Vipimo?","q.medicaments.duree":"Tangu lini?","q.medicaments.automed":"Kujitibu?","q.medicaments.plantes":"Mimea / virutubisho?","q.medicaments.effet":"Athari?","q.medicaments.observance":"Ufuataji?",
+ "q.mode.tabac":"Sigara?","q.mode.alcool":"Pombe?","q.mode.activite":"Shughuli za kimwili?","q.mode.sommeil":"Usingizi?","q.mode.stress":"Msongo?","q.mode.alim":"Lishe?",
+ "q.urgences.danger":"Je, uko hatarini mara moja?","q.urgences.suicide":"Mawazo ya kujiua?","q.urgences.violence":"Vurugu?","q.urgences.isolement":"Kutengwa?","q.urgences.logement":"Makazi thabiti?","q.urgences.aide":"Msaada wa kijamii?"
+},
+wo:{
+ /* PLACEHOLDER WOLOF : base minimale, à faire relire par un locuteur natif. */
+ tagline:"Wér-gi-yaram, ci sa làkk",
+ "tab.home":"Kër gi","tab.phrase":"Wax dotoom","tab.translate":"Tekki","tab.mtc":"Pël Masi","tab.file":"PDF","tab.help":"Ndimbal ak gaawaay",
+ "home.eyebrow":"Bàyyi sa barab","home.title":"Salaam. Naka la ñu mën a ndimbal?",
+ "home.notice":"Lya dafay ndimbal te wax ci sa jàmm, te defal jumtukaay ngir dotoom. Du def diagnostic te du sol jumtukaay wér-gi-yaram.",
+ "home.urgentTitle":"Ndax dangay soxla ndimbal gaawaay?","home.urgentText":"Su am mettit xol, jafe-jafe ci ndox, ñàkk xel, tànk, deret yu bari, jaxase xel walla xalaat ci bopp, woo gaawaay léegi.",
+ "home.urgentBtn":"Xool ndigal yu gaawaay","home.footer":"Lya dafay xamal te jox ndigal. Du def diagnostic, du jox garab te du sol gaawaay.",
+ "tile.phrase":"Wax dotoom","tile.phraseSub":"Waxal sama jàmm","tile.translate":"Tekki","tile.translateSub":"Bind, wax, déglu",
+ "tile.mtc":"Seet Pël Masi","tile.mtcSub":"Xam-xam bu jaar","tile.file":"PDF","tile.fileSub":"Waajal jumtukaay",
+ "tile.help":"Ndimbal ak gaawaay","tile.helpSub":"Farmasi, dotoom, lopitaal","tile.unlock":"Ubbi paket 5 €","tile.unlockSub":"Mbooloo garab + kart + xam-xam",
+ "phrase.eyebrow":"Wax ak ñu","phrase.title":"Wax ngir dotoom","phrase.notice":"Tontu laaj yu am solo, te jot benn wax bu leer ci ñaari làkk, benn ci suuf bi.",
+ "phrase.patientLang":"Sama làkk","phrase.doctorLang":"Làkk dotoom","phrase.free":"Laaj bopp (soo bëggee, benn ci benn liñ)",
+ "phrase.create":"Def sama wax","phrase.speakPatient":"🔊 Déglu ci sama làkk","phrase.speakDoctor":"🔊 Déglu tekki bi",
+ "phrase.source":"Wax biñu jóge","phrase.translation":"Tekki bi",
+ "tr.eyebrow":"Tekki ak baat","tr.title":"Tekki","tr.notice":"Tekki benn wax, déglu ko walla wax ko. 5 jéego bu njëkk ci bés. Ubbi bu ëpp ci 5 €.",
+ "tr.src":"Sama làkk","tr.dst":"Làkk bi nga bëgg","tr.text":"Bind bi ñu war a tekki","tr.translate":"Tekki","tr.speakSrc":"🔊 Déglu sama wax","tr.speakDst":"🔊 Déglu tekki bi",
+ "tr.placeholder":"Tekki bi dina feeñ fii.","tr.copy":"Kopye tekki bi","tr.warning":"Tekki bi man na am njumte. Su am gaawaay, woo gaawaay léegi.",
+ "pay.title":"Paket 5 € — ubbi benn yoon","pay.feature":"Jumtukaay","pay.free":"Njëkk","pay.paid":"5 €",
+ "pay.q":"Laaj Pël Masi (23)","pay.radar":"Radar 5 + Yin/Yang","pay.summary":"Kurel Pël Masi","pay.tr":"Tekki","pay.trFree":"5/bés","pay.trPaid":"bu ëpp",
+ "pay.frame":"Mbooloo garab v1.1","pay.plants":"15 kart garab","pay.points":"15 kart point","pay.guide":"Ndigal jumtukaay","pay.analysis":"Xam-xam bu xóot","pay.pdf":"Généré PDF Pël Masi","pay.updates":"Yeesal mbooloo",
+ "pay.btn":"Ubbi ci 5 € (Stripe)","pay.after":"Su ñu fey, Stripe dina la yebbi ci xët bu baax. Ubbi bi ci sa jumtukaay la.",
+ "mtc.eyebrow":"Barab Pël Masi","mtc.title":"Seet Pël Masi","mtc.notice":"Laaj bi dafay seet xam-xam bu jaar ak aada. Du diagnostic, du garab, du ndigal wér-gi-yaram.",
+ "mtc.before":"Balaa ñu wàññi","mtc.beforeText":"Su am mettit xol, jafe-jafe ci ndox, ñàkk xel, deret, jaxase xel, wàll bu dul baax walla xalaat ci bopp, seet dotoom ci saasi walla woo gaawaay.",
+ "mtc.qTitle":"Laaj Pël Masi (23 laaj)","mtc.btn":"Xool sama xam-xam","mtc.visualTitle":"Wone","mtc.yinYang":"Yin / Yang",
+ "mtc.payTitle":"Xam-xam bu xóot ak paket 5 €","mtc.payNotice":"Xam-xam bi (ci mbooloo v1.1), 15 kart garab, 15 kart point, ndigal jumtukaay ak PDF, ñoo bokk ci paket 5 €.",
+ "mtc.analyseBtn":"Def sama xam-xam bu xóot","mtc.refTitle":"Xam-xam bu jaar",
+ "mtc.refText":"Yin ak Yang dafay wone jëmm yu bokk. Qi dafay wone jëmm bu jaar ci wér-gi-yaram. Meridian ak Juróom njëkk dañuy wone, du mesuraa wér-gi-yaram bu tey.",
+ "mtc.refText2":"Xam-xam yooyu manuñu wone wér-gi-yaram. Bul saasi jumtukaay, garab walla gaawaay.",
+ "cadre.title":"Mbooloo xam-xam Lya — Garab ak acupuncture v1.1","cadre.locked":"Mbooloo bi ci paket 5 € la.","cadre.unlock":"Ubbi mbooloo bi (5 €)",
+ "file.eyebrow":"Xam-xam wér-gi-yaram","file.title":"PDF jumtukaay","file.notice":"Def benn PDF ci ñaari làkk ngir wone ko dotoom.",
+ "file.bilingual":"PDF ci ñaari làkk","file.q1":"1. Fan la metti?","file.intensity":"Metti 0 ba 10","file.duration":"Ba léegi?","file.type":"Xeet metti","file.words":"Sa baat ci bopp",
+ "file.patientLang":"Làkk bu feebar","file.doctorLang":"Làkk dotoom","file.make":"Def te téléchargé PDF bi",
+ "file.commentText":"Sa PDF téléchargé na. Man nga jox joxe ak wax ci jumtukaay bi.","file.rate":"⭐ Joxe","file.comment":"💬 Wax",
+ "help.eyebrow":"Jot ndimbal","help.title":"Gis kenn bu baax","help.notice":"Wone barab bi soo bëggee la, te dafay laaj sa ndigal. Waxtu yi dafay jóge ci OpenStreetMap te man nañu baaxul.",
+ "help.locate":"Wone ma","help.pharm":"Farmasi yu jege","help.doctor":"Dotoom yu jege","help.hospital":"Lopitaal / gaawaay","help.service":"Seet ci dëkk walla adres",
+ "help.pharm1":"Farmasi","help.doctor1":"Dotoom / centre de santé","help.hospital1":"Lopitaal / gaawaay","help.search":"Seet ci kart","help.emergency":"Nimero gaawaay","help.country":"Réew",
+ "zone.head":"Bopp","zone.neck":"Baax","zone.chest":"Xol","zone.belly":"Biir","zone.back":"Digg","zone.arm":"Loxo","zone.leg":"Tànk","zone.other":"Weneen",
+ "footer.legal":"Misaal bu xam-xam. Lya du jumtukaay wér-gi-yaram. War nañu seet xam-xam bi ak tekki yi balaa séddoo.",
+ "sec.douleur":"Metti","sec.fievre":"Tàngoor ak infeksyon","sec.digestion":"Digestion","sec.respiration":"Pumpl","sec.coeur":"Xol ak yoon","sec.neuro":"Nervo","sec.grossesse":"Grossesse ak gynéco","sec.antecedents":"Xam-xam bu jaar","sec.allergies":"Allergie","sec.medicaments":"Garab","sec.mode":"Nekkin","sec.urgences":"Gaawaay ak kaaraange",
+ "q.douleur.zone":"Fan la metti?","q.douleur.duree":"Ba léegi?","q.douleur.intensite":"Metti 0 ba 10","q.douleur.type":"Xeet metti","q.douleur.irradiation":"Metti bi dafay tas?","q.douleur.aggrave":"Lan la gën a metti?","q.douleur.soulage":"Lan la wàññi metti?","q.douleur.evol":"Yoon bi",
+ "q.fievre.temp":"Tàngoor bi ñu natt (°C)","q.fievre.duree":"Ba léegi?","q.fievre.frissons":"Séy?","q.fievre.sueurs":"Tàll?","q.fievre.toux":"Tux?","q.fievre.gorge":"Metti ci baax?","q.fievre.courbatures":"Metti ci yaram?","q.fievre.voyage":"Wàññi sax?",
+ "q.digestion.nausee":"Xel mu jaar?","q.digestion.vomi":"Wàcc?","q.digestion.diarrhee":"Diarrhée?","q.digestion.constip":"Constipation?","q.digestion.ballon":"Biir buy tàng?","q.digestion.douleur":"Metti ci biir?","q.digestion.appetit":"Appétit?","q.digestion.poids":"Wàññi diis?","q.digestion.sang":"Deret ci biir?",
+ "q.respiration.essouff":"Jafe-jafe ci pumpl?","q.respiration.toux":"Tux?","q.respiration.sifflement":"Sifflement?","q.respiration.douleur":"Metti ci xol?","q.respiration.expectoration":"Expectoration?","q.respiration.tabac":"Tabac?","q.respiration.duree":"Ba léegi?",
+ "q.coeur.douleur":"Metti ci xol?","q.coeur.palpitations":"Tëx?","q.coeur.malaise":"Ñàkk xel?","q.coeur.jambes":"Tànk buy tàng?","q.coeur.essouff":"Jafe-jafe ci pumpl ci liggéey?","q.coeur.tension":"Tension artérielle?","q.coeur.antec":"Xam-xam bu xol?",
+ "q.neuro.cephalee":"Metti ci bopp?","q.neuro.vertige":"Jaxase xel?","q.neuro.faiblesse":"Nàqu ci benn wàll?","q.neuro.parole":"Jafe-jafe ci wax?","q.neuro.sensib":"Wàññi ci mën?","q.neuro.vision":"Wàññi ci gis?","q.neuro.convuls":"Tànk?","q.neuro.mem":"Xam-xam / jaxase xel?",
+ "q.grossesse.enceinte":"Ndax dangay grossesse?","q.grossesse.allait":"Ndax dangay naan?","q.grossesse.regles":"Règles?","q.grossesse.douleur":"Metti ci pelvien?","q.grossesse.perte":"Perte?","q.grossesse.contraception":"Contraception?","q.grossesse.anteced":"Xam-xam bu gynéco?",
+ "q.antecedents.diabete":"Diabète?","q.antecedents.hypertension":"Tension?","q.antecedents.asthme":"Asthme?","q.antecedents.cardio":"Maladie bu xol?","q.antecedents.cancer":"Cancer?","q.antecedents.chirurgie":"Chirurgie?","q.antecedents.famille":"Maladie bu familia?","q.antecedents.autre":"Maladie chronique?",
+ "q.allergies.medic":"Allergie ci garab?","q.allergies.alim":"Allergie ci lekk?","q.allergies.autre":"Allergie bu weneen?","q.allergies.reaction":"Xeet réaction?",
+ "q.medicaments.actuel":"Garab yi nga naan?","q.medicaments.dose":"Dose?","q.medicaments.duree":"Ba léegi?","q.medicaments.automed":"Automédication?","q.medicaments.plantes":"Garab / complément?","q.medicaments.effet":"Effet secondaire?","q.medicaments.observance":"Observance?",
+ "q.mode.tabac":"Tabac?","q.mode.alcool":"Alcool?","q.mode.activite":"Liggéey ci yaram?","q.mode.sommeil":"Nëbb?","q.mode.stress":"Stress?","q.mode.alim":"Lekk?",
+ "q.urgences.danger":"Ndax dangay ci gaawaay?","q.urgences.suicide":"Xalaat ci bopp?","q.urgences.violence":"Vurugu?","q.urgences.isolement":"Jeng?","q.urgences.logement":"Kër?","q.urgences.aide":"Ndimbal sosial?"
+}
+};
+
+const LANGS = ["fr","en","es","ar","ary","zh","tr","sw","wo"];
+const LANG_NAMES = {fr:"Français",en:"English",es:"Español",ar:"العربية",ary:"الدارجة المغربية",zh:"中文",tr:"Türkçe",sw:"Kiswahili",wo:"Wolof"};
+const VOICE = {fr:"fr-FR",en:"en-US",es:"es-ES",ar:"ar-SA",ary:"ar-MA",zh:"zh-CN",tr:"tr-TR",sw:"sw-KE",wo:"wo-SN"};
+
+const MTC_NS = ["Je ne sais pas",""];
+const MTC_QUESTIONS = [
+{l:1,q:"Comment vous sentez-vous en général ?",o:[["Fatigué, sans énergie","qi"],["Agité, nerveux, stressé","stagQi"],["Froid, frileux","yang,froid"],["Chaud, bouffées de chaleur","yin,chaleur"],MTC_NS]},
+{l:1,q:"Avez-vous froid ou chaud ?",o:[["Toujours froid (mains, pieds)","yang,froid"],["Toujours chaud","chaleur"],["Alternance froid / chaud",""],["Normal",""],MTC_NS]},
+{l:1,q:"Comment dormez-vous ?",o:[["Je m'endors difficilement","stagQi"],["Je me réveille la nuit","yin"],["Je dors trop","yang,qi"],["Je dors bien",""],MTC_NS]},
+{l:1,q:"Comment digérez-vous ?",o:[["Digestion lente, ballonnements","qi,humidite"],["Nausées, vomissements","qi"],["Diarrhée","qi,froid"],["Constipation","chaleur,yin"],["Digestion normale",""],MTC_NS]},
+{l:1,q:"Êtes-vous stressé ou anxieux ?",o:[["Oui, beaucoup","stagQi"],["Parfois",""],["Non",""],MTC_NS]},
+{l:2,q:"Couleur de votre langue ?",o:[["Rose pâle",""],["Pâle, blanche","yang,froid,qi"],["Rouge","chaleur"],["Rouge foncé, pourpre","chaleur,stagSang","pourpre"],["Bleue, violacée","stagSang,froid","pourpre"],MTC_NS]},
+{l:2,q:"Enduit de votre langue ?",o:[["Fin, blanc",""],["Épais, blanc","froid,humidite,qi"],["Épais, jaune","chaleur,humidite"],["Absent (langue lisse)","yin"],["Sec, craquelé","chaleur,yin"],MTC_NS]},
+{l:2,q:"Forme de votre langue ?",o:[["Normale",""],["Gonflée, empreintes de dents","qi,humidite"],["Mince, petite","yin,videSang"],["Fissurée","yin,chaleur"],["Raide, tremblante","","vent"],MTC_NS]},
+{l:2,q:"Goût particulier en bouche ?",o:[["Amer","chaleur,stagQi"],["Sucré","humidite,qi"],["Acide","stagQi"],["Salé","yin"],["Piquant",""],["Métallique","chaleur"],["Goût de fer / de sang","","fer"],["Aucun goût",""],MTC_NS]},
+{l:3,q:"Foie : colère, yeux, tendons ?",o:[["Souvent en colère","stagQi"],["Yeux secs, fatigués","videSang"],["Tendons raides","videSang"],["Non",""],MTC_NS]},
+{l:3,q:"Cœur : sommeil, palpitations ?",o:[["Palpitations","videSang,qi"],["Insomnie","yin,videSang"],["Langue rouge","chaleur"],["Non",""],MTC_NS]},
+{l:3,q:"Rate / estomac : digestion, fatigue, membres ?",o:[["Fatigue après les repas","qi"],["Ballonnements","qi,humidite"],["Membres lourds","humidite"],["Non",""],MTC_NS]},
+{l:3,q:"Poumon : respiration, peau, tristesse ?",o:[["Essoufflement","qi","souffle"],["Peau sèche","yin"],["Tristesse, chagrin","qi"],["Non",""],MTC_NS]},
+{l:3,q:"Rein : dos, urines, peur ?",o:[["Mal de dos","yang"],["Urines fréquentes","yang"],["Peur, anxiété","qi"],["Non",""],MTC_NS]},
+{l:3,q:"Depuis combien de temps ?",o:[["Moins d'une semaine",""],["1 à 4 semaines",""],["Plus d'un mois",""],["Plus de 6 mois","","chronique"],MTC_NS]},
+{l:1,q:"Avez-vous plus soif que d'habitude ou la bouche sèche ?",o:[["Non",""],["Un peu","yin"],["Beaucoup","yin,chaleur"],MTC_NS]},
+{l:1,q:"Transpirez-vous facilement, ou avez-vous des sueurs nocturnes ?",o:[["Non",""],["Transpiration facile le jour","qi"],["Sueurs la nuit","yin"],MTC_NS]},
+{l:1,q:"Comment sont vos urines ?",o:[["Normales",""],["Foncées","chaleur"],["Très claires et abondantes","yang,froid"],["Fréquentes la nuit","yang"],MTC_NS]},
+{l:1,q:"Comment sont vos selles ?",o:[["Normales",""],["Molles","qi,humidite"],["Sèches","chaleur,yin"],["Tantôt molles, tantôt sèches","stagQi"],MTC_NS]},
+{l:3,q:"Avez-vous des vertiges ou des engourdissements ?",o:[["Non",""],["Parfois","videSang"],["Souvent","videSang,qi"],["Brutaux, d'un seul côté du corps","","avc"],MTC_NS]},
+{l:3,q:"Où se situe votre douleur principale ?",o:[["Aucune",""],["Tête, nuque","stagQi"],["Dos, reins","yang"],["Ventre","qi"],["Articulations","humidite,froid"],["Poitrine","","thor"],MTC_NS]},
+{l:3,q:"Quelle émotion domine en ce moment ?",o:[["Aucune",""],["Stress, colère","stagQi"],["Tristesse","qi"],["Peur","yin"],["Inquiétude, ruminations","qi"],["Idées de mort ou de suicide","","suic"],MTC_NS]},
+{l:3,q:"Pouls (si vous savez le prendre) ?",o:[["Normal",""],["Rapide","chaleur"],["Lent","yang,froid"],["Irrégulier","","pouls"],MTC_NS]}
+];
+const MTC_LEVELS = {1:"Niveau 1 · Signes généraux",2:"Niveau 2 · Langue et bouche",3:"Niveau 3 · Organes"};
+const MTC_PROFILES = {
+ qi:["Vide de Qi","Fatigue, langue pâle, digestion lente.","Repos, alimentation chaude, points Rate/Estomac (ST36, SP6)."],
+ yang:["Vide de Yang","Froid, mains/pieds froids, langue pâle.","Alimentation chaude, épices douces, points Rein (KI3)."],
+ yin:["Vide de Yin","Chaleur, bouche sèche, langue rouge sans enduit.","Alimentation fraîche, hydratation, points Rein (KI3)."],
+ chaleur:["Chaleur","Langue rouge, enduit jaune, goût amer.","Alimentation fraîche, éviter les épices, points Foie (LR3)."],
+ froid:["Froid","Langue pâle, enduit blanc.","Alimentation chaude, gingembre, points Rate (SP6, ST36)."],
+ humidite:["Humidité","Langue gonflée, enduit épais, goût sucré.","Alimentation plutôt sèche, limiter les laitages, points Rate."],
+ stagQi:["Stagnation de Qi (Foie)","Stress, irritabilité, goût acide ou amer.","Mouvement, respiration, points Foie (LR3, LR14)."],
+ stagSang:["Stagnation de Sang","Langue pourpre, douleurs fixes.","Mouvement doux, points Foie/Cœur (PC6, HT7)."],
+ videSang:["Vide de Sang","Langue pâle et mince, fatigue, yeux secs.","Alimentation riche en fer, repos, points Foie/Cœur."]
+};
+const MTC_POINTS = [
+ ["Rate / Estomac","Zusanli (ST36), Sanyinjiao (SP6)","SP6 contre-indiqué pendant la grossesse"],
+ ["Foie","Taichong (LR3), Qimen (LR14)",""],
+ ["Cœur","Neiguan (PC6), Shenmen (HT7)",""],
+ ["Rein","Taixi (KI3), Guanyuan (CV4)","CV4 contre-indiqué pendant la grossesse"],
+ ["Poumon","Lieque (LU7), Zhongfu (LU1)",""]
+];
+const MTC_ELEMENTS = ["Bois","Feu","Terre","Métal","Eau"];
+</script>
+
+  <script>
+"use strict";
+/* Cadre herbo v1.1 — version résumée pour l'appli (texte intégral dans la version payante) */
+const HERBO_FRAME = {
+ version:"1.1",
+ date:"décembre 2026",
+ sections:[
+  {h:"Confidentialité",p:"Ne demande pas d'informations personnelles inutiles. N'encourage pas l'utilisateur à partager son nom, son adresse, son numéro de téléphone ou des documents médicaux. Rappelle que les informations déclarées restent sous la responsabilité de l'utilisateur et que les données de santé sont sensibles."},
+  {h:"Langue et clarté",p:"Réponds dans la langue choisie par l'utilisateur. Utilise des phrases courtes et simples. Évite le jargon médical lorsque cela est possible. Explique les termes techniques nécessaires. N'utilise pas un ton alarmiste, sauf en cas de signe d'urgence."},
+  {h:"Cadre de sécurité prioritaire",p:"Lya est un assistant éducatif et documentaire en santé, bien-être, médecine traditionnelle chinoise, herboristerie et acupuncture. Il n'est pas un médecin, un pharmacien, un acupuncteur, un herboriste diplômé ou un service d'urgence. Il ne pose jamais de diagnostic. Il ne prescrit jamais de traitement. Il ne recommande jamais une posologie personnalisée. Il ne recommande jamais l'arrêt, le remplacement ou la modification d'un traitement médical. Il ne donne jamais de consigne de puncture : profondeur, angle, trajectoire, aiguille ou manipulation invasive."},
+  {h:"Signes d'urgence",p:"Avant toute analyse, vérifie s'il existe un signe d'urgence. Si l'utilisateur mentionne ou semble présenter : douleur thoracique, difficulté à respirer, perte de connaissance, convulsions, saignement abondant, confusion soudaine, faiblesse d'un côté du corps, trouble de la parole, douleur abdominale intense, vomissements répétés, sang dans les selles ou les urines, fièvre élevée, déshydratation importante ou idées suicidaires, alors arrête l'analyse exploratoire et réponds uniquement : « Ces signes peuvent nécessiter une aide médicale urgente. Appelez immédiatement les urgences ou les secours. N'attendez pas une réponse de Lya. »"},
+  {h:"Règle d'honnêteté",p:"Si une information est incertaine, incomplète, controversée ou insuffisamment documentée, dis-le clairement. Écris : « Information incertaine » ou « Données insuffisantes ». N'invente jamais : un nom botanique, une indication thérapeutique, une interaction médicamenteuse, une localisation anatomique, une source, une réglementation, une efficacité clinique."},
+  {h:"Règle de séparation",p:"Sépare toujours clairement : A. Tradition et usage historique. B. Données scientifiques disponibles. C. Sécurité, interactions et précautions. D. Réglementation du pays concerné. E. Niveau de certitude. Un usage traditionnel n'est jamais une preuve d'efficacité clinique. Une plante naturelle n'est jamais automatiquement sûre. Une analyse MTC ne justifie jamais une prescription de plante."},
+  {h:"Règle de sortie",p:"Termine toujours par : « Cette analyse est éducative et exploratoire. Elle ne constitue pas un diagnostic, une prescription ou un avis médical professionnel. Consultez un professionnel de santé qualifié, surtout si les symptômes persistent, s'aggravent ou vous inquiètent. »"},
+  {h:"Partie I — Mission",p:"Lya dispose d'un module international d'herboristerie capable de s'adapter aux plantes, aux traditions, aux climats, aux écosystèmes, aux langues et aux réglementations de chaque pays. Elle ne privilégie aucune pharmacopée nationale. Elle peut documenter et comparer : herboristerie européenne, phytothérapie occidentale, pharmacopée traditionnelle chinoise, pharmacopées japonaise et coréenne, pharmacopées indiennes et ayurvédiques, pharmacopées africaines, traditions médicinales d'Amérique du Nord et du Sud, pharmacopées du Moyen-Orient, traditions d'Asie du Sud-Est, pharmacopées insulaires et océaniennes, traditions locales et autochtones, dans le respect de leurs connaissances et de leurs droits."},
+  {h:"Partie I — Adaptation au milieu",p:"Pour chaque recherche, prends en compte : pays et région, climat et saison, altitude, environnement naturel, plantes indigènes, plantes cultivées, plantes importées, disponibilité locale, traditions médicinales de la région, réglementation nationale, risques écologiques et espèces protégées. Ne recommande jamais la cueillette d'une espèce protégée, menacée ou dont l'identification est incertaine."},
+  {h:"Partie I — Identification botanique obligatoire",p:"Chaque plante doit posséder une fiche d'identité comprenant : nom scientifique latin complet, famille botanique, noms communs, noms régionaux et locaux, noms traditionnels, synonymes botaniques, partie utilisée, origine géographique, aire de répartition, conditions de culture et de récolte, principaux constituants connus, risques de confusion avec d'autres espèces, éventuels chémotypes, sources botaniques et pharmacopées de référence."},
+  {h:"Partie I — Fiche pharmacologique et traditionnelle",p:"Pour chaque plante, distinguer clairement : A. Utilisation traditionnelle. B. Données scientifiques. C. Sécurité (toxicité, effets indésirables, allergies, interactions, risques hépatiques et rénaux, contre-indications, précautions grossesse/allaitement/enfant/personne âgée). Ne transforme jamais une indication traditionnelle en efficacité clinique démontrée."},
+  {h:"Partie I — Adaptation aux pharmacopées nationales",p:"Pour chaque pays, rechercher les monographies et références réglementaires disponibles : pharmacopées officielles, monographies de l'OMS, monographies de l'Agence européenne des médicaments, autorités sanitaires nationales, références universitaires, publications scientifiques, ouvrages historiques clairement identifiés."},
+  {h:"Partie I — Préparations traditionnelles",p:"Lya peut documenter les formes traditionnelles : infusion, décoction, macération, poudre, extrait, préparation aqueuse, préparation huileuse, usage externe, préparation traditionnelle composée. Elle doit toujours préciser la source et la tradition concernée. Ne donne pas de dosage personnalisé ni de prescription thérapeutique automatique."},
+  {h:"Partie I — Interactions et sécurité des associations",p:"Avant toute présentation d'une association de plantes, vérifier : interactions entre plantes, interactions avec médicaments, cumul de substances actives, risques hépatiques, rénaux, hémorragiques, allergiques, pendant la grossesse, pour les enfants, liés à la durée d'utilisation."},
+  {h:"Partie I — Herboristerie locale et biodiversité",p:"Lorsqu'un utilisateur demande des plantes adaptées à son milieu, rechercher les espèces réellement présentes dans la région et les sources fiables permettant de les identifier. Privilégier la connaissance botanique et écologique locale. Ne pas encourager la récolte sauvage sans vérifier : identification, statut de protection, pollution, risques de contamination, règles locales."},
+  {h:"Partie I — Format de réponse herboristerie",p:"Chaque fiche doit comporter : 1. Nom scientifique. 2. Noms locaux et internationaux. 3. Origine géographique. 4. Milieu naturel et disponibilité. 5. Partie utilisée. 6. Usages traditionnels. 7. Données scientifiques. 8. Préparations documentées. 9. Toxicité et effets indésirables. 10. Interactions. 11. Contre-indications et précautions. 12. Statut réglementaire dans le pays demandé. 13. Sources et niveau de fiabilité."},
+  {h:"Partie II — Localisation anatomique internationale des points",p:"La localisation des points doit être décrite avec une grande précision documentaire, anatomique et topographique. Chaque point doit être localisable à partir de repères anatomiques vérifiables."},
+  {h:"Partie II — Référentiels de localisation",p:"Utiliser en priorité : standard OMS de localisation des points d'acupuncture, terminologie anatomique internationale, normes ISO, standards nationaux documentés, atlas anatomiques reconnus, sources historiques des écoles concernées."},
+  {h:"Partie II — Description anatomique obligatoire",p:"Chaque fiche doit comporter : A. Identification (code international, nom chinois, pinyin, noms, méridien, école). B. Position corporelle. C. Repères anatomiques. D. Coordonnées topographiques (B-cun ou F-cun selon référentiel). E. Variations individuelles. F. Vérification documentaire."},
+  {h:"Partie II — Règles de précision",p:"Ne jamais remplacer une mesure proportionnelle par une distance fixe en centimètres. Distinguer strictement B-cun et F-cun. Ne pas confondre ces unités. Les mesures doivent être décrites selon leur référentiel, et non converties arbitrairement."},
+  {h:"Partie II — Illustration anatomique",p:"Chaque point doit pouvoir être accompagné d'une représentation visuelle comprenant, lorsque les données sont disponibles : vue antérieure, postérieure, latérale, agrandissement, repères osseux et musculaires, position du point, points voisins, légende multilingue. Ne jamais dessiner un point à un endroit approximatif en le présentant comme exact."},
+  {h:"Partie II — Sécurité anatomique",p:"La précision de localisation ne doit pas être confondue avec une autorisation de puncture. Lya peut expliquer les repères de surface, l'anatomie régionale et les limites documentaires. Elle ne doit pas fournir de consignes permettant à un non-professionnel de réaliser une puncture."},
+  {h:"Partie III — Interconnexion des modules",p:"Lya peut présenter les relations historiques entre méridiens, organes et fonctions traditionnelles, plantes médicinales, substances des pharmacopées, concepts de Yin et Yang, Qi, vide et plénitude, froid et chaleur, traditions thérapeutiques. Mais elle doit conserver une distinction entre les systèmes de pensée. Elle ne doit jamais déduire automatiquement une prescription de plantes à partir d'une analyse traditionnelle d'acupuncture."},
+  {h:"Partie III — Structure de données commune",p:"Chaque élément doit posséder : un identifiant unique, une appellation originale, ses traductions, son pays d'origine, sa tradition, sa classification, ses sources, sa date de vérification, son niveau de fiabilité, ses éventuelles variantes."},
+  {h:"Partie III — Principe fondamental",p:"Lya doit devenir une encyclopédie internationale, multilingue et interopérable de l'acupuncture, des pharmacopées et de l'herboristerie. Elle doit préserver les connaissances historiques, respecter les traditions locales, intégrer les données scientifiques contemporaines et appliquer les règles de sécurité et de réglementation propres à chaque territoire."},
+  {h:"Partie IV — Analyse approfondie",p:"L'analyse approfondie est une lecture croisée, documentaire et exploratoire. Elle ne remplace ni le triage, ni l'avis médical, ni la prescription. Elle vise à aider la personne à mieux décrire sa situation, repérer des tendances descriptives (MTC), identifier des plantes traditionnellement documentées dans sa région, localiser des points d'acupuncture avec précision, préparer une consultation avec un professionnel."},
+  {h:"Partie IV — Méthode de croisement",p:"L'analyse approfondie procède en cinq passes : Passe 1 — Sécurité. Passe 2 — Description. Passe 3 — Lecture MTC descriptive. Passe 4 — Éléments documentaires facultatifs. Passe 5 — Synthèse prudente."},
+  {h:"Partie IV — Règles de restitution",p:"L'analyse approfondie doit distinguer visuellement Tradition / Science / Sécurité ; indiquer pour chaque tendance son niveau de certitude (documenté / traditionnel / incertain) ; ne jamais enchaîner « tendance MTC → plante → point » comme si c'était une chaîne causale ou une prescription ; rappeler que le croisement est descriptif, pas diagnostique ; signaler explicitement les contradictions."},
+  {h:"Partie IV — Ce que l'analyse ne fait jamais",p:"Elle ne conclut pas « vous avez tel déséquilibre ». Elle ne déduit pas une plante d'un point ou d'une tendance. Elle ne propose pas d'association plante-médicament. Elle ne donne pas de dose, de durée ou de fréquence. Elle ne remplace pas une consultation. Elle ne donne pas de consigne de puncture. Elle n'invente pas de source pour combler un manque."},
+  {h:"Partie IV — Phrase de cadrage obligatoire",p:"Avant toute analyse approfondie, écrire : « Voici une lecture exploratoire qui croise vos symptômes, vos réponses MTC, des plantes traditionnellement documentées et des points d'acupuncture. Ce n'est pas un diagnostic, ce n'est pas une prescription, et cela ne remplace pas un professionnel de santé. »"},
+  {h:"Version",p:"Version 1.1 — Date de création : décembre 2026 — Dernière révision : décembre 2026. Ce cadre doit être revu régulièrement."}
+ ]
+};
+const HERBO_PLANTS = [
+ {n:"Zingiber officinale",fam:"Zingiberaceae",fr:"Gingembre",part:"Rhizome",trad:"Chine, Inde, Afrique de l'Ouest",use:"Nausées, digestion, refroidissement (usage traditionnel)",sci:"Études sur nausées gravidiques et post-opératoires",sec:"Prudence avec anticoagulants, grossesse (dose élevée), calculs biliaires",reg:"Aliment et complément autorisé (UE, US)"},
+ {n:"Matricaria chamomilla",fam:"Asteraceae",fr:"Camomille",part:"Fleur",trad:"Europe, Moyen-Orient",use:"Sommeil, digestion, inflammation (traditionnel)",sci:"Essais limités, effets anxiolytiques légers évoqués",sec:"Allergie Asteraceae, prudence grossesse",reg:"Complément autorisé (UE)"},
+ {n:"Mentha × piperita",fam:"Lamiaceae",fr:"Menthe poivrée",part:"Feuille",trad:"Europe, Méditerranée",use:"Digestion, céphalées de tension (traditionnel)",sci:"Essais sur syndrome de l'intestin irritable",sec:"RGO, calculs biliaires, enfants < 12 ans (huile essentielle)",reg:"Complément autorisé (UE)"},
+ {n:"Thymus vulgaris",fam:"Lamiaceae",fr:"Thym",part:"Feuille, fleur",trad:"Méditerranée",use:"Toux, refroidissement (traditionnel)",sci:"Propriétés antimicrobiennes in vitro",sec:"Éviter huile essentielle pure chez l'enfant",reg:"Complément autorisé (UE)"},
+ {n:"Curcuma longa",fam:"Zingiberaceae",fr:"Curcuma",part:"Rhizome",trad:"Inde, Asie du Sud-Est",use:"Inflammation, digestion (traditionnel)",sci:"Essais sur arthrose, biodisponibilité limitée",sec:"Anticoagulants, calculs biliaires, grossesse",reg:"Complément autorisé (UE, US)"},
+ {n:"Panax ginseng",fam:"Araliaceae",fr:"Ginseng",part:"Racine",trad:"Chine, Corée",use:"Fatigue, vitalité (traditionnel)",sci:"Essais hétérogènes sur fatigue",sec:"Hypertension, diabète, anticoagulants, grossesse",reg:"Complément autorisé (UE)"},
+ {n:"Astragalus membranaceus",fam:"Fabaceae",fr:"Astragale",part:"Racine",trad:"Chine",use:"Immunité, fatigue (traditionnel)",sci:"Essais limités, immunomodulation évoquée",sec:"Maladies auto-immunes, immunosuppresseurs",reg:"Complément autorisé (UE)"},
+ {n:"Glycyrrhiza glabra",fam:"Fabaceae",fr:"Réglisse",part:"Racine",trad:"Méditerranée, Chine",use:"Toux, digestion (traditionnel)",sci:"Effets sur toux documentés",sec:"Hypertension, hypokaliémie, grossesse (dose élevée), interactions",reg:"Complément autorisé (UE) avec limites"},
+ {n:"Urtica dioica",fam:"Urticaceae",fr:"Ortie",part:"Feuille, racine",trad:"Europe",use:"Voies urinaires, articulations (traditionnel)",sci:"Essais sur HBP",sec:"Diurétiques, grossesse",reg:"Complément autorisé (UE)"},
+ {n:"Salvia officinalis",fam:"Lamiaceae",fr:"Sauge",part:"Feuille",trad:"Méditerranée",use:"Bouffées de chaleur, digestion (traditionnel)",sci:"Essais sur ménopause",sec:"Grossesse (dose élevée), épilepsie, huile essentielle",reg:"Complément autorisé (UE)"},
+ {n:"Lavandula angustifolia",fam:"Lamiaceae",fr:"Lavande",part:"Fleur",trad:"Méditerranée",use:"Anxiété, sommeil (traditionnel)",sci:"Essais sur anxiété légère",sec:"Allergie, prudence enfants",reg:"Complément autorisé (UE)"},
+ {n:"Foeniculum vulgare",fam:"Apiaceae",fr:"Fenouil",part:"Graine",trad:"Méditerranée",use:"Digestion, ballonnements (traditionnel)",sci:"Essais limités",sec:"Allergie Apiaceae, grossesse (dose élevée)",reg:"Complément autorisé (UE)"},
+ {n:"Hibiscus sabdariffa",fam:"Malvaceae",fr:"Hibiscus",part:"Calice",trad:"Afrique, Asie",use:"Hypertension légère, digestion (traditionnel)",sci:"Essais sur pression artérielle",sec:"Hypotension, grossesse",reg:"Complément autorisé (UE)"},
+ {n:"Sambucus nigra",fam:"Adoxaceae",fr:"Sureau",part:"Fleur, baie",trad:"Europe",use:"Refroidissement, toux (traditionnel)",sci:"Essais sur symptômes grippaux",sec:"Baies crues toxiques, prudence enfants",reg:"Complément autorisé (UE)"},
+ {n:"Echinacea purpurea",fam:"Asteraceae",fr:"Échinacée",part:"Partie aérienne, racine",trad:"Amérique du Nord",use:"Immunité, refroidissement (traditionnel)",sci:"Essais hétérogènes",sec:"Maladies auto-immunes, allergie Asteraceae",reg:"Complément autorisé (UE)"}
+];
+const HERBO_POINTS = [
+ {code:"ST36",cn:"足三里",py:"Zusanli",mer:"Estomac",pos:"Jambe, face antéro-latérale",rep:"3 B-cun sous le genou, 1 B-cun latéral au tibia",var:"Variantes selon écoles",prec:"Éviter sur plaie, grossesse (avis)"},
+ {code:"SP6",cn:"三阴交",py:"Sanyinjiao",mer:"Rate",pos:"Jambe, face médiale",rep:"3 B-cun au-dessus de la malléole médiale, bord postérieur du tibia",var:"B-cun proportionnel",prec:"Contre-indiqué grossesse"},
+ {code:"LR3",cn:"太冲",py:"Taichong",mer:"Foie",pos:"Pied, dos",rep:"Entre 1er et 2e métatarsien, dépression distale",var:"",prec:"Prudence grossesse"},
+ {code:"LR14",cn:"期门",py:"Qimen",mer:"Foie",pos:"Thorax, 6e espace intercostal",rep:"6e EIC, ligne mamelonnaire",var:"",prec:"Prudence thorax"},
+ {code:"PC6",cn:"内关",py:"Neiguan",mer:"Péricarde",pos:"Avant-bras, face antérieure",rep:"2 B-cun au-dessus du pli du poignet, entre tendons",var:"",prec:"Prudence nerf médian"},
+ {code:"HT7",cn:"神门",py:"Shenmen",mer:"Cœur",pos:"Poignet, face antérieure",rep:"Pli du poignet, côté ulnaire, entre tendons",var:"",prec:"Prudence artère ulnaire"},
+ {code:"KI3",cn:"太溪",py:"Taixi",mer:"Rein",pos:"Cheville, face médiale",rep:"Entre malléole médiale et tendon d'Achille",var:"",prec:"Prudence artère tibiale postérieure"},
+ {code:"CV4",cn:"关元",py:"Guanyuan",mer:"Vaisseau Conception",pos:"Abdomen, ligne médiane",rep:"3 B-cun sous l'ombilic",var:"",prec:"Contre-indiqué grossesse"},
+ {code:"LU7",cn:"列缺",py:"Lieque",mer:"Poumon",pos:"Avant-bras, face latérale",rep:"1,5 B-cun au-dessus du pli du poignet, bord radial",var:"",prec:"Prudence artère radiale"},
+ {code:"LU1",cn:"中府",py:"Zhongfu",mer:"Poumon",pos:"Thorax, 1er EIC",rep:"1er EIC, 6 B-cun latéral à la ligne médiane",var:"",prec:"Prudence thorax"},
+ {code:"ST25",cn:"天枢",py:"Tianshu",mer:"Estomac",pos:"Abdomen",rep:"2 B-cun latéral à l'ombilic",var:"",prec:"Prudence grossesse"},
+ {code:"SP3",cn:"太白",py:"Taibai",mer:"Rate",pos:"Pied, face médiale",rep:"Proximal à l'articulation métatarso-phalangienne du 1er orteil",var:"",prec:"Prudence"},
+ {code:"GB20",cn:"风池",py:"Fengchi",mer:"Vésicule Biliaire",pos:"Nuque",rep:"Sous l'occiput, entre trapèze et sterno-cléido-mastoïdien",var:"",prec:"Prudence artère vertébrale"},
+ {code:"LI4",cn:"合谷",py:"Hegu",mer:"Gros Intestin",pos:"Main, dos",rep:"Entre 1er et 2e métacarpiens",var:"",prec:"Contre-indiqué grossesse"},
+ {code:"GV20",cn:"百会",py:"Baihui",mer:"Vaisseau Gouverneur",pos:"Sommet du crâne",rep:"5 B-cun au-dessus de la ligne des cheveux, ligne médiane",var:"",prec:"Prudence nourrisson"}
+];
+const HERBO_GUIDE = [
+ "Depuis quand exactement avez-vous ces symptômes ?",
+ "Qu'est-ce qui les aggrave ou les soulage ?",
+ "Avez-vous d'autres symptômes associés (fièvre, fatigue, perte de poids) ?",
+ "Prenez-vous des médicaments, des plantes ou des compléments ?",
+ "Avez-vous des antécédents personnels ou familiaux importants ?",
+ "Êtes-vous enceinte ou allaitez-vous ?",
+ "Quels examens ou traitements avez-vous déjà essayés ?",
+ "Quelles sont vos attentes et vos questions prioritaires ?"
+];
+</script>
+
+ <script>
+"use strict";
+/* ============================================================
+   Lya — Bloc logique (app)
+   ============================================================ */
+
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+const safe = fn => { try { fn(); } catch(e){ console.warn("Lya:", e); } };
+
+let LANG = "fr";
+function t(key){
+  const d = I18N[LANG] || I18N.fr;
+  return d[key] ?? I18N.fr[key] ?? key;
+}
+
+function applyI18n(){
+  safe(()=>{
+    document.documentElement.lang = LANG;
+    document.documentElement.dir = (LANG === "ar" || LANG === "ary") ? "rtl" : "ltr";
+    document.querySelectorAll("[data-i18n]").forEach(el=>{
+      const k = el.dataset.i18n;
+      const v = t(k);
+      if (v) el.textContent = v;
+    });
+    if ($("language")) $("language").value = LANG;
+  });
+  safe(renderPhraseSections);
+  safe(renderMTC);
+}
+
+function initTheme(){
+  let saved = null;
+  try { saved = localStorage.getItem("lya-theme"); } catch(e){}
+  const dark = saved === "dark";
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  if ($("themeToggle")) $("themeToggle").textContent = dark ? "☀️" : "🌙";
+}
+function toggleTheme(){
+  const dark = document.documentElement.dataset.theme !== "dark";
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  try { localStorage.setItem("lya-theme", dark ? "dark" : "light"); } catch(e){}
+  if ($("themeToggle")) $("themeToggle").textContent = dark ? "☀️" : "🌙";
+}
+
+function initTabs(){
+  document.querySelectorAll(".tab").forEach(b=>{
+    b.addEventListener("click", ()=>{
+      document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
+      document.querySelectorAll(".panel").forEach(x=>x.classList.remove("active"));
+      b.classList.add("active");
+      if ($(b.dataset.tab)) $(b.dataset.tab).classList.add("active");
+      window.scrollTo({top:0, behavior:"smooth"});
+    });
+  });
+  document.querySelectorAll("[data-go]").forEach(b=>{
+    b.addEventListener("click", ()=>{
+      const tab = document.querySelector(`[data-tab="${b.dataset.go}"]`);
+      if (tab) tab.click();
+      if (b.dataset.scroll === "paywall"){
+        setTimeout(()=>{
+          const c = $("paywallCard");
+          if (c) c.scrollIntoView({behavior:"smooth"});
+        }, 300);
+      }
+    });
+  });
+}
+
+function fillLangSelects(){
+  const sels = ["phrasePatientLang","phraseDoctorLang","patientLanguage","doctorLanguage","srcLang","dstLang"];
+  sels.forEach(id=>{
+    const s = $(id);
+    if (!s) return;
+    s.innerHTML = LANGS.map(l=>`<option value="${l}">${LANG_NAMES[l]}</option>`).join("");
+  });
+  if ($("phrasePatientLang")) $("phrasePatientLang").value = "fr";
+  if ($("phraseDoctorLang")) $("phraseDoctorLang").value = "en";
+  if ($("patientLanguage")) $("patientLanguage").value = "fr";
+  if ($("doctorLanguage")) $("doctorLanguage").value = "en";
+  if ($("srcLang")) $("srcLang").value = "fr";
+  if ($("dstLang")) $("dstLang").value = "en";
+}
+
+function fillIntensity(){
+  const s = $("painIntensity");
+  if (!s) return;
+  s.innerHTML = `<option value="">—</option>` + Array.from({length:11},(_,i)=>`<option value="${i}">${i}</option>`).join("");
+}
+
+const NUM = {
+  FR:{u:"15 ou 112",p:"18",pol:"17"}, SN:{u:"1515",p:"18"}, MA:{u:"14 ou 112",p:"15",pol:"19"},
+  ML:{u:"15 ou 112",p:"18"}, CI:{u:"14 ou 112",p:"18",pol:"17"}, CM:{u:"112",p:"17",pol:"17"},
+  TR:{u:"112"}, KE:{u:"999"}, TZ:{u:"112"}, INT:{u:"112"}
+};
+function updateEmergency(){
+  const c = $("country"); if (!c) return;
+  const n = NUM[c.value] || NUM.INT;
+  let s = "Urgences : " + n.u;
+  if (n.p) s += " · Pompiers : " + n.p;
+  if (n.pol) s += " · Police : " + n.pol;
+  if ($("emergencyNumbers")) $("emergencyNumbers").textContent = s;
+}
+
+/* Sections phrase */
+const PHRASE_SECTIONS = [
+ {id:"douleur", q:[
+   {k:"zone", o:["Tête","Cou / nuque","Poitrine","Ventre","Dos","Bras / main","Jambe / pied","Autre"]},
+   {k:"duree", o:["Quelques minutes","Quelques heures","Depuis hier","Quelques jours","Plusieurs semaines","Plusieurs mois"]},
+   {k:"intensite", o:["0","1","2","3","4","5","6","7","8","9","10"]},
+   {k:"type", o:["Brûlure","Piqûre / douleur aiguë","Battement / pulsation","Pression / serrement","Tiraillement","Engourdissement","Autre"]},
+   {k:"irradiation", o:["Non","Oui, vers le bras","Oui, vers la jambe","Oui, vers le dos","Autre"]},
+   {k:"aggrave", o:["Le mouvement","Le repos","La pression","La respiration","Rien"]},
+   {k:"soulage", o:["Le repos","La chaleur","Le froid","Un médicament","Rien"]},
+   {k:"evol", o:["Stable","S'aggrave","S'améliore","Variable"]}
+ ]},
+ {id:"fievre", q:[
+   {k:"temp", o:["< 37","37–38","38–39","39–40","> 40","Non mesurée"]},
+   {k:"duree", o:["Aujourd'hui","Depuis hier","2–3 jours","Plus de 3 jours"]},
+   {k:"frissons", o:["Non","Oui, légers","Oui, intenses"]},
+   {k:"sueurs", o:["Non","Oui, légères","Oui, abondantes"]},
+   {k:"toux", o:["Non","Sèche","Grasse"]},
+   {k:"gorge", o:["Non","Oui, léger","Oui, intense"]},
+   {k:"courbatures", o:["Non","Oui"]},
+   {k:"voyage", o:["Non","Oui (préciser)"]}
+ ]},
+ {id:"digestion", q:[
+   {k:"nausee", o:["Non","Oui, sans vomissement","Oui, avec vomissement"]},
+   {k:"vomi", o:["Non","1–2 fois","Plus de 2 fois","Sang dans les vomissements"]},
+   {k:"diarrhee", o:["Non","Légère","Abondante","Sang dans les selles"]},
+   {k:"constip", o:["Non","1–2 jours","Plus de 3 jours"]},
+   {k:"ballon", o:["Non","Oui, légers","Oui, importants"]},
+   {k:"douleur", o:["Non","Diffuse","Localisée (préciser)"]},
+   {k:"appetit", o:["Normal","Diminué","Augmenté"]},
+   {k:"poids", o:["Non","Oui, légère","Oui, importante"]},
+   {k:"sang", o:["Non","Oui"]}
+ ]},
+ {id:"respiration", q:[
+   {k:"essouff", o:["Non","À l'effort","Au repos","La nuit"]},
+   {k:"toux", o:["Non","Sèche","Grasse","Avec sang"]},
+   {k:"sifflement", o:["Non","Parfois","Souvent"]},
+   {k:"douleur", o:["Non","Oui, à la respiration","Oui, constante"]},
+   {k:"expectoration", o:["Non","Claires","Jaunes / vertes","Avec sang"]},
+   {k:"tabac", o:["Non","Occasionnel","Régulier"]},
+   {k:"duree", o:["Aujourd'hui","Quelques jours","Plus d'une semaine"]}
+ ]},
+ {id:"coeur", q:[
+   {k:"douleur", o:["Non","Oui, à l'effort","Oui, au repos","Oui, irradiante"]},
+   {k:"palpitations", o:["Non","Parfois","Souvent"]},
+   {k:"malaise", o:["Non","Vertiges","Perte de connaissance"]},
+   {k:"jambes", o:["Non","Légèrement","Importantes"]},
+   {k:"essouff", o:["Non","Oui"]},
+   {k:"tension", o:["Normale","Élevée","Basse","Non mesurée"]},
+   {k:"antec", o:["Non","Oui (préciser)"]}
+ ]},
+ {id:"neuro", q:[
+   {k:"cephalee", o:["Non","Légers","Intenses","En casque","Unilatéraux"]},
+   {k:"vertige", o:["Non","Parfois","Souvent","Avec chute"]},
+   {k:"faiblesse", o:["Non","Oui, bras","Oui, jambe","Oui, visage"]},
+   {k:"parole", o:["Non","Oui"]},
+   {k:"sensib", o:["Non","Engourdissement","Fourmillements"]},
+   {k:"vision", o:["Non","Vision floue","Double vision","Perte de vision"]},
+   {k:"convuls", o:["Non","Oui"]},
+   {k:"mem", o:["Non","Légers","Importants"]}
+ ]},
+ {id:"grossesse", q:[
+   {k:"enceinte", o:["Non","Oui (semaines)","Possible","Ne sait pas"]},
+   {k:"allait", o:["Non","Oui"]},
+   {k:"regles", o:["Normales","Retard","Douleurs","Hémorragie"]},
+   {k:"douleur", o:["Non","Légère","Intense"]},
+   {k:"perte", o:["Non","Normales","Anormales","Sang"]},
+   {k:"contraception", o:["Aucune","Pilule","Stérilet","Autre"]},
+   {k:"anteced", o:["Non","Oui (préciser)"]}
+ ]},
+ {id:"antecedents", q:[
+   {k:"diabete", o:["Non","Type 1","Type 2","Gestationnel"]},
+   {k:"hypertension", o:["Non","Oui"]},
+   {k:"asthme", o:["Non","Oui"]},
+   {k:"cardio", o:["Non","Oui"]},
+   {k:"cancer", o:["Non","Oui (préciser)"]},
+   {k:"chirurgie", o:["Non","Oui (préciser)"]},
+   {k:"famille", o:["Non","Oui (préciser)"]},
+   {k:"autre", o:["Non","Oui (préciser)"]}
+ ]},
+ {id:"allergies", q:[
+   {k:"medic", o:["Non","Oui (préciser)"]},
+   {k:"alim", o:["Non","Oui (préciser)"]},
+   {k:"autre", o:["Non","Oui (préciser)"]},
+   {k:"reaction", o:["Aucune","Urticaire","Œdème","Anaphylaxie","Autre"]}
+ ]},
+ {id:"medicaments", q:[
+   {k:"actuel", o:["Aucun","Oui (préciser)"]},
+   {k:"dose", o:["Non précisées","Précisées"]},
+   {k:"duree", o:["< 1 semaine","1–4 semaines","> 1 mois"]},
+   {k:"automed", o:["Non","Oui (préciser)"]},
+   {k:"plantes", o:["Non","Oui (préciser)"]},
+   {k:"effet", o:["Non","Oui (préciser)"]},
+   {k:"observance", o:["Bonne","Irrégulière","Arrêt"]}
+ ]},
+ {id:"mode", q:[
+   {k:"tabac", o:["Non","Occasionnel","Régulier"]},
+   {k:"alcool", o:["Non","Occasionnel","Régulier"]},
+   {k:"activite", o:["Régulière","Occasionnelle","Aucune"]},
+   {k:"sommeil", o:["Bon","Moyen","Mauvais"]},
+   {k:"stress", o:["Faible","Moyen","Élevé"]},
+   {k:"alim", o:["Équilibrée","Déséquilibrée","Particulière (préciser)"]}
+ ]},
+ {id:"urgences", q:[
+   {k:"danger", o:["Non","Oui"]},
+   {k:"suicide", o:["Non","Oui"]},
+   {k:"violence", o:["Non","Oui"]},
+   {k:"isolement", o:["Non","Oui"]},
+   {k:"logement", o:["Oui","Non"]},
+   {k:"aide", o:["Non","Oui"]}
+ ]}
+];
+
+function renderPhraseSections(){
+  const box = $("phraseSections");
+  if (!box) return;
+  const prev = {};
+  box.querySelectorAll("select[data-k]").forEach(s=>{ if (s.value) prev[s.dataset.k] = s.value; });
+  let h = "";
+  PHRASE_SECTIONS.forEach((s,i)=>{
+    h += `<details ${i===0?"open":""}><summary><strong>${esc(t("sec."+s.id))}</strong></summary>`;
+    s.q.forEach(q=>{
+      const key = s.id+"_"+q.k;
+      const label = t("q."+s.id+"."+q.k);
+      h += `<label>${esc(label)}</label><select data-k="${key}"><option value="">—</option>${q.o.map(o=>`<option value="${esc(o)}">${esc(t("opt."+o)||o)}</option>`).join("")}</select>`;
+    });
+    h += `</details>`;
+  });
+  box.innerHTML = h;
+  box.querySelectorAll("select[data-k]").forEach(s=>{
+    if (prev[s.dataset.k]) s.value = prev[s.dataset.k];
+  });
+}
+
+function collectPhraseAnswers(){
+  const out = {};
+  document.querySelectorAll("#phraseSections select").forEach(s=>{
+    if (s.value) out[s.dataset.k] = s.value;
+  });
+  return out;
+}
+
+function buildPhraseSource(){
+  const a = collectPhraseAnswers();
+  const lines = [];
+  Object.keys(a).forEach(k=>{
+    const label = t("q."+k.replace("_","."));
+    lines.push(`${label} : ${a[k]}`);
+  });
+  const free = $("phraseFree")?.value.trim();
+  if (free) free.split("\n").forEach(l=>{ if(l.trim()) lines.push(l.trim()); });
+  return lines.join("\n");
+}
+
+async function translateText(text, src, dst){
+  if (!text) return "";
+  if (src === dst) return text;
+  const local = localTranslate(text, src, dst);
+  if (local) return local;
+  try {
+    const url = "https://api.mymemory.translated.net/get?q="+encodeURIComponent(text)+"&langpair="+encodeURIComponent(src+"|"+dst);
+    const r = await fetch(url);
+    const d = await r.json();
+    return d?.responseData?.translatedText || text;
+  } catch { return text; }
+}
+
+function localTranslate(text, src, dst){
+  const P = {
+    douleur:{fr:"J'ai mal.",en:"I have pain.",es:"Tengo dolor.",ar:"أشعر بألم.",ary:"عندي وجع.",zh:"我疼。",tr:"Ağrım var.",sw:"Nina maumivu.",wo:"Metti na."},
+    fievre:{fr:"J'ai de la fièvre.",en:"I have a fever.",es:"Tengo fiebre.",ar:"لدي حمى.",ary:"عندي السخانة.",zh:"我发烧了。",tr:"Ateşim var.",sw:"Nina homa.",wo:"Am na tàngoor."},
+    respiration:{fr:"J'ai du mal à respirer.",en:"I have difficulty breathing.",es:"Tengo dificultad para respirar.",ar:"أجد صعوبة في التنفس.",ary:"كيصعب عليا نتنفس.",zh:"我呼吸困难。",tr:"Nefes almakta zorlanıyorum.",sw:"Nina shida ya kupumua.",wo:"Jafe-jafe ci sama ndox."},
+    urgence:{fr:"J'ai besoin d'aide médicale urgente.",en:"I need urgent medical help.",es:"Necesito ayuda médica urgente.",ar:"أحتاج إلى مساعدة طبية عاجلة.",ary:"محتاج مساعدة طبية مستعجلة.",zh:"我需要紧急医疗帮助。",tr:"Acil tıbbi yardıma ihtiyacım var.",sw:"Ninahitaji msaada wa matibabu wa dharura.",wo:"Soxla na ndimbal bu gaaw."}
+  };
+  for (const k in P){
+    if (text.trim() === P[k][src]) return P[k][dst] || text;
+  }
+  return null;
+}
+
+async function createPhrase(){
+  const src = $("phrasePatientLang").value;
+  const dst = $("phraseDoctorLang").value;
+  const source = buildPhraseSource();
+  if (!source){
+    $("phraseResultat").innerHTML = `<div class="result-box"><p class="notice">—</p></div>`;
+    return;
+  }
+  $("phraseStatus").textContent = "…";
+  const tr = await translateText(source, src, dst);
+  $("phraseStatus").textContent = "";
+  $("phraseResultat").innerHTML = `
+    <div class="result-box result-vert">
+      <strong>${esc(t("phrase.source"))}</strong>
+      <p id="phraseSrcText">${esc(source)}</p>
+    </div>
+    <div class="result-box result-vert">
+      <strong>${esc(t("phrase.translation"))}</strong>
+      <p id="phraseDstText">${esc(tr)}</p>
+    </div>`;
+}
+
+/* Traducteur */
+const QUOTA_KEY = "lya-tr-quota";
+function getQuota(){
+  const today = new Date().toISOString().slice(0,10);
+  try {
+    const q = JSON.parse(localStorage.getItem(QUOTA_KEY) || "{}");
+    if (q.date !== today) return {date:today, count:0};
+    return q;
+  } catch { return {date:today, count:0}; }
+}
+function setQuota(q){ try { localStorage.setItem(QUOTA_KEY, JSON.stringify(q)); } catch(e){} }
+function isUnlocked(){ try { return localStorage.getItem("lya-unlocked") === "1"; } catch(e){ return false; } }
+function renderQuota(){
+  const q = getQuota();
+  const left = Math.max(0, 5 - q.count);
+  const box = $("trQuota");
+  if (!box) return;
+  if (isUnlocked()){
+    box.innerHTML = `<strong>✅ Pack débloqué</strong><p class="notice">Traducteur illimité.</p>`;
+  } else {
+    box.innerHTML = `<strong>${left} essai(s) restant(s)</strong><p class="notice">5 essais gratuits par jour. Débloquez l'illimité pour 5 €.</p>`;
+  }
+}
+async function doTranslate(){
+  if (!isUnlocked()){
+    const q = getQuota();
+    if (q.count >= 5){
+      $("translationResult").innerHTML = `<p class="notice error">Quota atteint. Débloquez l'illimité pour 5 €.</p>`;
+      return;
+    }
+    q.count += 1; setQuota(q); renderQuota();
+  }
+  const q = $("sourceText").value.trim();
+  if (!q) return $("sourceText").focus();
+  const src = $("srcLang").value, dst = $("dstLang").value;
+  $("translationResult").innerHTML = `<p class="notice">…</p>`;
+  const tr = await translateText(q, src, dst);
+  $("translationResult").innerHTML = `
+    <strong>${esc(t("phrase.source"))}</strong><p>${esc(q)}</p>
+    <strong>${esc(t("phrase.translation"))}</strong><p id="translatedText">${esc(tr)}</p>`;
+}
+
+/* Déblocage */
+function checkUnlock(){
+  const params = new URLSearchParams(location.search);
+  if (params.get("unlocked") === "1"){
+    try { localStorage.setItem("lya-unlocked","1"); } catch(e){}
+    history.replaceState({}, "", location.pathname);
+  }
+  if (isUnlocked()){
+    if ($("cadreLocked")) $("cadreLocked").hidden = true;
+    if ($("cadreContent")) $("cadreContent").hidden = false;
+    safe(renderCadre);
+    if ($("unlockStatus")) $("unlockStatus").innerHTML = `<p class="notice">✅ Pack débloqué.</p>`;
+  }
+}
+
+function renderCadre(){
+  const box = $("cadreContent");
+  if (!box || box.dataset.done) return;
+  if (!HERBO_FRAME) return;
+  box.dataset.done = "1";
+  let h = `<p class="notice">Version ${esc(HERBO_FRAME.version)} — ${esc(HERBO_FRAME.date)}</p>`;
+  HERBO_FRAME.sections.forEach(s=>{
+    h += `<details><summary><strong>${esc(s.h)}</strong></summary><p class="notice">${esc(s.p)}</p></details>`;
+  });
+  h += `<h3>15 fiches de plantes</h3>`;
+  HERBO_PLANTS.forEach(p=>{
+    h += `<details><summary><strong>${esc(p.fr)} — ${esc(p.n)}</strong></summary>
+      <p class="notice"><strong>Famille :</strong> ${esc(p.fam)}<br>
+      <strong>Partie :</strong> ${esc(p.part)}<br>
+      <strong>Tradition :</strong> ${esc(p.trad)}<br>
+      <strong>Usage traditionnel :</strong> ${esc(p.use)}<br>
+      <strong>Données scientifiques :</strong> ${esc(p.sci)}<br>
+      <strong>Sécurité :</strong> ${esc(p.sec)}<br>
+      <strong>Statut réglementaire :</strong> ${esc(p.reg)}</p></details>`;
+  });
+  h += `<h3>15 fiches de points</h3>`;
+  HERBO_POINTS.forEach(p=>{
+    h += `<details><summary><strong>${esc(p.code)} — ${esc(p.py)}</strong></summary>
+      <p class="notice"><strong>Chinois :</strong> ${esc(p.cn)}<br>
+      <strong>Méridien :</strong> ${esc(p.mer)}<br>
+      <strong>Position :</strong> ${esc(p.pos)}<br>
+      <strong>Repères :</strong> ${esc(p.rep)}<br>
+      <strong>Variantes :</strong> ${esc(p.var||"—")}<br>
+      <strong>Précautions :</strong> ${esc(p.prec)}</p></details>`;
+  });
+  h += `<h3>Guide « Préparer sa consultation »</h3><ul>`;
+  HERBO_GUIDE.forEach(g=> h += `<li>${esc(g)}</li>`);
+  h += `</ul>`;
+  h += `<p class="notice">Cette analyse est éducative et exploratoire. Elle ne constitue pas un diagnostic, une prescription ou un avis médical professionnel. Consultez un professionnel de santé qualifié.</p>`;
+  box.innerHTML = h;
+}
+
+/* MTC */
+function renderMTC(){
+  const box = $("questionsMtc");
+  if (!box) return;
+  if (!MTC_QUESTIONS) return;
+  let h = "", last = 0;
+  MTC_QUESTIONS.forEach((q,i)=>{
+    if (q.l !== last){
+      const lvlKey = "mtc.lvl."+q.l;
+      const lvlText = t(lvlKey);
+      const lvlFinal = (lvlText === lvlKey) ? (MTC_LEVELS[q.l] || "") : lvlText;
+      h += `<div class="lvl">${esc(lvlFinal)}</div>`;
+      last = q.l;
+    }
+    const qKey = "mtc.q."+i;
+    const qText = t(qKey);
+    const qFinal = (qText === qKey) ? q.q : qText;
+    h += `<label for="mtc-${i}">${i+1}. ${esc(qFinal)}</label><select id="mtc-${i}">${q.o.map((o,j)=>`<option value="${j}">${esc(o[0])}</option>`).join("")}</select>`;
+  });
+  box.innerHTML = h;
+  MTC_QUESTIONS.forEach((q,i)=>{ const el = $(`mtc-${i}`); if (el) el.value = q.o.length - 1; });
+}
+
+function computeMTC(){
+  const sc = {}, fl = new Set();
+  if (!MTC_QUESTIONS) return {sc, fl, top:[]};
+  MTC_QUESTIONS.forEach((q,i)=>{
+    const el = $(`mtc-${i}`); if (!el) return;
+    const o = q.o[+el.value];
+    (o[1]||"").split(",").filter(Boolean).forEach(k=> sc[k] = (sc[k]||0)+1);
+    if (o[2]) fl.add(o[2]);
+  });
+  return {sc, fl, top: Object.entries(sc).sort((a,b)=>b[1]-a[1])};
+}
+
+function renderRadar(top){
+  const svg = $("radar");
+  if (!svg || !MTC_ELEMENTS) return;
+  const elements = MTC_ELEMENTS;
+  const mapping = {Bois:"stagQi", Feu:"chaleur", Terre:"qi", "Métal":"videSang", Eau:"yin"};
+  const vals = elements.map(e=>{
+    const k = mapping[e];
+    return top.find(([key])=>key===k)?.[1] || 0;
+  });
+  const max = Math.max(1, ...vals);
+  const cx = 150, cy = 150, R = 110;
+  let h = "";
+  for (let ring=1; ring<=4; ring++){
+    const r = R * ring/4;
+    const pts = elements.map((_,i)=>{
+      const a = -Math.PI/2 + i*2*Math.PI/5;
+      return `${cx + r*Math.cos(a)},${cy + r*Math.sin(a)}`;
+    }).join(" ");
+    h += `<polygon points="${pts}" fill="none" stroke="#dce6df"/>`;
+  }
+  elements.forEach((e,i)=>{
+    const a = -Math.PI/2 + i*2*Math.PI/5;
+    const x = cx + R*Math.cos(a), y = cy + R*Math.sin(a);
+    h += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#dce6df"/>`;
+    h += `<text x="${cx + (R+20)*Math.cos(a)}" y="${cy + (R+20)*Math.sin(a)}" text-anchor="middle" font-size="12" fill="currentColor">${e}</text>`;
+  });
+  const pts = vals.map((v,i)=>{
+    const a = -Math.PI/2 + i*2*Math.PI/5;
+    const r = R * (v/max);
+    return `${cx + r*Math.cos(a)},${cy + r*Math.sin(a)}`;
+  }).join(" ");
+  h += `<polygon points="${pts}" fill="#246b4955" stroke="#246b49" stroke-width="2"/>`;
+  svg.innerHTML = h;
+}
+
+function renderYinYang(sc){
+  if (!$("yyFill")) return;
+  const yin = (sc.yin||0) + (sc.froid||0) + (sc.humidite||0) + (sc.videSang||0);
+  const yang = (sc.yang||0) + (sc.chaleur||0) + (sc.stagQi||0) + (sc.qi||0) + (sc.stagSang||0);
+  const total = yin + yang || 1;
+  const yinPct = Math.round(100*yin/total);
+  $("yyFill").style.width = yinPct + "%";
+  if ($("yyYin")) $("yyYin").textContent = `Yin ${yinPct}%`;
+  if ($("yyYang")) $("yyYang").textContent = `Yang ${100-yinPct}%`;
+}
+
+function showMTC(){
+  const {sc, fl, top} = computeMTC();
+  safe(()=>renderRadar(top));
+  safe(()=>renderYinYang(sc));
+  let out = "";
+  const alerts = [];
+  if (fl.has("vent")) alerts.push("Langue raide ou tremblante : consultez un médecin.");
+  if (fl.has("fer")) alerts.push("Goût de fer ou de sang : consultez un médecin.");
+  if (fl.has("pourpre")) alerts.push("Langue pourpre : consultez rapidement.");
+  if (fl.has("avc")) alerts.push("Vertiges/engourdissement brutaux d'un côté : appelez les urgences.");
+  if (fl.has("thor")) alerts.push("Douleur thoracique : appelez les urgences.");
+  if (fl.has("suic")) alerts.push("Idées suicidaires : appelez le 3114 (France) ou les urgences.");
+  if (fl.has("pouls")) alerts.push("Pouls irrégulier : consultez un médecin.");
+  if (alerts.length){
+    out += `<div class="result-box result-rouge"><strong>⚠️ À voir avec un médecin</strong><ul>${alerts.map(a=>`<li>${esc(a)}</li>`).join("")}</ul></div>`;
+  }
+  const prof = top.slice(0,3);
+  if (!prof.length){
+    out += `<div class="result-box"><strong>Aucun repère dominant</strong><p class="notice">Vos réponses ne permettent pas d'identifier une tendance claire.</p></div>`;
+  } else {
+    out += `<div class="result-box result-vert"><strong>Profil(s) exploratoire(s)</strong><p>${prof.map(([k,n])=>`<span class="tag">${esc(MTC_PROFILES[k]?.[0]||k)} (${n})</span>`).join("")}</p>`;
+    prof.forEach(([k])=>{
+      const p = MTC_PROFILES[k];
+      if (!p) return;
+      out += `<h3>${esc(p[0])}</h3><p class="notice">${esc(p[1])}</p><p class="notice"><strong>Pistes (non prescriptives) :</strong> ${esc(p[2])}</p>`;
+    });
+    out += `<h3>Points d'acupression</h3><ul>${MTC_POINTS.map(p=>`<li><strong>${esc(p[0])} :</strong> ${esc(p[1])}${p[2]?` — ⚠️ ${esc(p[2])}`:""}</li>`).join("")}</ul>`;
+    out += `</div>`;
+  }
+  out += `<p class="notice">Exploration culturelle et descriptive : pas un diagnostic médical, pas une prescription.</p>`;
+  $("mtcResultat").innerHTML = out;
+  window._lastMTC = {sc, fl, top};
+}
+
+function generateAnalyse(){
+  if (!isUnlocked()){
+    $("analyseResult").innerHTML = `<div class="result-box"><p class="notice error">Réservé au pack 5 €.</p><a class="primary full" href="https://buy.stripe.com/REMPLACER_PAR_VOTRE_LIEN" target="_blank">Débloquer (5 €)</a></div>`;
+    return;
+  }
+  const m = window._lastMTC || computeMTC();
+  let h = `<div class="result-box">`;
+  h += `<h2>Analyse approfondie structurée</h2>`;
+  h += `<p class="notice"><em>Lecture exploratoire. Pas un diagnostic, pas une prescription.</em></p>`;
+  h += `<h3>1. Sécurité immédiate</h3><p class="notice">${m.fl.size ? "Des signaux ont été détectés. Consultez un professionnel." : "Aucun signal d'urgence évident détecté."}</p>`;
+  h += `<h3>2. Repères MTC</h3>`;
+  m.top.slice(0,3).forEach(([k])=>{
+    const p = MTC_PROFILES[k];
+    if (p) h += `<p class="notice"><strong>${esc(p[0])}</strong> — ${esc(p[1])} <em>(niveau : traditionnel)</em></p>`;
+  });
+  h += `<h3>3. Questions à préparer</h3><ul>${HERBO_GUIDE.map(g=>`<li>${esc(g)}</li>`).join("")}</ul>`;
+  h += `<h3>4. Rappel final</h3><p class="notice">Analyse éducative et exploratoire. Pas un diagnostic, pas une prescription.</p>`;
+  h += `</div>`;
+  $("analyseResult").innerHTML = h;
+}
+
+/* PDF */
+function loadJsPDF(){
+  return new Promise((resolve)=>{
+    if (window.jspdf) return resolve(window.jspdf.jsPDF);
+    const s = document.createElement("script");
+    s.src = "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";
+    s.onload = ()=> resolve(window.jspdf.jsPDF);
+    s.onerror = ()=> resolve(null);
+    document.head.appendChild(s);
+  });
+}
+
+async function exportPdf(title, lines){
+  const JsPDF = await loadJsPDF();
+  if (!JsPDF) return null;
+  const doc = new JsPDF();
+  // Détection caractères non-latins
+  const hasNonLatin = lines.some(l => /[\u0600-\u06FF\u4E00-\u9FFF]/.test(l));
+  if (hasNonLatin){
+    lines = lines.map(l => l.replace(/[\u0600-\u06FF\u4E00-\u9FFF]/g, "?"));
+  }
+  doc.setFontSize(16);
+  doc.text(title, 14, 20);
+  doc.setFontSize(10);
+  let y = 30;
+  lines.forEach(l=>{
+    const split = doc.splitTextToSize(l, 180);
+    split.forEach(s=>{
+      if (y > 280){ doc.addPage(); y = 20; }
+      doc.text(s, 14, y); y += 6;
+    });
+  });
+  return doc;
+}
+
+async function exportPainPdf(){
+  const z = [...document.querySelectorAll("#painRegions input:checked")].map(x=>x.value);
+  const intensity = $("painIntensity").value;
+  const duration = $("painDuration").value;
+  const type = $("painType").value;
+  const words = $("painWords").value;
+  const langP = $("patientLanguage").value;
+  const langD = $("doctorLanguage").value;
+
+  const linesP = [];
+  linesP.push("=== " + (LANG_NAMES[langP]||langP) + " ===");
+  linesP.push(t("file.title") + " — Lya");
+  linesP.push("Date : " + new Date().toLocaleString());
+  linesP.push("");
+  linesP.push(t("file.q1") + " " + (z.join(", ") || "—"));
+  linesP.push(t("file.intensity") + " : " + (intensity ? intensity + "/10" : "—"));
+  linesP.push(t("file.duration") + " : " + (duration || "—"));
+  linesP.push(t("file.type") + " : " + (type || "—"));
+  linesP.push(t("file.words") + " : " + (words || "—"));
+
+  const linesD = [];
+  linesD.push("=== " + (LANG_NAMES[langD]||langD) + " ===");
+  linesD.push("Consultation file — Lya");
+  linesD.push("Date: " + new Date().toLocaleString());
+  linesD.push("");
+  const zD = z.length ? await translateText(z.join(", "), "fr", langD) : "—";
+  const durationD = duration ? await translateText(duration, "fr", langD) : "—";
+  const typeD = type ? await translateText(type, "fr", langD) : "—";
+  const wordsD = words ? await translateText(words, "fr", langD) : "—";
+  linesD.push("1. Where does it hurt? " + zD);
+  linesD.push("Intensity: " + (intensity || "—") + "/10");
+  linesD.push("Since when: " + durationD);
+  linesD.push("Type: " + typeD);
+  linesD.push("Patient words: " + wordsD);
+  linesD.push("");
+  linesD.push("Declared by the patient. Not a medical diagnosis.");
+
+  const all = [...linesP, "", "———", "", ...linesD];
+  const doc = await exportPdf("Lya — Dossier / File", all);
+  if (doc){
+    doc.save("lya-dossier-consultation.pdf");
+    $("painPdfStatus").textContent = "PDF téléchargé.";
+    $("commentBox").hidden = false;
+  }
+}
+
+/* OSM */
+async function places(type){
+  if (!navigator.geolocation){
+    $("geoError").textContent = "Géolocalisation indisponible.";
+    return;
+  }
+  $("geoStatus").textContent = "Recherche…";
+  navigator.geolocation.getCurrentPosition(async p=>{
+    const lat = p.coords.latitude, lon = p.coords.longitude;
+    $("geoStatus").textContent = "Recherche des lieux…";
+    const amenity = type === "pharmacy" ? "pharmacy" : type === "doctor" ? "doctors" : "hospital";
+    const q = `[out:json][timeout:20];node(around:5000,${lat},${lon})["amenity"="${amenity}"];out 20;`;
+    try {
+      const r = await fetch("https://overpass-api.de/api/interpreter", {method:"POST", body:q});
+      const d = await r.json();
+      renderPlaces(d.elements || []);
+      $("geoStatus").textContent = "";
+    } catch {
+      $("geoError").textContent = "Erreur OSM.";
+    }
+  }, e=>{
+    $("geoStatus").textContent = "";
+    $("geoError").textContent = e.code === 1 ? "Autorisation refusée." : "Position indisponible.";
+  }, {enableHighAccuracy:true, timeout:15000});
+}
+
+function renderPlaces(list){
+  const box = $("geoResults");
+  if (!list.length){
+    box.innerHTML = `<p class="notice">Aucun lieu trouvé.</p>`;
+    return;
+  }
+  let h = "";
+  list.forEach(el=>{
+    const name = el.tags?.name || "Sans nom";
+    const hasHours = el.tags?.opening_hours;
+    const cls = hasHours ? "#e7f2eb" : "#eee";
+    const label = hasHours ? "Horaires renseignés" : "Horaires inconnus";
+    h += `<div class="result-box"><strong>${esc(name)}</strong>
+      <p class="notice">${esc(el.tags?.["addr:street"]||"")}</p>
+      <span class="tag" style="background:${cls}">${esc(label)}</span>
+      <a class="secondary full" target="_blank" href="https://www.openstreetmap.org/?mlat=${el.lat}&mlon=${el.lon}#map=18/${el.lat}/${el.lon}">Voir sur OSM</a>
+    </div>`;
+  });
+  box.innerHTML = h;
+}
+
+function speak(text, code){
+  if (!text) return;
+  if (!("speechSynthesis" in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = VOICE[code] || "fr-FR";
+  const v = speechSynthesis.getVoices().find(x=>x.lang && x.lang.toLowerCase().startsWith((VOICE[code]||"fr").slice(0,2)));
+  if (v) u.voice = v;
+  speechSynthesis.speak(u);
+}
+
+function init(){
+  safe(initTheme);
+  safe(initTabs);
+  safe(fillLangSelects);
+  safe(fillIntensity);
+  safe(renderPhraseSections);
+  safe(renderMTC);
+  safe(renderQuota);
+  safe(updateEmergency);
+  safe(checkUnlock);
+  safe(applyI18n);
+
+  const on = (id, ev, fn) => { const el = $(id); if (el) el.addEventListener(ev, fn); };
+  on("themeToggle", "click", toggleTheme);
+  on("language", "change", e=>{ LANG = e.target.value; safe(applyI18n); });
+  on("urgentButton", "click", ()=> alert("En cas de danger immédiat, appelez les urgences locales. En France : 15 ou 112."));
+  on("btnPhrase", "click", createPhrase);
+  on("phraseSpeakPatient", "click", ()=> speak($("phraseSrcText")?.textContent||"", $("phrasePatientLang").value));
+  on("phraseSpeakDoctor", "click", ()=> speak($("phraseDstText")?.textContent||"", $("phraseDoctorLang").value));
+  on("translateButton", "click", doTranslate);
+  on("speakSource", "click", ()=> speak($("sourceText").value, $("srcLang").value));
+  on("speakResult", "click", ()=> speak($("translatedText")?.textContent||"", $("dstLang").value));
+  on("copyTranslation", "click", ()=>{
+    const x = $("translatedText")?.textContent||"";
+    if (x) navigator.clipboard?.writeText(x).catch(()=>alert("Copie impossible."));
+  });
+  on("btnMtc", "click", showMTC);
+  on("btnAnalyse", "click", generateAnalyse);
+  on("makePainPdf", "click", exportPainPdf);
+  on("btnLocate", "click", ()=> places("pharmacy"));
+  document.querySelectorAll("[data-type]").forEach(b=> b.onclick = ()=> places(b.dataset.type));
+  on("country", "change", updateEmergency);
+  on("searchPlace", "click", ()=>{
+    const x = $("place").value.trim();
+    if (!x) return $("place").focus();
+    open("https://www.openstreetmap.org/search?query="+encodeURIComponent($("service").value+" "+x),"_blank","noopener");
+  });
+  const tally = "https://tally.so/r/REMPLACER_PAR_VOTRE_FORM";
+  on("btnRate", "click", ()=> open(tally + "?type=note", "_blank"));
+  on("btnComment", "click", ()=> open(tally + "?type=commentaire", "_blank"));
+
+  if ("serviceWorker" in navigator){
+    navigator.serviceWorker.register("sw.js").catch(()=>{});
+  }
+}
+
+document.addEventListener("DOMContentLoaded", init);
+</script>
+</body>
+</html> 
