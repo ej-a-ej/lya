@@ -826,6 +826,17 @@ const LANGS = ["fr","en","es","ar","ary","zh","tr","sw","wo"];
 const LANG_NAMES = {fr:"Français",en:"English",es:"Español",ar:"العربية",ary:"الدارجة المغربية",zh:"中文",tr:"Türkçe",sw:"Kiswahili",wo:"Wolof"};
 const VOICE = {fr:"fr-FR",en:"en-US",es:"es-ES",ar:"ar-SA",ary:"ar-MA",zh:"zh-CN",tr:"tr-TR",sw:"sw-KE",wo:"wo-SN"};
 
+function tt(key, lang){
+  if (!key) return "";
+  const dict = I18N[lang] || I18N.fr;
+  return dict[key] ?? I18N.fr[key] ?? key;
+}
+function RTL(lang){
+  return lang === "ar" || lang === "ary";
+}
+const LANG_NAMES = {fr:"Français",en:"English",es:"Español",ar:"العربية",ary:"الدارجة المغربية",zh:"中文",tr:"Türkçe",sw:"Kiswahili",wo:"Wolof"};
+const VOICE = {fr:"fr-FR",en:"en-US",es:"es-ES",ar:"ar-SA",ary:"ar-MA",zh:"zh-CN",tr:"tr-TR",sw:"sw-KE",wo:"wo-SN"};
+
 const MTC_NS = ["Je ne sais pas",""];
 const MTC_QUESTIONS = [
 {l:1,q:"Comment vous sentez-vous en général ?",o:[["Fatigué, sans énergie","qi"],["Agité, nerveux, stressé","stagQi"],["Froid, frileux","yang,froid"],["Chaud, bouffées de chaleur","yin,chaleur"],MTC_NS]},
